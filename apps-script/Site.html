@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7F4; --card:#FFFFFF; --ink:#0E1F18; --muted:#4F6159; --line:#DDE6E1;
+  --brand:#0F8A57; --brand-2:#12A866; --deep:#0B3D2E; --mint:#D9F5E6; --gold:#E8A93A;
+  --radius:18px; --max:1120px;
+  --font:"Poppins","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand)}
+a:hover{color:var(--deep)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:19px;letter-spacing:-.2px}
+.logo img{width:36px;height:36px;border-radius:10px}
+.nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 14px var(--font);color:var(--ink);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:var(--font)}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,138,87,.25)}
+.btn.primary:hover{background:var(--deep);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--brand);color:var(--ink)}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:10px}
+@media (max-width:820px){.nav a.hide-m{display:none}.nav{gap:12px}}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;background:var(--mint);color:var(--deep);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fine{font-size:14px;color:var(--muted);margin-top:14px}
+.shot{position:relative}
+.shot .laptop{border-radius:14px;border:8px solid #13221C;box-shadow:0 30px 60px rgba(11,61,46,.25)}
+.shot .phone{position:absolute;right:-6px;bottom:-34px;width:31%;border-radius:22px;border:6px solid #13221C;box-shadow:0 20px 40px rgba(11,61,46,.3)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:36px}.shot{margin:10px 8px 40px}}
+
+/* sections */
+section{padding:64px 0}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.6px;line-height:1.2;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 34px;max-width:640px;font-size:17px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{margin:10px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:20px}
+
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.screens figure{margin:0;text-align:center}
+.screens img{border-radius:26px;border:7px solid #13221C;box-shadow:0 16px 36px rgba(11,61,46,.18);margin:0 auto;max-width:280px;width:100%}
+.screens figcaption{margin-top:12px;font-weight:600}
+.screens figcaption span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+@media (max-width:760px){.screens{grid-template-columns:1fr}}
+
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:56px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:24px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+
+/* pricing */
+.price{display:flex;flex-direction:column}
+.price .tier{font-weight:700;font-size:18px}
+.price .amt{font-size:34px;font-weight:700;letter-spacing:-1px;margin:8px 0 2px}
+.price .amt small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+.price ul{padding:0;margin:16px 0 0;list-style:none;font-size:15px;color:var(--muted)}
+.price li{padding:5px 0 5px 24px;position:relative}
+.price li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
+.price.best{border:2px solid var(--brand);box-shadow:0 14px 30px rgba(15,138,87,.12)}
+.badge{align-self:flex-start;background:var(--gold);color:#3b2a06;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.note{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:15px;margin-top:22px}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--brand);font-weight:700}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+
+.band{background:var(--deep);color:#EAF6F0;border-radius:24px;padding:40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h2{color:#fff;margin:0 0 6px}
+.band p{margin:0;color:#BFDCCD}
+
+/* legal pages */
+.doc{max-width:780px;margin:0 auto;padding:48px 20px 64px}
+.doc h1{font-size:clamp(30px,4vw,42px)}
+.doc h2{font-size:22px;margin:34px 0 8px}
+.doc p,.doc li{color:#2C3B35}
+.doc .meta{color:var(--muted);font-size:14px;margin-bottom:24px}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.doc th,.doc td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;background:#fff}
+.doc th{background:var(--mint)}
+.bn{background:#fff;border-left:4px solid var(--brand);border-radius:10px;padding:14px 18px;margin:20px 0;font-family:"Hind Siliguri",var(--font)}
+.contact-list{list-style:none;padding:0}
+.contact-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.contact-list b{display:block}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:20px;font-size:14px;color:var(--muted)}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:var(--ink);margin:0 0 8px;font-size:15px}
+footer a{color:var(--muted);text-decoration:none;display:block;padding:2px 0}
+footer a:hover{color:var(--brand)}
+footer .copy{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:700px){footer .cols{grid-template-columns:1fr}}
+
+/* language toggle (landing page) */
+[lang="bn"]{font-family:"Hind Siliguri",var(--font)}
+html[data-lang="en"] .t-bn{display:none}
+html[data-lang="bn"] .t-en{display:none}
+html:not([data-lang]) .t-bn{display:none}
+.pg{display:none}.pg.on{display:block}
+</style>
+</head>
+<body>
+<div class="pg" id="pg-home"><header class="top">
+  <div class="wrap">
+    <a class="logo" href="__BASE__?p=home" target="_top"><img src="https://shehransufyani.github.io/StoreFlow/icons/icon-192.png" alt="" width="36" height="36">Store Flow</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-m" href="#features"><span class="t-en">Features</span><span class="t-bn" lang="bn">সুবিধা</span></a>
+      <a class="hide-m" href="#pricing"><span class="t-en">Pricing</span><span class="t-bn" lang="bn">দাম</span></a>
+      <a class="hide-m" href="__BASE__?p=contact" target="_top"><span class="t-en">Contact</span><span class="t-bn" lang="bn">যোগাযোগ</span></a>
+      <button class="lang"  type="button" aria-label="Switch language">বাংলা</button>
+    </nav>
+  </div>
+</header><main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="t-en">For grocery, pharmacy, clothing and online shops</span><span class="t-bn" lang="bn">মুদি, ফার্মেসি, কাপড় ও অনলাইন দোকানের জন্য</span></span>
+      <h1><span class="t-en">Know your <em>stock, sales and profit</em> every day.</span><span class="t-bn" lang="bn">প্রতিদিন জানুন আপনার <em>স্টক, বিক্রি আর লাভ</em>।</span></h1>
+      <p class="lead"><span class="t-en">Store Flow replaces the paper khata. Make bills by tapping product pictures, keep track of who owes you money, and see what you earned today, on your phone, tablet or computer.</span><span class="t-bn" lang="bn">কাগজের খাতার বদলে স্টোর ফ্লো। পণ্যের ছবিতে ট্যাপ করে বিল করুন, কার কাছে কত বাকি দেখুন, আর আজ কত আয় হলো জানুন, ফোন, ট্যাবলেট বা কম্পিউটারে।</span></p>
+      <div class="cta">
+        <a class="btn primary" href="__BASE__" target="_top" rel="noopener"><span class="t-en">Start free 7-day trial</span><span class="t-bn" lang="bn">৭ দিন ফ্রি ব্যবহার শুরু করুন</span></a>
+        <a class="btn ghost" href="#pricing"><span class="t-en">See prices</span><span class="t-bn" lang="bn">দাম দেখুন</span></a>
+      </div>
+      <p class="fine"><span class="t-en">No payment needed for the trial. After 7 days, choose a plan or simply stop using it.</span><span class="t-bn" lang="bn">ট্রায়ালে কোনো টাকা লাগে না। ৭ দিন পর প্ল্যান নিন, না চাইলে ব্যবহার বন্ধ করুন।</span></p>
+    </div>
+    <div class="shot">
+      <img class="laptop" src="https://shehransufyani.github.io/StoreFlow/site/img/laptop-home.webp" width="1440" height="900" alt="Store Flow home screen on a laptop showing sales, profit, running costs and a daily sales chart">
+      <img class="phone" src="https://shehransufyani.github.io/StoreFlow/site/img/phone-home.webp" width="585" height="1266" alt="Store Flow home screen on a phone">
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2><span class="t-en">Everything a shop records, in one place</span><span class="t-bn" lang="bn">দোকানের সব হিসাব এক জায়গায়</span></h2>
+    <p class="sub"><span class="t-en">Works in English and Bangla. Keeps working when the internet drops and saves again when it comes back.</span><span class="t-bn" lang="bn">বাংলা ও ইংরেজিতে চলে। ইন্টারনেট চলে গেলেও কাজ চলে, ফিরে এলে আবার সেভ হয়।</span></p>
+    <div class="grid g3">
+      <div class="card"><div class="ic">🧾</div><h3><span class="t-en">Fast billing</span><span class="t-bn" lang="bn">দ্রুত বিল</span></h3><p><span class="t-en">Tap product pictures or scan a barcode. Cash, bKash, Nagad, Rocket, card or due. Stock goes down by itself.</span><span class="t-bn" lang="bn">ছবিতে ট্যাপ বা বারকোড স্ক্যান। ক্যাশ, বিকাশ, নগদ, রকেট, কার্ড বা বাকি। স্টক নিজে কমে।</span></p></div>
+      <div class="card"><div class="ic">📦</div><h3><span class="t-en">Stock you can trust</span><span class="t-bn" lang="bn">সঠিক স্টক</span></h3><p><span class="t-en">See what is running low before it runs out, and the total value of the stock in your shop.</span><span class="t-bn" lang="bn">কোন পণ্য কমে যাচ্ছে আগেই দেখুন, আর দোকানের মোট স্টকের দাম জানুন।</span></p></div>
+      <div class="card"><div class="ic">💰</div><h3><span class="t-en">Real profit</span><span class="t-bn" lang="bn">আসল লাভ</span></h3><p><span class="t-en">Sales minus product cost minus rent, bills and salary. See today, 7 days, 30 days or this month.</span><span class="t-bn" lang="bn">বিক্রি থেকে পণ্যের দাম, ভাড়া, বিল, বেতন বাদ দিয়ে আসল লাভ। আজ, ৭ দিন, ৩০ দিন বা এই মাস।</span></p></div>
+      <div class="card"><div class="ic">📒</div><h3><span class="t-en">Due (baki) list</span><span class="t-bn" lang="bn">বাকির খাতা</span></h3><p><span class="t-en">Who owes you and how much. Send a polite WhatsApp reminder in one tap and mark it paid.</span><span class="t-bn" lang="bn">কে কত টাকা বাকি রেখেছে। এক ট্যাপে হোয়াটসঅ্যাপে মনে করিয়ে দিন।</span></p></div>
+      <div class="card"><div class="ic">🚚</div><h3><span class="t-en">Facebook and COD orders</span><span class="t-bn" lang="bn">ফেসবুক ও ক্যাশ অন ডেলিভারি</span></h3><p><span class="t-en">Track orders from Facebook, Instagram and WhatsApp, what each courier still owes you, and pre-orders with pickup dates.</span><span class="t-bn" lang="bn">ফেসবুক, ইনস্টাগ্রাম ও হোয়াটসঅ্যাপের অর্ডার, কুরিয়ার কত টাকা দেবে, আর প্রি-অর্ডার এক জায়গায়।</span></p></div>
+      <div class="card"><div class="ic">📱</div><h3><span class="t-en">Any device</span><span class="t-bn" lang="bn">যেকোনো ডিভাইসে</span></h3><p><span class="t-en">Runs in the web browser of an Android phone, iPhone, tablet or computer. Nothing to install from a store.</span><span class="t-bn" lang="bn">অ্যান্ড্রয়েড, আইফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারে চলে। কিছু ইনস্টল করতে হয় না।</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="t-en">See it before you sign up</span><span class="t-bn" lang="bn">সাইন আপের আগে দেখে নিন</span></h2>
+    <p class="sub"><span class="t-en">Real screens from the app, shown with example data for a grocery shop.</span><span class="t-bn" lang="bn">অ্যাপের আসল স্ক্রিন, একটি মুদি দোকানের উদাহরণ তথ্য দিয়ে।</span></p>
+    <div class="screens">
+      <figure><img src="https://shehransufyani.github.io/StoreFlow/site/img/phone-sell.webp" width="585" height="1266" loading="lazy" alt="Sell screen: product pictures with prices and a bill total"><figcaption><span class="t-en">Sell</span><span class="t-bn" lang="bn">বিক্রি</span><span><span class="t-en">Tap items, review the bill, done.</span><span class="t-bn" lang="bn">পণ্য ট্যাপ করুন, বিল দেখুন, শেষ।</span></span></figcaption></figure>
+      <figure><img src="https://shehransufyani.github.io/StoreFlow/site/img/phone-due.webp" width="585" height="1266" loading="lazy" alt="Due list showing customers who owe money, with WhatsApp and Mark as paid buttons"><figcaption><span class="t-en">Dues</span><span class="t-bn" lang="bn">বাকি</span><span><span class="t-en">Remind on WhatsApp, mark as paid.</span><span class="t-bn" lang="bn">হোয়াটসঅ্যাপে মনে করান, পরিশোধ চিহ্নিত করুন।</span></span></figcaption></figure>
+      <figure><img src="https://shehransufyani.github.io/StoreFlow/site/img/phone-orders.webp" width="585" height="1266" loading="lazy" alt="Orders screen showing Facebook and Instagram orders with cash on delivery status"><figcaption><span class="t-en">Orders</span><span class="t-bn" lang="bn">অর্ডার</span><span><span class="t-en">Pending, sent, paid. Courier money too.</span><span class="t-bn" lang="bn">পেন্ডিং, পাঠানো, পরিশোধ। কুরিয়ারের টাকাও।</span></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="t-en">How it works</span><span class="t-bn" lang="bn">কীভাবে কাজ করে</span></h2>
+    <div class="grid g3 steps">
+      <div class="card"><h3><span class="t-en">Open the app and make an account</span><span class="t-bn" lang="bn">অ্যাপ খুলে অ্যাকাউন্ট করুন</span></h3><p><span class="t-en">Use your email or phone number and a password. You get 7 days with every feature, free.</span><span class="t-bn" lang="bn">ইমেইল বা ফোন নম্বর আর পাসওয়ার্ড দিয়ে। ৭ দিন সব সুবিধা ফ্রি।</span></p></div>
+      <div class="card"><h3><span class="t-en">Add your products</span><span class="t-bn" lang="bn">পণ্য যোগ করুন</span></h3><p><span class="t-en">Name, price, cost and stock. Or start with example data to try it first.</span><span class="t-bn" lang="bn">নাম, দাম, কেনা দাম ও স্টক। চাইলে আগে উদাহরণ তথ্য দিয়ে দেখে নিন।</span></p></div>
+      <div class="card"><h3><span class="t-en">Choose a plan if you like it</span><span class="t-bn" lang="bn">ভালো লাগলে প্ল্যান নিন</span></h3><p><span class="t-en">Pay with bKash, Nagad or Rocket inside the app. We check the payment and turn on your plan.</span><span class="t-bn" lang="bn">অ্যাপের ভেতরেই বিকাশ, নগদ বা রকেটে পেমেন্ট। আমরা যাচাই করে প্ল্যান চালু করি।</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2><span class="t-en">Simple prices in Taka</span><span class="t-bn" lang="bn">সহজ দাম, টাকায়</span></h2>
+    <p class="sub"><span class="t-en">Every plan starts with the same 7-day free trial. No automatic charges: you pay only when you choose to renew.</span><span class="t-bn" lang="bn">সব প্ল্যানে প্রথমে ৭ দিন ফ্রি। নিজে থেকে টাকা কাটে না, আপনি চাইলে তবেই রিনিউ করবেন।</span></p>
+    <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+      <div class="card price"><div class="tier">Shuru</div><div class="amt">৳500 <small><span class="t-en">/ month</span><span class="t-bn" lang="bn">/ মাস</span></small></div><p><span class="t-en">For a small shop starting out.</span><span class="t-bn" lang="bn">ছোট দোকানের শুরুতে।</span></p>
+        <ul><li><span class="t-en">Up to 50 products</span><span class="t-bn" lang="bn">৫০টি পর্যন্ত পণ্য</span></li><li><span class="t-en">Billing, stock, income and expenses</span><span class="t-bn" lang="bn">বিল, স্টক, আয়-ব্যয়</span></li><li><span class="t-en">Daily sales and profit</span><span class="t-bn" lang="bn">দৈনিক বিক্রি ও লাভ</span></li></ul></div>
+      <div class="card price"><div class="tier">Bepsha</div><div class="amt">৳800 <small><span class="t-en">/ month</span><span class="t-bn" lang="bn">/ মাস</span></small></div><p><span class="t-en">For a busy shop.</span><span class="t-bn" lang="bn">ব্যস্ত দোকানের জন্য।</span></p>
+        <ul><li><span class="t-en">Unlimited products</span><span class="t-bn" lang="bn">যত খুশি পণ্য</span></li><li><span class="t-en">Barcode scanning and product photos</span><span class="t-bn" lang="bn">বারকোড স্ক্যান ও পণ্যের ছবি</span></li><li><span class="t-en">30-day reports</span><span class="t-bn" lang="bn">৩০ দিনের রিপোর্ট</span></li></ul></div>
+      <div class="card price best"><span class="badge"><span class="t-en">Most complete</span><span class="t-bn" lang="bn">সবচেয়ে বেশি সুবিধা</span></span><div class="tier">Pro</div><div class="amt">৳1,200 <small><span class="t-en">/ month</span><span class="t-bn" lang="bn">/ মাস</span></small></div><p><span class="t-en">Everything in Bepsha, plus:</span><span class="t-bn" lang="bn">বেপসার সব, সাথে:</span></p>
+        <ul><li><span class="t-en">Due (baki) list and WhatsApp reminders</span><span class="t-bn" lang="bn">বাকির খাতা ও হোয়াটসঅ্যাপ রিমাইন্ডার</span></li><li><span class="t-en">Backup and Excel (CSV) export</span><span class="t-bn" lang="bn">ব্যাকআপ ও এক্সেল (CSV) এক্সপোর্ট</span></li><li><span class="t-en">Shop catalog and Facebook catalog feed</span><span class="t-bn" lang="bn">দোকানের ক্যাটালগ ও ফেসবুক ক্যাটালগ ফিড</span></li></ul></div>
+      <div class="card price"><div class="tier">Pro Yearly</div><div class="amt">৳10,000 <small><span class="t-en">/ year</span><span class="t-bn" lang="bn">/ বছর</span></small></div><p><span class="t-en">Pro for 12 months, paid once. Saves ৳4,400 against paying monthly.</span><span class="t-bn" lang="bn">১২ মাস প্রো, একবারে পেমেন্ট। মাসে মাসে দেওয়ার চেয়ে ৳৪,৪০০ কম।</span></p>
+        <ul><li><span class="t-en">Everything in Pro</span><span class="t-bn" lang="bn">প্রোর সব সুবিধা</span></li></ul></div>
+    </div>
+    <div class="note"><span class="t-en">Prices include everything; there are no setup fees. Payment is made by bKash, Nagad or Rocket "Send Money" to Store Flow's number shown in the app (+880 1951-134055), then you enter the Transaction ID. Your plan starts when we confirm the payment, usually within a few hours. Read the <a href="__BASE__?p=refund" target="_top">refund policy</a>.</span><span class="t-bn" lang="bn">দামের বাইরে কোনো খরচ নেই। অ্যাপে দেখানো স্টোর ফ্লোর নম্বরে (+৮৮০ ১৯৫১-১৩৪০৫৫) বিকাশ, নগদ বা রকেটে সেন্ড মানি করে ট্রানজেকশন আইডি দিন। পেমেন্ট যাচাই হলে প্ল্যান চালু হয়, সাধারণত কয়েক ঘণ্টার মধ্যে। <a href="__BASE__?p=refund" target="_top">রিফান্ড নীতি</a> পড়ুন।</span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2><span class="t-en">Questions</span><span class="t-bn" lang="bn">প্রশ্ন ও উত্তর</span></h2>
+    <details><summary><span class="t-en">Where is my shop data saved?</span><span class="t-bn" lang="bn">আমার দোকানের তথ্য কোথায় থাকে?</span></summary><p><span class="t-en">Online, in Store Flow's secure database hosted on Google's servers, so you can open it from another phone or computer. A copy is also kept in your browser so the app works when the internet drops. Only you (with your password) and the Store Flow team for support can access it. We never sell it. See the <a href="__BASE__?p=privacy" target="_top">privacy policy</a>.</span><span class="t-bn" lang="bn">অনলাইনে, গুগলের সার্ভারে রাখা স্টোর ফ্লোর নিরাপদ ডেটাবেসে, তাই অন্য ফোন বা কম্পিউটার থেকেও খুলতে পারবেন। ইন্টারনেট না থাকলেও চলার জন্য একটি কপি আপনার ব্রাউজারেও থাকে। শুধু আপনি (পাসওয়ার্ড দিয়ে) আর সাপোর্টের জন্য স্টোর ফ্লো টিম দেখতে পারে। আমরা কখনো বিক্রি করি না। <a href="__BASE__?p=privacy" target="_top">গোপনীয়তা নীতি</a> দেখুন।</span></p></details>
+    <details><summary><span class="t-en">Why does the app open on script.google.com?</span><span class="t-bn" lang="bn">অ্যাপটি script.google.com-এ কেন খোলে?</span></summary><p><span class="t-en">Store Flow runs on Google Apps Script, Google's platform for web apps. Google shows a small grey notice at the top of apps made this way. It is normal and does not mean anything is wrong.</span><span class="t-bn" lang="bn">স্টোর ফ্লো চলে গুগল অ্যাপস স্ক্রিপ্টে, যা গুগলের ওয়েব অ্যাপ প্ল্যাটফর্ম। এভাবে বানানো অ্যাপের উপরে গুগল একটি ছোট নোটিশ দেখায়। এটা স্বাভাবিক।</span></p></details>
+    <details><summary><span class="t-en">Will money be taken automatically?</span><span class="t-bn" lang="bn">টাকা কি নিজে থেকে কাটবে?</span></summary><p><span class="t-en">No. We never store card or wallet details and nothing renews by itself. When a plan is about to end, the app reminds you and you decide whether to pay again.</span><span class="t-bn" lang="bn">না। আমরা কার্ড বা ওয়ালেটের তথ্য রাখি না, কিছুই নিজে রিনিউ হয় না। প্ল্যান শেষ হওয়ার আগে অ্যাপ মনে করিয়ে দেয়, আপনি ঠিক করবেন আবার দেবেন কিনা।</span></p></details>
+    <details><summary><span class="t-en">What happens after the free trial?</span><span class="t-bn" lang="bn">ফ্রি ট্রায়ালের পর কী হয়?</span></summary><p><span class="t-en">The app locks until you choose a plan. Your data is kept, so you continue where you left off when you pay. If you do not want to continue, you can ask us to delete your account.</span><span class="t-bn" lang="bn">প্ল্যান না নেওয়া পর্যন্ত অ্যাপ বন্ধ থাকে। আপনার তথ্য থেকে যায়, পেমেন্ট করলে যেখানে ছিলেন সেখান থেকে শুরু। না চাইলে অ্যাকাউন্ট মুছে দিতে বলতে পারেন।</span></p></details>
+    <details><summary><span class="t-en">Can I get my money back?</span><span class="t-bn" lang="bn">টাকা ফেরত পাওয়া যায়?</span></summary><p><span class="t-en">Yes, in the cases listed in our <a href="__BASE__?p=refund" target="_top">refund policy</a>, for example a double payment, or if you ask within 3 days of a new plan starting.</span><span class="t-bn" lang="bn">হ্যাঁ, <a href="__BASE__?p=refund" target="_top">রিফান্ড নীতি</a>তে লেখা ক্ষেত্রে, যেমন দুবার পেমেন্ট হলে, বা নতুন প্ল্যান শুরুর ৩ দিনের মধ্যে চাইলে।</span></p></details>
+    <details><summary><span class="t-en">Do I need to install anything?</span><span class="t-bn" lang="bn">কিছু ইনস্টল করতে হবে?</span></summary><p><span class="t-en">No. Open the link in Chrome, Safari or any modern browser. You can add it to your home screen like an app.</span><span class="t-bn" lang="bn">না। ক্রোম, সাফারি বা যেকোনো আধুনিক ব্রাউজারে লিংক খুলুন। চাইলে হোম স্ক্রিনে অ্যাপের মতো রাখতে পারেন।</span></p></details>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="band">
+      <div><h2><span class="t-en">Try Store Flow free for 7 days</span><span class="t-bn" lang="bn">৭ দিন ফ্রি ব্যবহার করে দেখুন</span></h2><p><span class="t-en">Questions first? Message us on WhatsApp at +880 1951-134055.</span><span class="t-bn" lang="bn">আগে প্রশ্ন আছে? হোয়াটসঅ্যাপ করুন +৮৮০ ১৯৫১-১৩৪০৫৫।</span></p></div>
+      <div class="cta"><a class="btn primary" style="background:var(--brand-2)" href="__BASE__" target="_top" rel="noopener"><span class="t-en">Start free trial</span><span class="t-bn" lang="bn">ফ্রি শুরু করুন</span></a>
+      <a class="btn ghost" href="https://api.whatsapp.com/send?phone=8801951134055" target="_top" rel="noopener">WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+</main><footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Store Flow</h4><p style="margin:0">Run by Shehran Sufyani<br>Gulshan, Dhaka, Bangladesh<br>Phone / WhatsApp: <a style="display:inline" href="tel:+8801951134055" target="_top">+880 1951-134055</a><br>Email: <a style="display:inline" href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a></p></div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="__BASE__" target="_top" rel="noopener">Open the app</a></div>
+      <div><h4>Company</h4><a href="__BASE__?p=about" target="_top">About us</a><a href="__BASE__?p=contact" target="_top">Contact</a><a href="__BASE__?p=privacy" target="_top">Privacy policy</a><a href="__BASE__?p=terms" target="_top">Terms of service</a><a href="__BASE__?p=refund" target="_top">Refund policy</a></div>
+    </div>
+    <div class="copy">© 2026 Store Flow, Bangladesh. bKash, Nagad, Rocket, Facebook, WhatsApp and Google are trademarks of their owners; Store Flow is not affiliated with them.</div>
+  </div>
+</footer></div>
+<div class="pg" id="pg-privacy"><header class="top">
+  <div class="wrap">
+    <a class="logo" href="__BASE__?p=home" target="_top"><img src="https://shehransufyani.github.io/StoreFlow/icons/icon-192.png" alt="" width="36" height="36">Store Flow</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-m" href="__BASE__?p=home#features" target="_top"><span class="t-en">Features</span><span class="t-bn" lang="bn">সুবিধা</span></a>
+      <a class="hide-m" href="__BASE__?p=home#pricing" target="_top"><span class="t-en">Pricing</span><span class="t-bn" lang="bn">দাম</span></a>
+      <a class="hide-m" href="__BASE__?p=contact" target="_top"><span class="t-en">Contact</span><span class="t-bn" lang="bn">যোগাযোগ</span></a>
+      <button class="lang"  type="button" aria-label="Switch language">বাংলা</button>
+    </nav>
+  </div>
+</header><main class="doc">
+<h1>Privacy policy</h1>
+<p class="meta">Last updated 29 November 2026</p>
+<p>This policy explains what information Store Flow collects when you use our website and the Store Flow app, why we collect it, where it is kept and the choices you have. Store Flow is run by Shehran Sufyani, Gulshan, Dhaka, Bangladesh ("Store Flow", "we", "us"). You can reach us at <a href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a> or on WhatsApp at +880 1951-134055.</p>
+
+<div class="bn" lang="bn"><b>সংক্ষেপে:</b> আপনি অ্যাপে যা লেখেন (পণ্য, বিক্রি, বাকি, খরচ) তা গুগলের সার্ভারে রাখা স্টোর ফ্লোর ডেটাবেসে সেভ হয়, যাতে অন্য ডিভাইস থেকেও খুলতে পারেন। পাসওয়ার্ড এনক্রিপ্ট (হ্যাশ) করে রাখা হয়। আমরা আপনার তথ্য কখনো বিক্রি করি না, বিজ্ঞাপনে ব্যবহার করি না। যেকোনো সময় বললে ৩০ দিনের মধ্যে আপনার অ্যাকাউন্ট ও তথ্য মুছে দেওয়া হয়।</div>
+
+<h2>1. Information we collect</h2>
+<table>
+<tr><th>What</th><th>Why</th></tr>
+<tr><td><b>Account details:</b> your email address or mobile number, and your password. Passwords are stored only as a salted hash, never as plain text.</td><td>To create your account, let you log in from any device and reset your password.</td></tr>
+<tr><td><b>Shop details:</b> shop name and the settings you choose.</td><td>To show your shop name in the app and on receipts.</td></tr>
+<tr><td><b>Records you enter:</b> products, prices, costs, stock, sales, orders, income, expenses, and the names and phone numbers of customers you add to a due (baki) or order.</td><td>To provide the app: bills, stock counts, reports and reminders.</td></tr>
+<tr><td><b>Plan payments:</b> the plan, payment method (bKash, Nagad or Rocket), Transaction ID, the sending phone number and the date.</td><td>To check that your payment arrived and turn on your plan. We never ask for or receive your PIN, OTP, card or wallet password.</td></tr>
+<tr><td><b>Technical information:</b> basic logs kept by our hosting providers (Google for the app, GitHub for this website), such as IP address, browser type and time of access.</td><td>To keep the service working and secure.</td></tr>
+</table>
+<p>We do not use advertising cookies or third-party trackers inside the app. This website loads fonts from Google Fonts, which receives your IP address to deliver them.</p>
+
+<h2>2. Camera and microphone</h2>
+<p>The camera is used only when you tap "Scan with camera" to read a barcode. The image is processed in your browser and is not uploaded or stored. The microphone is used only when you tap the voice button for a quick bill. Speech is turned into text by your browser's built-in speech service (for example, Google in Chrome); Store Flow receives only the resulting text. You can deny both permissions and use the rest of the app normally.</p>
+
+<h2>3. Where your information is stored</h2>
+<p>The Store Flow app runs on Google Apps Script. Your account and shop records are stored in a database (Google Sheets) operated by Store Flow on Google's cloud servers, which may be located outside Bangladesh. A copy of your shop data is also kept in your own browser so the app can keep working when the internet drops; it is sent to the online database when you are back online.</p>
+
+<h2>4. How we use information</h2>
+<ul>
+<li>To run the app and save your records across your devices.</li>
+<li>To send service messages you ask for or need: password reset codes, plan access codes, plan renewal reminders and the daily sales summary email.</li>
+<li>To verify plan payments, prevent fraud and misuse, and give support when you contact us.</li>
+<li>To fix problems and improve the app, using records only as needed for that purpose.</li>
+</ul>
+<p>We do <b>not</b> sell your information, rent it, or use your shop records for advertising.</p>
+
+<h2>5. Who can see your information</h2>
+<ul>
+<li><b>You</b>, after logging in with your password.</li>
+<li><b>Store Flow</b>, only to provide support, verify payments, keep the service running or when the law requires it.</li>
+<li><b>Service providers</b> that host the service for us: Google (app and database) and GitHub (this website). They process data under their own security and privacy terms.</li>
+<li><b>Anyone you choose to message.</b> When you send a receipt or reminder by WhatsApp or SMS, the app opens your own WhatsApp or SMS app; the message is sent by you.</li>
+<li><b>Authorities</b>, if a valid legal request under the laws of Bangladesh requires it.</li>
+</ul>
+
+<h2>6. How long we keep it</h2>
+<p>We keep your account and records while your account exists, so you can come back after a plan ends. You can ask us to delete your account at any time and we will delete your account and shop records within 30 days. We may keep payment records (plan, amount, Transaction ID, date) as long as needed for accounting and to handle disputes.</p>
+
+<h2>7. Your choices and rights</h2>
+<ul>
+<li><b>See or copy your data:</b> use Backup or Excel (CSV) export in the app, or ask us for a copy.</li>
+<li><b>Correct it:</b> edit any record in the app, or ask us.</li>
+<li><b>Delete it:</b> delete records in the app, or ask us to delete your whole account.</li>
+</ul>
+<p>Send requests to <a href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a> or WhatsApp +880 1951-134055 from the email or phone number linked to your account. We reply within 7 days.</p>
+
+<h2>8. Security</h2>
+<p>All connections use HTTPS. Passwords are stored as salted hashes. Repeated wrong logins are blocked for a time. Access to the database is limited to the Store Flow account. No system is perfectly secure, so please use a strong password and keep it private.</p>
+
+<h2>9. Your customers' information</h2>
+<p>If you add your customers' names or phone numbers, you are responsible for having a fair reason to record them, and for using reminders politely. We use this information only to provide the app to you.</p>
+
+<h2>10. Children</h2>
+<p>Store Flow is a business tool for adults. It is not meant for anyone under 18, and we do not knowingly collect information from children.</p>
+
+<h2>11. Changes to this policy</h2>
+<p>If we change this policy, we will update the date at the top and, for important changes, tell you in the app before they take effect.</p>
+
+<h2>12. Contact</h2>
+<p>Shehran Sufyani, Gulshan, Dhaka, Bangladesh<br>Email: <a href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a><br>Phone / WhatsApp: <a href="tel:+8801951134055" target="_top">+880 1951-134055</a></p>
+</main><footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Store Flow</h4><p style="margin:0">Run by Shehran Sufyani<br>Gulshan, Dhaka, Bangladesh<br>Phone / WhatsApp: <a style="display:inline" href="tel:+8801951134055" target="_top">+880 1951-134055</a><br>Email: <a style="display:inline" href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a></p></div>
+      <div><h4>Product</h4><a href="__BASE__?p=home#features" target="_top">Features</a><a href="__BASE__?p=home#pricing" target="_top">Pricing</a><a href="__BASE__?p=home#faq" target="_top">Questions</a><a href="__BASE__" target="_top" rel="noopener">Open the app</a></div>
+      <div><h4>Company</h4><a href="__BASE__?p=about" target="_top">About us</a><a href="__BASE__?p=contact" target="_top">Contact</a><a href="__BASE__?p=privacy" target="_top">Privacy policy</a><a href="__BASE__?p=terms" target="_top">Terms of service</a><a href="__BASE__?p=refund" target="_top">Refund policy</a></div>
+    </div>
+    <div class="copy">© 2026 Store Flow, Bangladesh. bKash, Nagad, Rocket, Facebook, WhatsApp and Google are trademarks of their owners; Store Flow is not affiliated with them.</div>
+  </div>
+</footer></div>
+<div class="pg" id="pg-terms"><header class="top">
+  <div class="wrap">
+    <a class="logo" href="__BASE__?p=home" target="_top"><img src="https://shehransufyani.github.io/StoreFlow/icons/icon-192.png" alt="" width="36" height="36">Store Flow</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-m" href="__BASE__?p=home#features" target="_top"><span class="t-en">Features</span><span class="t-bn" lang="bn">সুবিধা</span></a>
+      <a class="hide-m" href="__BASE__?p=home#pricing" target="_top"><span class="t-en">Pricing</span><span class="t-bn" lang="bn">দাম</span></a>
+      <a class="hide-m" href="__BASE__?p=contact" target="_top"><span class="t-en">Contact</span><span class="t-bn" lang="bn">যোগাযোগ</span></a>
+      <button class="lang"  type="button" aria-label="Switch language">বাংলা</button>
+    </nav>
+  </div>
+</header><main class="doc">
+<h1>Terms of service</h1>
+<p class="meta">Last updated 29 November 2026</p>
+<p>These terms are an agreement between you and Store Flow, run by Shehran Sufyani, Gulshan, Dhaka, Bangladesh. By creating an account or using the Store Flow app you agree to them. If you do not agree, please do not use the app.</p>
+
+<div class="bn" lang="bn"><b>সংক্ষেপে:</b> ৭ দিন ফ্রি ট্রায়াল। এরপর মাসিক বা বাৎসরিক প্ল্যান, বিকাশ/নগদ/রকেটে পেমেন্ট, নিজে থেকে কোনো টাকা কাটে না। আপনার তথ্য আপনার, আমরা বিক্রি করি না। শুধু বৈধ ব্যবসার জন্য ব্যবহার করুন। বাংলাদেশের আইন প্রযোজ্য।</div>
+
+<h2>1. The service</h2>
+<p>Store Flow is a web app that helps shops record products, stock, sales, orders, dues, income and expenses, and see reports. It runs in a web browser on phones, tablets and computers and is hosted on Google Apps Script.</p>
+
+<h2>2. Your account</h2>
+<p>You must be at least 18 and use the app for a real business. Keep your password private; you are responsible for activity under your account. Tell us quickly if you think someone else has used it.</p>
+
+<h2>3. Free trial</h2>
+<p>Each new account gets one free trial of 7 days with all features. No payment details are needed. When the trial ends, the app locks until you choose a paid plan. Your records are kept.</p>
+
+<h2>4. Plans and prices</h2>
+<table>
+<tr><th>Plan</th><th>Price</th><th>Length</th></tr>
+<tr><td>Shuru</td><td>৳500</td><td>1 month</td></tr>
+<tr><td>Bepsha</td><td>৳800</td><td>1 month</td></tr>
+<tr><td>Pro</td><td>৳1,200</td><td>1 month</td></tr>
+<tr><td>Pro Yearly</td><td>৳10,000</td><td>12 months</td></tr>
+</table>
+<p>What each plan includes is shown on our <a href="__BASE__?p=home#pricing" target="_top">pricing section</a> and in the app. Prices are in Bangladeshi Taka. If we change prices, the new price applies only to payments made after the change, never to a plan you already paid for.</p>
+
+<h2>5. Payment</h2>
+<p>You pay by bKash, Nagad or Rocket "Send Money" to the Store Flow number shown in the app (+880 1951-134055) and enter the Transaction ID in the app. Your plan starts when we confirm the payment. Plans do not renew automatically; the app reminds you before a plan ends and you decide whether to pay again. Refunds follow our <a href="__BASE__?p=refund" target="_top">refund policy</a>.</p>
+
+<h2>6. Access codes</h2>
+<p>A plan may be delivered as a personal access code. It is for your business only. Do not share or sell it. We may switch off a code that is shared, copied or misused.</p>
+
+<h2>7. Your data</h2>
+<p>The records you enter belong to you. We store them as described in our <a href="__BASE__?p=privacy" target="_top">privacy policy</a> and use them only to provide the service. Keep your own backups too (Backup and Excel export are in the app); we are careful but cannot promise data can never be lost.</p>
+
+<h2>8. Acceptable use</h2>
+<p>Use Store Flow only for lawful business. Do not copy, resell or modify the app, try to get around plan limits, access other people's accounts, or use it to store illegal content or send spam.</p>
+
+<h2>9. Figures and advice</h2>
+<p>Reports are only as correct as what you enter. Store Flow does not give accounting, tax or legal advice.</p>
+
+<h2>10. Availability and changes</h2>
+<p>We work to keep the app running every day but it may sometimes be unavailable, for example during maintenance or problems with our hosting provider. We may improve or change features. If Store Flow is unavailable for more than 3 days in a row because of us, we will extend your plan by the lost days.</p>
+
+<h2>11. Liability</h2>
+<p>As far as the law allows, Store Flow is not responsible for indirect losses, lost profits or losses caused by wrong entries. Our total responsibility to you is limited to the amount you paid us in the last 3 months.</p>
+
+<h2>12. Ending your use</h2>
+<p>You can stop using Store Flow at any time and ask us to delete your account. We may suspend or close an account that breaks these terms, after telling you why where possible.</p>
+
+<h2>13. Changes to these terms</h2>
+<p>We may update these terms. We will change the date above and, for important changes, tell you in the app before they take effect.</p>
+
+<h2>14. Law</h2>
+<p>These terms follow the laws of Bangladesh. We will first try to solve any problem with you directly; please <a href="__BASE__?p=contact" target="_top">contact us</a>.</p>
+</main><footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Store Flow</h4><p style="margin:0">Run by Shehran Sufyani<br>Gulshan, Dhaka, Bangladesh<br>Phone / WhatsApp: <a style="display:inline" href="tel:+8801951134055" target="_top">+880 1951-134055</a><br>Email: <a style="display:inline" href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a></p></div>
+      <div><h4>Product</h4><a href="__BASE__?p=home#features" target="_top">Features</a><a href="__BASE__?p=home#pricing" target="_top">Pricing</a><a href="__BASE__?p=home#faq" target="_top">Questions</a><a href="__BASE__" target="_top" rel="noopener">Open the app</a></div>
+      <div><h4>Company</h4><a href="__BASE__?p=about" target="_top">About us</a><a href="__BASE__?p=contact" target="_top">Contact</a><a href="__BASE__?p=privacy" target="_top">Privacy policy</a><a href="__BASE__?p=terms" target="_top">Terms of service</a><a href="__BASE__?p=refund" target="_top">Refund policy</a></div>
+    </div>
+    <div class="copy">© 2026 Store Flow, Bangladesh. bKash, Nagad, Rocket, Facebook, WhatsApp and Google are trademarks of their owners; Store Flow is not affiliated with them.</div>
+  </div>
+</footer></div>
+<div class="pg" id="pg-refund"><header class="top">
+  <div class="wrap">
+    <a class="logo" href="__BASE__?p=home" target="_top"><img src="https://shehransufyani.github.io/StoreFlow/icons/icon-192.png" alt="" width="36" height="36">Store Flow</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-m" href="__BASE__?p=home#features" target="_top"><span class="t-en">Features</span><span class="t-bn" lang="bn">সুবিধা</span></a>
+      <a class="hide-m" href="__BASE__?p=home#pricing" target="_top"><span class="t-en">Pricing</span><span class="t-bn" lang="bn">দাম</span></a>
+      <a class="hide-m" href="__BASE__?p=contact" target="_top"><span class="t-en">Contact</span><span class="t-bn" lang="bn">যোগাযোগ</span></a>
+      <button class="lang"  type="button" aria-label="Switch language">বাংলা</button>
+    </nav>
+  </div>
+</header><main class="doc">
+<h1>Refund and cancellation policy</h1>
+<p class="meta">Last updated 29 November 2026</p>
+<p>Every Store Flow account starts with a free 7-day trial with all features, so you can be sure the app suits your shop before you pay anything. Plans are paid in advance and never renew automatically, so there is nothing to cancel: if you do not pay again, the plan simply ends.</p>
+
+<div class="bn" lang="bn"><b>সংক্ষেপে:</b> নতুন প্ল্যান শুরুর ৩ দিনের মধ্যে চাইলে পুরো টাকা ফেরত। দুবার পেমেন্ট বা বেশি টাকা পাঠালে বাড়তি টাকা ফেরত। পেমেন্টের ২ দিনের মধ্যে প্ল্যান চালু করতে না পারলে পুরো টাকা ফেরত। টাকা একই বিকাশ/নগদ/রকেট নম্বরে ৭ কার্যদিবসের মধ্যে পাঠানো হয়।</div>
+
+<h2>You get a full refund if</h2>
+<ul>
+<li><b>You change your mind within 3 days.</b> Ask within 3 days of a paid plan starting and we refund the full amount, no questions asked.</li>
+<li><b>You paid twice</b> for the same plan, or <b>sent more than the plan price</b>. We refund the extra amount.</li>
+<li><b>We could not turn on your plan</b> within 2 days of receiving your payment.</li>
+</ul>
+
+<h2>Service problems</h2>
+<p>If Store Flow is unavailable for more than 3 days in a row because of a problem on our side, we add the lost days to your plan. If you prefer, we refund the unused part of your plan instead.</p>
+
+<h2>When refunds are not given</h2>
+<ul>
+<li>After the first 3 days of a plan, for a change of mind. Your plan keeps working until its end date.</li>
+<li>When an account is closed for breaking our <a href="__BASE__?p=terms" target="_top">terms of service</a>, for example sharing or reselling an access code.</li>
+</ul>
+
+<h2>How to ask for a refund</h2>
+<ol>
+<li>Send us a message on WhatsApp at <a href="https://api.whatsapp.com/send?phone=8801951134055" target="_top" rel="noopener">+880 1951-134055</a> or email <a href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a>.</li>
+<li>Include your account email or phone number, the plan, and the Transaction ID of your payment.</li>
+<li>We reply within 2 working days. Approved refunds are sent to the same bKash, Nagad or Rocket number you paid from, in full, within 7 working days.</li>
+</ol>
+
+<h2>Questions</h2>
+<p>If something is not clear, <a href="__BASE__?p=contact" target="_top">contact us</a> before paying. We are happy to help.</p>
+</main><footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Store Flow</h4><p style="margin:0">Run by Shehran Sufyani<br>Gulshan, Dhaka, Bangladesh<br>Phone / WhatsApp: <a style="display:inline" href="tel:+8801951134055" target="_top">+880 1951-134055</a><br>Email: <a style="display:inline" href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a></p></div>
+      <div><h4>Product</h4><a href="__BASE__?p=home#features" target="_top">Features</a><a href="__BASE__?p=home#pricing" target="_top">Pricing</a><a href="__BASE__?p=home#faq" target="_top">Questions</a><a href="__BASE__" target="_top" rel="noopener">Open the app</a></div>
+      <div><h4>Company</h4><a href="__BASE__?p=about" target="_top">About us</a><a href="__BASE__?p=contact" target="_top">Contact</a><a href="__BASE__?p=privacy" target="_top">Privacy policy</a><a href="__BASE__?p=terms" target="_top">Terms of service</a><a href="__BASE__?p=refund" target="_top">Refund policy</a></div>
+    </div>
+    <div class="copy">© 2026 Store Flow, Bangladesh. bKash, Nagad, Rocket, Facebook, WhatsApp and Google are trademarks of their owners; Store Flow is not affiliated with them.</div>
+  </div>
+</footer></div>
+<div class="pg" id="pg-contact"><header class="top">
+  <div class="wrap">
+    <a class="logo" href="__BASE__?p=home" target="_top"><img src="https://shehransufyani.github.io/StoreFlow/icons/icon-192.png" alt="" width="36" height="36">Store Flow</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-m" href="__BASE__?p=home#features" target="_top"><span class="t-en">Features</span><span class="t-bn" lang="bn">সুবিধা</span></a>
+      <a class="hide-m" href="__BASE__?p=home#pricing" target="_top"><span class="t-en">Pricing</span><span class="t-bn" lang="bn">দাম</span></a>
+      <a class="hide-m" href="__BASE__?p=contact" target="_top"><span class="t-en">Contact</span><span class="t-bn" lang="bn">যোগাযোগ</span></a>
+      <button class="lang"  type="button" aria-label="Switch language">বাংলা</button>
+    </nav>
+  </div>
+</header><main class="doc">
+<h1>Contact us</h1>
+<p class="meta">We reply within 24 hours, usually much sooner.</p>
+<p>Questions before you start, help with the app, a payment, or a refund: message us any way below.</p>
+<ul class="contact-list">
+<li><b>WhatsApp (fastest)</b><a href="https://api.whatsapp.com/send?phone=8801951134055" target="_top" rel="noopener">+880 1951-134055</a></li>
+<li><b>Phone</b><a href="tel:+8801951134055" target="_top">+880 1951-134055</a></li>
+<li><b>Email</b><a href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a></li>
+<li><b>Business</b>Store Flow, run by Shehran Sufyani<br>Gulshan, Dhaka, Bangladesh</li>
+</ul>
+<div class="bn" lang="bn">প্রশ্ন, সাহায্য, পেমেন্ট বা রিফান্ড: হোয়াটসঅ্যাপে মেসেজ করুন +৮৮০ ১৯৫১-১৩৪০৫৫। সাধারণত কয়েক ঘণ্টার মধ্যে উত্তর দিই।</div>
+<p>For payments or refunds, please include your account email or phone number and the Transaction ID.</p>
+<p>See also: <a href="__BASE__?p=about" target="_top">About us</a> · <a href="__BASE__?p=privacy" target="_top">Privacy policy</a> · <a href="__BASE__?p=terms" target="_top">Terms of service</a> · <a href="__BASE__?p=refund" target="_top">Refund policy</a></p>
+</main><footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Store Flow</h4><p style="margin:0">Run by Shehran Sufyani<br>Gulshan, Dhaka, Bangladesh<br>Phone / WhatsApp: <a style="display:inline" href="tel:+8801951134055" target="_top">+880 1951-134055</a><br>Email: <a style="display:inline" href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a></p></div>
+      <div><h4>Product</h4><a href="__BASE__?p=home#features" target="_top">Features</a><a href="__BASE__?p=home#pricing" target="_top">Pricing</a><a href="__BASE__?p=home#faq" target="_top">Questions</a><a href="__BASE__" target="_top" rel="noopener">Open the app</a></div>
+      <div><h4>Company</h4><a href="__BASE__?p=about" target="_top">About us</a><a href="__BASE__?p=contact" target="_top">Contact</a><a href="__BASE__?p=privacy" target="_top">Privacy policy</a><a href="__BASE__?p=terms" target="_top">Terms of service</a><a href="__BASE__?p=refund" target="_top">Refund policy</a></div>
+    </div>
+    <div class="copy">© 2026 Store Flow, Bangladesh. bKash, Nagad, Rocket, Facebook, WhatsApp and Google are trademarks of their owners; Store Flow is not affiliated with them.</div>
+  </div>
+</footer></div>
+<div class="pg" id="pg-about"><header class="top">
+  <div class="wrap">
+    <a class="logo" href="__BASE__?p=home" target="_top"><img src="https://shehransufyani.github.io/StoreFlow/icons/icon-192.png" alt="" width="36" height="36">Store Flow</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-m" href="__BASE__?p=home#features" target="_top"><span class="t-en">Features</span><span class="t-bn" lang="bn">সুবিধা</span></a>
+      <a class="hide-m" href="__BASE__?p=home#pricing" target="_top"><span class="t-en">Pricing</span><span class="t-bn" lang="bn">দাম</span></a>
+      <a class="hide-m" href="__BASE__?p=contact" target="_top"><span class="t-en">Contact</span><span class="t-bn" lang="bn">যোগাযোগ</span></a>
+      <button class="lang"  type="button" aria-label="Switch language">বাংলা</button>
+    </nav>
+  </div>
+</header><main class="doc">
+<h1>About Store Flow</h1>
+<p class="meta">Made in Bangladesh, for shops in Bangladesh.</p>
+<p>Most small shops in Bangladesh still keep their accounts in a paper khata. It works, until you want to know your real profit for the month, which products are about to run out, or exactly how much each customer owes. Store Flow is a simple app that answers those questions without needing an accountant or an expensive computer system.</p>
+<p>It works in Bangla and English, on the phone or computer the shop already has, and keeps working when the internet drops. Shop owners can try every feature free for 7 days, then pay a monthly or yearly plan in Taka with bKash, Nagad or Rocket.</p>
+<h2>Who we are</h2>
+<p>Store Flow is run by Shehran Sufyani, based in Gulshan, Dhaka, Bangladesh. We build and support the app ourselves and answer every message personally.</p>
+<h2>How the app is hosted</h2>
+<p>The Store Flow app runs on Google Apps Script, Google's platform for web apps, at a script.google.com address. Shop records are stored in Store Flow's database on Google's cloud servers. This website is hosted on GitHub Pages. Read the details in our <a href="__BASE__?p=privacy" target="_top">privacy policy</a>.</p>
+<h2>Our promises</h2>
+<ul>
+<li>Clear prices in Taka, with no hidden fees and no automatic charges.</li>
+<li>Your shop data is yours. We never sell it or use it for ads.</li>
+<li>A fair <a href="__BASE__?p=refund" target="_top">refund policy</a>.</li>
+<li>Real help on WhatsApp from the people who make the app.</li>
+</ul>
+<p><a class="btn primary" href="__BASE__" target="_top" rel="noopener">Start free 7-day trial</a> &nbsp; <a class="btn ghost" href="__BASE__?p=contact" target="_top">Contact us</a></p>
+</main><footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Store Flow</h4><p style="margin:0">Run by Shehran Sufyani<br>Gulshan, Dhaka, Bangladesh<br>Phone / WhatsApp: <a style="display:inline" href="tel:+8801951134055" target="_top">+880 1951-134055</a><br>Email: <a style="display:inline" href="mailto:shehransufyani@gmail.com" target="_top">shehransufyani@gmail.com</a></p></div>
+      <div><h4>Product</h4><a href="__BASE__?p=home#features" target="_top">Features</a><a href="__BASE__?p=home#pricing" target="_top">Pricing</a><a href="__BASE__?p=home#faq" target="_top">Questions</a><a href="__BASE__" target="_top" rel="noopener">Open the app</a></div>
+      <div><h4>Company</h4><a href="__BASE__?p=about" target="_top">About us</a><a href="__BASE__?p=contact" target="_top">Contact</a><a href="__BASE__?p=privacy" target="_top">Privacy policy</a><a href="__BASE__?p=terms" target="_top">Terms of service</a><a href="__BASE__?p=refund" target="_top">Refund policy</a></div>
+    </div>
+    <div class="copy">© 2026 Store Flow, Bangladesh. bKash, Nagad, Rocket, Facebook, WhatsApp and Google are trademarks of their owners; Store Flow is not affiliated with them.</div>
+  </div>
+</footer></div>
+<script>
+(function(){
+  var P='__PAGE__', h=document.documentElement;
+  var el=document.getElementById('pg-'+P)||document.getElementById('pg-home'); el.className+=' on';
+  var bs=document.querySelectorAll('.lang');
+  function set(l){h.setAttribute('data-lang',l);h.lang=l;for(var i=0;i<bs.length;i++)bs[i].textContent=l==='en'?'বাংলা':'English';try{localStorage.setItem('sf-site-lang',l)}catch(e){}}
+  var s=null;try{s=localStorage.getItem('sf-site-lang')}catch(e){}
+  set(s==='bn'?'bn':'en');
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){set(h.getAttribute('data-lang')==='en'?'bn':'en')});
+})();
+</script>
+</body>
+</html>

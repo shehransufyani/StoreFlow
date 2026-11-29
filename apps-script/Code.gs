@@ -25,6 +25,7 @@ var PRICES = { basic: 500, standard: 800, pro: 1200, yearly: 10000 };
 
 /* ---------- web app ---------- */
 function doGet(e) {
+  if (e && e.parameter && e.parameter.p) return site_(e.parameter.p);
   if (e && e.parameter && e.parameter.feed) return catalogFeed_(e.parameter.feed);
   if (e && e.parameter && e.parameter.admin) return HtmlService.createHtmlOutputFromFile('Admin').setTitle('Store Flow Admin')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
@@ -893,3 +894,17 @@ function adminEmailCode(key, code, to) {
   return true;
 }
 
+
+/* ---------- public website (?p=home|privacy|terms|refund|contact|about), used as the Google Ads landing page ---------- */
+function site_(p) {
+  var titles = { home: 'Store Flow: stock, sales and cash app for shops in Bangladesh', privacy: 'Privacy policy | Store Flow',
+    terms: 'Terms of service | Store Flow', refund: 'Refund policy | Store Flow', contact: 'Contact us | Store Flow', about: 'About Store Flow' };
+  p = String(p).toLowerCase();
+  if (!titles[p]) p = 'home';
+  var base = PropertiesService.getScriptProperties().getProperty('APP_URL') || '';
+  if (!base) { try { base = ScriptApp.getService().getUrl(); } catch (err) {} }
+  var html = HtmlService.createHtmlOutputFromFile('Site').getContent().replace('__PAGE__', p).split('__BASE__').join(base);
+  return HtmlService.createHtmlOutput(html).setTitle(titles[p])
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setFaviconUrl('https://shehransufyani.github.io/StoreFlow/icons/icon-192.png');
+}
