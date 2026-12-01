@@ -28,7 +28,8 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.p) return site_(e.parameter.p);
   if (e && e.parameter && e.parameter.feed) return catalogFeed_(e.parameter.feed);
   if (e && e.parameter && e.parameter.admin) return HtmlService.createHtmlOutputFromFile('Admin').setTitle('Store Flow Admin')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setFaviconUrl('https://raw.githubusercontent.com/shehransufyani/StoreFlow/3f2490b402b7371fc457a079f46ff038e736b666/icons/admin-192.png');
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Store Flow')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
@@ -95,20 +96,36 @@ function appLink_(code) {
 }
 
 /* ---------- shop data ---------- */
-/** Returns everything stored for this account: {products:[], sales:[], entries:[], meta:[]} */
+/** Returns everything stored for this account: {products:[], sales:[], entries:[], meta:[]}.
+ *  If the sheet holds the same item twice (an old save bug), only the copy the app last saved is returned. */
 function loadAll(token) {
   var c = { code: auth_(token).id };
   var out = { products: [], sales: [], entries: [], orders: [], meta: [] };
   var sh = sheet_('data'), last = sh.getLastRow();
   if (last < 2) return out;
-  var rows = sh.getRange(2, 1, last - 1, 5).getValues();
+  var rows = sh.getRange(2, 1, last - 1, 5).getValues(), pick = {}, order = [];
   for (var i = 0; i < rows.length; i++) {
     if (norm_(rows[i][0]) !== c.code || !out[rows[i][1]]) continue;
-    try { out[rows[i][1]].push(JSON.parse(rows[i][4])); } catch (e) {}
+    var k = rows[i][1] + '|' + rows[i][2];
+    if (!(k in pick)) order.push(k);
+    if (!(k in pick) || newer_(rows[i], rows[pick[k]])) pick[k] = i;
   }
+  order.forEach(function (k) { var r = rows[pick[k]]; try { out[r[1]].push(JSON.parse(r[4])); } catch (e) {} });
   return out;
 }
-/** ops: [{op:'put'|'del'|'clear', store, id, obj}] applied in order. Writes need a running trial or a plan that has not ended. */
+/** Which of two Data rows for the same item is the one to keep: the later save, or the lower row when the times tie. */
+function newer_(a, b) { var ta = +new Date(a[3]) || 0, tb = +new Date(b[3]) || 0; return ta >= tb; }
+/** Deletes sheet rows (row numbers), merging neighbours into one call so big clean-ups stay fast. */
+function deleteRows_(sh, list) {
+  list = list.filter(function (r, i, x) { return r > 1 && x.indexOf(r) === i; }).sort(function (a, b) { return b - a; });
+  for (var i = 0; i < list.length;) {
+    var j = i; while (j + 1 < list.length && list[j + 1] === list[j] - 1) j++;
+    sh.deleteRows(list[j], j - i + 1);
+    i = j + 1;
+  }
+}
+/** ops: [{op:'put'|'del'|'clear', store, id, obj}] applied in order. Writes need a running trial or a plan that has not ended.
+ *  Each item has exactly one row: a put updates it and removes any extra copies of it. */
 function saveBatch(token, ops) {
   var a = auth_(token);
   if (!trialOn_(a) && !usable_(a.code)) throw new Error('LOCKED');
@@ -116,9 +133,15 @@ function saveBatch(token, ops) {
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var sh = sheet_('data'), last = sh.getLastRow();
-    var keys = last > 1 ? sh.getRange(2, 1, last - 1, 3).getValues() : [];
+    var keys = last > 1 ? sh.getRange(2, 1, last - 1, 4).getValues() : [];
+    // index: key -> row number to keep (or 'aN' = appended in this batch); extra copies of a key go to deleteRows.
     var index = {}, deleteRows = [], appends = [];
-    for (var i = 0; i < keys.length; i++) index[norm_(keys[i][0]) + '|' + keys[i][1] + '|' + keys[i][2]] = i + 2;
+    for (var i = 0; i < keys.length; i++) {
+      if (norm_(keys[i][0]) !== c.code) continue;
+      var k = c.code + '|' + keys[i][1] + '|' + keys[i][2];
+      if (!(k in index)) { index[k] = i + 2; continue; }
+      if (newer_(keys[i], keys[index[k] - 2])) { deleteRows.push(index[k]); index[k] = i + 2; } else deleteRows.push(i + 2);
+    }
     (ops || []).forEach(function (o) {
       if (STORES.indexOf(o.store) < 0) return;
       if (o.op === 'clear') {
@@ -144,9 +167,32 @@ function saveBatch(token, ops) {
     });
     appends = appends.filter(function (r) { return r; });
     if (appends.length) sh.getRange(sh.getLastRow() + 1, 1, appends.length, 5).setValues(appends);
-    deleteRows.sort(function (a, b) { return b - a; }).forEach(function (r) { if (r > 1) sh.deleteRow(r); });
+    deleteRows_(sh, deleteRows);
   } finally { lock.releaseLock(); }
   return true;
+}
+/** Sheet menu: removes duplicate copies of the same item in Data, keeping the copy saved last. Makes a backup sheet first. */
+function menuCleanDuplicates() {
+  var ui = SpreadsheetApp.getUi(), r = cleanDuplicates_();
+  ui.alert('Duplicates removed', r.n ? r.n + ' extra copies were removed. A copy of the old Data sheet was kept as "' + r.backup + '".' : 'No duplicates found.', ui.ButtonSet.OK);
+}
+function cleanDuplicates_() {
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    var sh = sheet_('data'), last = sh.getLastRow();
+    if (last < 2) return { n: 0 };
+    var rows = sh.getRange(2, 1, last - 1, 4).getValues(), keep = {}, drop = [];
+    for (var i = 0; i < rows.length; i++) {
+      var k = norm_(rows[i][0]) + '|' + rows[i][1] + '|' + rows[i][2];
+      if (!(k in keep)) { keep[k] = i; continue; }
+      if (newer_(rows[i], rows[keep[k]])) { drop.push(keep[k] + 2); keep[k] = i; } else drop.push(i + 2);
+    }
+    if (!drop.length) return { n: 0 };
+    var name = 'Data backup ' + Utilities.formatDate(new Date(), 'Asia/Dhaka', 'yyyy-MM-dd HH:mm');
+    sh.copyTo(ss_()).setName(name).hideSheet();
+    deleteRows_(sh, drop);
+    return { n: drop.length, backup: name };
+  } finally { lock.releaseLock(); }
 }
 
 /* ---------- plan payments ---------- */
@@ -255,6 +301,7 @@ function onOpen() {
     .addItem('Reset password of selected account', 'menuResetPassword')
     .addSeparator()
     .addItem('Update owner dashboard', 'menuDashboard')
+    .addItem('Remove duplicate products and sales', 'menuCleanDuplicates')
     .addItem('Send renewal reminders now', 'menuReminders')
     .addSeparator()
     .addItem('Open admin panel', 'menuAdmin')
@@ -812,10 +859,12 @@ function adminData(key) {
     var myPays = pays.filter(function (p) { return (p.login && p.login === login) || (p.code && codes.some(function (x) { return x.code === p.code && x.account === a.id; })); });
     var phone = (c && c.phone) || (myPays[0] && myPays[0].phone) || (email ? '' : login);
     var trialEnd = a.trialStart ? a.trialStart + TRIAL_MS : 0;
-    var status = c && c.master ? 'owner' : c && c.active && c.exp > now ? 'paid' : c && !c.active ? 'off' : trialEnd > now && !c ? 'trial' : c ? 'ended' : a.trialStart ? 'trial-ended' : 'new';
+    var cancelled = c && !c.master && c.exp <= now && /Cancelled \d/.test(c.note);
+    var status = c && c.master ? 'owner' : c && c.active && c.exp > now ? 'paid' : cancelled ? 'cancelled' : c && !c.active ? 'off' : trialEnd > now && !c ? 'trial' : c ? 'ended' : a.trialStart ? 'trial-ended' : 'new';
     var paid = myPays.filter(function (p) { return !/^(off|refunded|rejected)/i.test(p.status) && !/^check/i.test(p.status); });
     return { id: a.id, shop: a.shop || (c && c.biz) || '', login: login, email: email, phone: phone, created: a.created, last: a.last, trialEnd: trialEnd,
              code: a.code, tier: c ? (c.tier === 'pro' && /yearly/i.test(c.note) ? 'yearly' : c.tier) : '', exp: c ? c.exp : 0, codeActive: c ? c.active : false,
+             cancelNote: cancelled ? (c.note.match(/Cancelled [^|]*/) || [''])[0].trim() : '', canUndo: cancelled && !!cancelled_(c.code),
              status: status, payments: myPays, paidTotal: paid.reduce(function (s, p) { return s + p.amount; }, 0), lastPaid: myPays.length ? Math.max.apply(null, myPays.map(function (p) { return p.at; })) : 0 };
   });
   var used = {}; shops.forEach(function (x) { if (x.code) used[x.code] = 1; });
@@ -849,9 +898,48 @@ function adminUpdateCode(key, code, o) {
     note = o.plan === 'yearly' ? (/yearly/i.test(note) ? note : 'Yearly · ' + note) : note.replace(/Yearly · /i, '');
     sh.getRange(c.row, 4).setValue(tier); sh.getRange(c.row, 8).setValue(note);
   }
-  if (o.exp) { var d = new Date(+o.exp); d.setHours(23, 59, 59, 0); sh.getRange(c.row, 5).setValue(d); }
+  if (o.exp) {
+    var d = new Date(+o.exp); d.setHours(23, 59, 59, 0); sh.getRange(c.row, 5).setValue(d);
+    if (d.getTime() > Date.now()) uncancel_(c, sh);
+  }
   if (o.active === true || o.active === false) sh.getRange(c.row, 6).setValue(o.active ? 'active' : 'off');
   return true;
+}
+/* Cancelling a subscription ends the plan today: the code's end date moves to now, so the app shows
+   "plan ended" the next time it checks (the shop does not fall back to the free trial). The old end date
+   is kept in Script Properties so the owner can undo it. */
+function cancelled_(code) { var v = PropertiesService.getScriptProperties().getProperty('cancel:' + norm_(code)); return v ? JSON.parse(v) : null; }
+function uncancel_(c, sh) {
+  var note = String(sh.getRange(c.row, 8).getValue() || '');
+  if (/Cancelled \d/.test(note)) sh.getRange(c.row, 8).setValue(note.replace(/Cancelled \d[^|]*\| ?/, ''));
+  PropertiesService.getScriptProperties().deleteProperty('cancel:' + c.code);
+}
+/** Cancel a shop's subscription now. The shop loses paid access the next time the app checks. */
+function adminCancelPlan(key, code, reason) {
+  adminAuth_(key);
+  var c = findCode_(code); if (!c) throw new Error('NO_CODE');
+  if (c.master) throw new Error('MASTER');
+  if (!(c.active && c.exp > Date.now())) throw new Error('NOT_ACTIVE');
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = sheet_('codes'), note = String(sh.getRange(c.row, 8).getValue() || ''), now = new Date(Date.now() - 1000);
+    reason = String(reason || '').replace(/[|\s]+/g, ' ').trim().slice(0, 120);
+    PropertiesService.getScriptProperties().setProperty('cancel:' + c.code, JSON.stringify({ exp: c.exp, at: now.getTime(), reason: reason }));
+    sh.getRange(c.row, 5).setValue(now);
+    sh.getRange(c.row, 8).setValue('Cancelled ' + fmt_(now) + ' (was until ' + fmt_(c.exp) + ')' + (reason ? ': ' + reason : '') + ' | ' + note);
+  } finally { lock.releaseLock(); }
+  return true;
+}
+/** Undo a cancel: the plan gets its old end date back (or 1 month from today if that date has passed). */
+function adminUndoCancel(key, code) {
+  adminAuth_(key);
+  var c = findCode_(code); if (!c) throw new Error('NO_CODE');
+  var info = cancelled_(c.code); if (!info) throw new Error('NOT_CANCELLED');
+  var sh = sheet_('codes'), exp = new Date(info.exp);
+  if (exp.getTime() <= Date.now()) { exp = new Date(); exp.setMonth(exp.getMonth() + 1); exp.setHours(23, 59, 59, 0); }
+  sh.getRange(c.row, 5).setValue(exp); sh.getRange(c.row, 6).setValue('active');
+  uncancel_(c, sh);
+  return exp.getTime();
 }
 /** Approve or reject a payment waiting to be checked. Approving gives the shop its code straight away. */
 function adminPayment(key, row, action) {
