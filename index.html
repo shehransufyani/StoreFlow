@@ -958,7 +958,7 @@ const optName=k=>{ const o=OPT[k]||{tier:k}; return (o.f?t("fTitle")+" · ":"")+
 const YEARLY={tier:"pro",price:TIERS.pro.yprice,months:12};
 const yearlySave=()=>TIERS.pro.price*12-YEARLY.price;
 const prodLimit=()=>curTier()==="basic"?CONFIG.basicLimit:CONFIG.productLimit;
-const trialFree=()=>GAS&&!!S.auth&&!S.auth.trialStart&&!(S.access&&S.access.exp>=Date.now());
+const trialFree=()=>GAS&&!!S.auth&&!S.auth.trialStart&&!S.access;
 const foundingOpen=()=>GAS&&S.auth&&(S.auth.founder||(S.auth.foundingLeft||0)>0);
 const BASE_FEATURES=["b_sell","b_products","b_cashbook","b_reports","b_low","b_receipt","b_lang"];
 const PAID_FEATURES=["unlimited","barcode","photos","reports","orders","due","export","shop",...(CONFIG.ai?["ai"]:[])];
@@ -986,7 +986,7 @@ function curTier(){
   return "free";
 }
 const trialTier=()=>GAS&&S.auth&&S.auth.trialPlan==="standard"?"standard":"pro";
-const inDemo=()=>!(S.access&&S.access.exp>=Date.now())&&Date.now()<demoEnd();
+const inDemo=()=>!S.access&&Date.now()<demoEnd(); // a shop that has had a paid code (even ended or cancelled) does not get a trial
 const can=f=>{const tr=curTier(); return !!tr&&TIERS[tr].features.includes(f);};
 const minTier=f=>PLAN_ORDER.find(k=>TIERS[k].features.includes(f))||"pro";
 const lockIc=()=>`<span class="lockic" aria-hidden="true">${I.lock}</span>`;

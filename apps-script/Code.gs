@@ -501,7 +501,7 @@ function startTrial(token, plan) {
   var a = auth_(token);
   plan = plan === 'standard' ? 'standard' : 'pro';
   if (a.trialStart) throw new Error('TRIAL_USED');
-  if (usable_(a.code)) throw new Error('HAS_PLAN');
+  if (a.code) throw new Error('HAS_PLAN'); // shops that already had a paid plan do not get a trial
   a.trialStart = Date.now(); a.trialPlan = plan;
   var sh = sheet_('accounts');
   sh.getRange(a.row, 5).setValue(new Date(a.trialStart)); sh.getRange(a.row, 11).setValue(plan);
@@ -909,7 +909,7 @@ function adminData(key) {
     // Everyone without a running paid plan is on the Free plan. 'trial' = Free shop trying Bepsha or Pro for 7 days.
     // 'ended', 'cancelled' and 'off' are also on Free now; they say why the paid plan stopped.
     var paidNow = c && c.active && c.exp > now;
-    var status = c && c.master ? 'owner' : paidNow ? 'paid' : trialEnd > now ? 'trial' : cancelled ? 'cancelled' : c && !c.active ? 'off' : c ? 'ended' : 'free';
+    var status = c && c.master ? 'owner' : paidNow ? 'paid' : trialEnd > now && !c ? 'trial' : cancelled ? 'cancelled' : c && !c.active ? 'off' : c ? 'ended' : 'free';
     var paid = myPays.filter(function (p) { return !/^(off|refunded|rejected)/i.test(p.status) && !/^check/i.test(p.status); });
     return { id: a.id, shop: a.shop || (c && c.biz) || '', login: login, email: email, phone: phone, created: a.created, last: a.last, trialEnd: trialEnd,
              code: a.code, tier: c ? planKey_(c.tier, c.note) : '', exp: c ? c.exp : 0, codeActive: c ? c.active : false,
