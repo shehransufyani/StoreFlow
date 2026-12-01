@@ -8,20 +8,53 @@
  * Bind this script to a Google Sheet (Extensions > Apps Script) and deploy it as a web app.
  */
 
-var PLANS = { basic: 'Shuru (৳500)', standard: 'Bepsha (৳800)', pro: 'Pro (৳1200)' };
-/** Payment options people can pay for. Pro Yearly gives a 12-month Pro code. */
-var PAY_PLANS = { basic: PLANS.basic, standard: PLANS.standard, pro: PLANS.pro, yearly: 'Pro Yearly (৳10000)' };
-function payTerms_(opt) { return opt === 'yearly' ? { tier: 'pro', months: 12, note: 'Yearly · ' } : { tier: opt, months: 1, note: '' }; }
+/* Plans (Dec 2026): Free (no code needed), Bepsha and Pro, each monthly or yearly (yearly = 10 months' price),
+   and Founding 100: the first 100 shops get Pro for ৳200 a month (or ৳2,000 a year) for life.
+   Shuru (basic) is no longer sold; old Shuru codes keep working. Code tiers stay basic/standard/pro;
+   "Yearly · " and "Founding · " at the start of a code's Note mark yearly and founding codes. */
+var PLANS = { basic: 'Shuru (৳500)', standard: 'Bepsha (৳499)', pro: 'Pro (৳999)' };
+/** Payment options people can pay for. */
+var PAY_PLANS = { standard: 'Bepsha monthly (৳499)', standard_y: 'Bepsha yearly (৳4990)', pro: 'Pro monthly (৳999)', yearly: 'Pro yearly (৳9990)',
+  founding: 'Founding Pro monthly (৳200)', founding_y: 'Founding Pro yearly (৳2000)', basic: 'Shuru old plan (৳500)' };
+var FOUNDING_SEATS = 100;
+function payTerms_(opt) {
+  return ({ standard_y: { tier: 'standard', months: 12, note: 'Yearly · ' }, yearly: { tier: 'pro', months: 12, note: 'Yearly · ' },
+    founding: { tier: 'pro', months: 1, note: 'Founding · ' }, founding_y: { tier: 'pro', months: 12, note: 'Founding · Yearly · ' } })[opt] ||
+    { tier: opt, months: 1, note: '' };
+}
+/** The payment option a code stands for, from its tier and note: standard, standard_y, pro, yearly, founding, founding_y, basic. */
+function planKey_(tier, note) {
+  tier = String(tier || '').toLowerCase(); note = String(note || '');
+  var y = /yearly/i.test(note);
+  if (/founding/i.test(note)) return y ? 'founding_y' : 'founding';
+  if (tier === 'pro') return y ? 'yearly' : 'pro';
+  if (tier === 'standard') return y ? 'standard_y' : 'standard';
+  return tier;
+}
+/** Founding 100: seats taken = shops (or unused codes) with a founding code that is not switched off. */
+function foundingTaken_() {
+  var seen = {};
+  rows_('codes', 9).forEach(function (r) {
+    if (!/founding/i.test(String(r[7] || '')) || String(r[5] || 'active').toLowerCase() !== 'active') return;
+    seen[String(r[8] || '') || norm_(r[0])] = 1;
+  });
+  return Object.keys(seen).length;
+}
+function foundingLeft_() { return Math.max(0, FOUNDING_SEATS - foundingTaken_()); }
+/** A founding shop keeps the ৳200 price for life, even after a break. */
+function isFounder_(a) {
+  return rows_('codes', 9).some(function (r) { return String(r[8] || '') === a.id && /founding/i.test(String(r[7] || '')) && String(r[5] || 'active').toLowerCase() === 'active'; });
+}
 var SHEETS = {
   codes:    ['Code', 'Business', 'Phone', 'Plan', 'Expires', 'Status', 'Created', 'Note', 'Account'],
   payments: ['Paid at', 'Package', 'Method', 'Transaction ID', 'Store name', 'Phone', 'Status', 'Access code', 'Account'],
   data:     ['Code', 'Store', 'ID', 'Updated', 'JSON'],
-  accounts: ['ID', 'Login', 'Shop', 'Created', 'Trial started', 'Code', 'Last login', 'Hash', 'Salt', 'Reset']
+  accounts: ['ID', 'Login', 'Shop', 'Created', 'Trial started', 'Code', 'Last login', 'Hash', 'Salt', 'Reset', 'Trial plan']
 };
 var SHEET_NAMES = { codes: 'Codes', payments: 'Payments', data: 'Data', accounts: 'Accounts' };
-var TRIAL_MS = 7 * 24 * 60 * 60 * 1000; // 7-day free trial
+var TRIAL_MS = 7 * 24 * 60 * 60 * 1000; // 7-day free trial of Bepsha or Pro (once per account)
 var STORES = ['products', 'sales', 'entries', 'orders', 'meta'];
-var PRICES = { basic: 500, standard: 800, pro: 1200, yearly: 10000 };
+var PRICES = { basic: 500, standard: 499, standard_y: 4990, pro: 999, yearly: 9990, founding: 200, founding_y: 2000 };
 
 /* ---------- web app ---------- */
 function doGet(e) {
@@ -124,11 +157,10 @@ function deleteRows_(sh, list) {
     i = j + 1;
   }
 }
-/** ops: [{op:'put'|'del'|'clear', store, id, obj}] applied in order. Writes need a running trial or a plan that has not ended.
+/** ops: [{op:'put'|'del'|'clear', store, id, obj}] applied in order. Every signed-in shop can save (the Free plan too).
  *  Each item has exactly one row: a put updates it and removes any extra copies of it. */
 function saveBatch(token, ops) {
   var a = auth_(token);
-  if (!trialOn_(a) && !usable_(a.code)) throw new Error('LOCKED');
   var c = { code: a.id };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
@@ -207,6 +239,7 @@ function submitPayment(token, p) {
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   var res;
   try {
+    if (/^founding/.test(tier) && !isFounder_(a) && foundingLeft_() <= 0) throw new Error('FOUNDING_FULL');
     var ps = sheet_('payments'), last = ps.getLastRow();
     var used = last > 1 ? ps.getRange(2, 4, last - 1, 1).getValues() : [];
     for (var i = 0; i < used.length; i++) if (norm_(used[i][0]) === norm_(trx)) throw new Error('DUP_TRX');
@@ -222,7 +255,7 @@ function submitPayment(token, p) {
       title: 'New payment to check',
       intro: ['<b>' + esc_(shop) + '</b> says they paid for a plan. Check the money arrived in your ' + esc_(mName) + ' app, then send them this access code.'],
       code: res.code, codeNote: 'Access code for this payment',
-      rows: [['Plan', esc_(PAY_PLANS[tier]) + (terms.months === 12 ? ' (12 months)' : '')], ['Paid with', esc_(mName)], ['Transaction ID', esc_(trx)],
+      rows: [['Plan', esc_(PAY_PLANS[tier]) + (terms.months === 12 ? ' (12 months)' : '') + (/^founding/.test(tier) ? ' · Founding 100 price for life' : '')], ['Paid with', esc_(mName)], ['Transaction ID', esc_(trx)],
         ['Shop', esc_(shop)], ['Phone', esc_(phone)], ['Account', esc_(a.login)]],
       button: { url: phone ? waUrl_(phone, 'Assalamu alaikum! Your payment is received. Your Store Flow access code: ' + res.code + ' ' + appLink_(res.code)) : ss_().getUrl(), label: phone ? 'Send code on WhatsApp' : 'Open owner sheet' },
       note: 'If the money did not arrive, set this code to <b>off</b> in the Codes sheet. <a href="' + esc_(ss_().getUrl()) + '" style="color:#1E9E63">Open owner sheet</a>',
@@ -316,8 +349,8 @@ function ask_(ui, title, prompt) {
   return r.getSelectedButton() === ui.Button.OK ? r.getResponseText().trim() : null;
 }
 function askPlan_(ui) {
-  var t = ask_(ui, 'Plan', 'Type 1 for Shuru (৳500), 2 for Bepsha (৳800), 3 for Pro (৳1200) or 4 for Pro Yearly (৳10000, 12 months)');
-  return t === null ? null : ({ '1': 'basic', '2': 'standard', '3': 'pro', '4': 'yearly' })[t] || null;
+  var t = ask_(ui, 'Plan', 'Type 1 Bepsha monthly (৳499), 2 Bepsha yearly (৳4990), 3 Pro monthly (৳999), 4 Pro yearly (৳9990), 5 Founding Pro monthly (৳200), 6 Founding Pro yearly (৳2000)');
+  return t === null ? null : ({ '1': 'standard', '2': 'standard_y', '3': 'pro', '4': 'yearly', '5': 'founding', '6': 'founding_y' })[t] || null;
 }
 function showCode_(ui, res, biz) {
   ui.alert('Code created',
@@ -329,9 +362,10 @@ function menuCreateCode() {
   var biz = ask_(ui, 'New access code', 'Business name'); if (!biz) return;
   var phone = ask_(ui, 'New access code', 'Their WhatsApp number (optional)'); if (phone === null) return;
   var tier = askPlan_(ui); if (!tier) return;
-  if (tier === 'yearly') { showCode_(ui, addCode_(biz, phone, 'pro', 12, 'Yearly'), biz); return; }
+  var terms = payTerms_(tier);
+  if (terms.months === 12) { showCode_(ui, addCode_(biz, phone, terms.tier, 12, terms.note + 'Made in sheet'), biz); return; }
   var months = parseInt(ask_(ui, 'Length', 'How many months? (1, 3, 6 or 12)'), 10) || 1;
-  showCode_(ui, addCode_(biz, phone, tier, months, ''), biz);
+  showCode_(ui, addCode_(biz, phone, terms.tier, months, terms.note), biz);
 }
 function menuApprovePayment() {
   var ui = SpreadsheetApp.getUi(), sh = ss_().getActiveSheet();
@@ -341,7 +375,7 @@ function menuApprovePayment() {
   var opt = PAY_PLANS[String(v[1])] ? String(v[1]) : Object.keys(PAY_PLANS).filter(function (k) { return PAY_PLANS[k] === String(v[1]); })[0];
   if (!opt) { ui.alert('Unknown package in this row: ' + v[1]); return; }
   var terms = payTerms_(opt), months = terms.months;
-  if (opt !== 'yearly') { months = parseInt(ask_(ui, 'Approve ' + v[4], 'Payment checked? How many months to give? (usually 1)'), 10); if (!months) return; }
+  if (terms.months === 1) { months = parseInt(ask_(ui, 'Approve ' + v[4], 'Payment checked? How many months to give? (usually 1)'), 10); if (!months) return; }
   var res = addCode_(String(v[4]), String(v[5]), terms.tier, months, terms.note + 'TrxID ' + v[3] + ' via ' + v[2] + (v[8] ? ' for ' + v[8] : ''));
   sh.getRange(r, 7, 1, 2).setValues([['approved', res.code]]);
   showCode_(ui, res, String(v[4]));
@@ -391,13 +425,13 @@ function loginKey_(v) { var s = String(v || '').trim(); return s.indexOf('@') >=
 function findAccount_(by, value) {
   var sh = sheet_('accounts'), last = sh.getLastRow();
   if (last < 2) return null;
-  var rows = sh.getRange(2, 1, last - 1, 10).getValues();
+  var rows = sh.getRange(2, 1, last - 1, 11).getValues();
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     if (by === 'id' ? String(r[0]) !== String(value) : loginKey_(r[1]) !== loginKey_(value)) continue;
     var ts = r[4] instanceof Date ? r[4].getTime() : (r[4] ? new Date(r[4]).getTime() : 0);
     return { row: i + 2, id: String(r[0]), login: loginKey_(r[1]), store: String(r[2] || ''), trialStart: ts || 0,
-             code: norm_(r[5]), hash: String(r[7]), salt: String(r[8]), reset: String(r[9] || '') };
+             code: norm_(r[5]), hash: String(r[7]), salt: String(r[8]), reset: String(r[9] || ''), trialPlan: trialPlan_(ts, r[10]) };
   }
   return null;
 }
@@ -414,9 +448,13 @@ function auth_(token) {
   return a;
 }
 function trialOn_(a) { return a.trialStart && Date.now() < a.trialStart + TRIAL_MS + 60000; }
+/** Which plan a trial unlocks. Trials started before Dec 2026 have no plan written down: they were Pro. */
+function trialPlan_(ts, v) { v = String(v || '').toLowerCase(); return ts ? (v === 'standard' ? 'standard' : 'pro') : ''; }
 function state_(a, token) {
-  return { token: token || null, id: a.id, login: a.login, store: a.store, trialStart: a.trialStart,
-           access: a.code ? checkCode(a.code) : null, now: Date.now() };
+  var access = a.code ? checkCode(a.code) : null;
+  if (access) { var c = findCode_(a.code); access.plan = planKey_(c.tier, sheet_('codes').getRange(c.row, 8).getValue()); }
+  return { token: token || null, id: a.id, login: a.login, store: a.store, trialStart: a.trialStart, trialPlan: a.trialPlan || '',
+           access: access, founder: isFounder_(a), foundingLeft: foundingLeft_(), foundingSeats: FOUNDING_SEATS, now: Date.now() };
 }
 function tooMany_(login) {
   var c = CacheService.getScriptCache(), k = 'fail:' + login, n = +(c.get(k) || 0);
@@ -436,7 +474,7 @@ function signUp(p) {
   try {
     if (findAccount_('login', login)) throw new Error('EXISTS');
     var id = 'A-' + Utilities.getUuid().slice(0, 8).toUpperCase(), salt = Utilities.getUuid();
-    sheet_('accounts').appendRow([id, login.indexOf('@') < 0 ? "'" + login : login, '', new Date(), '', '', new Date(), hash_(pw, salt), salt, '']);
+    sheet_('accounts').appendRow([id, login.indexOf('@') < 0 ? "'" + login : login, '', new Date(), '', '', new Date(), hash_(pw, salt), salt, '', '']);
   } finally { lock.releaseLock(); }
   var a = findAccount_('id', id);
   return state_(a, token_(id));
@@ -458,9 +496,15 @@ function setStore(token, name) {
   sheet_('accounts').getRange(a.row, 3).setValue(name);
   a.store = name; return state_(a);
 }
-function startTrial(token) {
+/** Called by the app: a Free shop tries Bepsha or Pro free for 7 days. One trial per account. */
+function startTrial(token, plan) {
   var a = auth_(token);
-  if (!a.trialStart) { a.trialStart = Date.now(); sheet_('accounts').getRange(a.row, 5).setValue(new Date(a.trialStart)); }
+  plan = plan === 'standard' ? 'standard' : 'pro';
+  if (a.trialStart) throw new Error('TRIAL_USED');
+  if (usable_(a.code)) throw new Error('HAS_PLAN');
+  a.trialStart = Date.now(); a.trialPlan = plan;
+  var sh = sheet_('accounts');
+  sh.getRange(a.row, 5).setValue(new Date(a.trialStart)); sh.getRange(a.row, 11).setValue(plan);
   return state_(a);
 }
 function redeemCode(token, code) {
@@ -540,19 +584,19 @@ function phone_(v) {
 function txt_(v) { v = String(v || ''); return /^\d+$/.test(v) ? "'" + v : v; }
 function waCell_(phone, text) { var u = waUrl_(phone, text); return u ? '=HYPERLINK("' + u.replace(/"/g, '""') + '","Send on WhatsApp")' : ''; }
 function rows_(key, cols) { var sh = sheet_(key), last = sh.getLastRow(); return last > 1 ? sh.getRange(2, 1, last - 1, cols).getValues() : []; }
-function price_(pkg) { var m = String(pkg || '').replace(/,/g, '').match(/(\d{3,5})/); if (m) return +m[1]; var k = String(pkg || '').toLowerCase(); return PRICES[k] || 0; }
+function price_(pkg) { var t = String(pkg || '').replace(/,/g, ''), m = t.match(/৳\s*(\d{3,6})/) || t.match(/(\d{3,6})/); if (m) return +m[1]; var k = String(pkg || '').toLowerCase(); return PRICES[k] || 0; }
 
 /** Collects everything the owner needs: shops, plans ending, trials ending, money. */
 function ownerData_() {
   var now = Date.now(), day = 864e5;
-  var accounts = rows_('accounts', 10).map(function (r) {
+  var accounts = rows_('accounts', 11).map(function (r) {
     var ts = r[4] instanceof Date ? r[4].getTime() : (r[4] ? new Date(r[4]).getTime() : 0);
-    return { id: String(r[0]), login: String(r[1]).indexOf('@') < 0 ? phone_(r[1]) : String(r[1]), shop: String(r[2] || ''), created: r[3], trialStart: ts, code: norm_(r[5]), last: r[6] };
+    return { id: String(r[0]), login: String(r[1]).indexOf('@') < 0 ? phone_(r[1]) : String(r[1]), shop: String(r[2] || ''), created: r[3], trialStart: ts, trialPlan: trialPlan_(ts, r[10]), code: norm_(r[5]), last: r[6] };
   });
   var byId = {}; accounts.forEach(function (a) { byId[a.id] = a; });
   var codes = rows_('codes', 9).map(function (r) {
     var exp = r[4] instanceof Date ? r[4].getTime() : new Date(r[4]).getTime();
-    return { code: norm_(r[0]), biz: String(r[1] || ''), phone: phone_(r[2]), tier: String(r[3] || '').toLowerCase() === 'pro' && /yearly/i.test(String(r[7] || '')) ? 'yearly' : String(r[3] || '').toLowerCase(), exp: exp,
+    return { code: norm_(r[0]), biz: String(r[1] || ''), phone: phone_(r[2]), tier: planKey_(r[3], r[7]), exp: exp,
              active: String(r[5] || 'active').toLowerCase() === 'active', master: /^master/i.test(String(r[7] || '')), account: String(r[8] || '') };
   });
   var paying = [], ending = [];
@@ -569,7 +613,7 @@ function ownerData_() {
     var hasPlan = paying.some(function (p) { return p.login === a.login; });
     var end = a.trialStart + TRIAL_MS;
     if (hasPlan || end < now) return;
-    var item = { shop: a.shop, login: a.login, phone: a.login.indexOf('@') < 0 ? a.login : '', end: end, hoursLeft: Math.ceil((end - now) / 36e5) };
+    var item = { shop: a.shop, login: a.login, phone: a.login.indexOf('@') < 0 ? a.login : '', end: end, plan: a.trialPlan, hoursLeft: Math.ceil((end - now) / 36e5) };
     trials.push(item);
     if (end - now <= 2 * day) trialsEnding.push(item);
   });
@@ -593,8 +637,8 @@ function renewMsg_(p) {
     '. To keep using it, send the plan fee by bKash, Nagad or Rocket and enter the Transaction ID in the app (Plans page). Thank you!';
 }
 function trialMsg_(t) {
-  return 'Assalamu alaikum! Your Store Flow free trial for ' + (t.shop || 'your shop') + ' ends on ' + fmt_(t.end) +
-    '. Choose a plan in the app (Plans page) and pay by bKash, Nagad or Rocket to keep everything you added. Thank you!';
+  return 'Assalamu alaikum! Your 7-day Store Flow ' + (t.plan === 'standard' ? 'Bepsha' : 'Pro') + ' trial for ' + (t.shop || 'your shop') + ' ends on ' + fmt_(t.end) +
+    '. After that your shop moves to the Free plan and your data stays safe. To keep every feature, choose a plan in the app (Plans page) and pay by bKash, Nagad or Rocket. Thank you!';
 }
 /** Writes the "Dashboard" tab: totals, plans ending, trials ending, all paying shops. */
 function buildDashboard_() {
@@ -785,7 +829,7 @@ function feedSig_(id) { return b64_(Utilities.computeHmacSha256Signature(id + '|
 /** Called by the app (Pro). Returns this shop's catalog feed link. */
 function catalogLink(token) {
   var a = auth_(token), c = usable_(a.code);
-  if (!(c && c.tier === 'pro') && !trialOn_(a)) throw new Error('LOCKED');
+  if (!(c && c.tier === 'pro') && !(trialOn_(a) && a.trialPlan === 'pro')) throw new Error('LOCKED');
   var url = PropertiesService.getScriptProperties().getProperty('APP_URL') || '';
   if (!url) { try { url = ScriptApp.getService().getUrl(); } catch (e) {} }
   return url + '?feed=' + encodeURIComponent(a.id + '.' + feedSig_(a.id));
@@ -852,29 +896,35 @@ function adminData(key) {
     return { row: i + 2, at: ms_(r[0]), plan: String(r[1] || ''), amount: price_(r[1]), method: String(r[2] || ''), trx: String(r[3] || ''), shop: String(r[4] || ''),
              phone: phone_(r[5]), status: String(r[6] || ''), code: norm_(r[7]), login: loginKey_(r[8]) };
   });
-  var shops = rows_('accounts', 10).map(function (r) {
+  var founders = {}; codes.forEach(function (c) { if (c.account && /founding/i.test(c.note) && c.active) founders[c.account] = 1; });
+  var shops = rows_('accounts', 11).map(function (r) {
     var login = loginKey_(r[1]), email = login.indexOf('@') > 0 ? login : '';
     var a = { id: String(r[0]), login: login, email: email, shop: String(r[2] || ''), created: ms_(r[3]), trialStart: ms_(r[4]), code: norm_(r[5]), last: ms_(r[6]) };
+    a.trialPlan = trialPlan_(a.trialStart, r[10]);
     var c = byCode[a.code] || null;
     var myPays = pays.filter(function (p) { return (p.login && p.login === login) || (p.code && codes.some(function (x) { return x.code === p.code && x.account === a.id; })); });
     var phone = (c && c.phone) || (myPays[0] && myPays[0].phone) || (email ? '' : login);
     var trialEnd = a.trialStart ? a.trialStart + TRIAL_MS : 0;
     var cancelled = c && !c.master && c.exp <= now && /Cancelled \d/.test(c.note);
-    var status = c && c.master ? 'owner' : c && c.active && c.exp > now ? 'paid' : cancelled ? 'cancelled' : c && !c.active ? 'off' : trialEnd > now && !c ? 'trial' : c ? 'ended' : a.trialStart ? 'trial-ended' : 'new';
+    // Everyone without a running paid plan is on the Free plan. 'trial' = Free shop trying Bepsha or Pro for 7 days.
+    // 'ended', 'cancelled' and 'off' are also on Free now; they say why the paid plan stopped.
+    var paidNow = c && c.active && c.exp > now;
+    var status = c && c.master ? 'owner' : paidNow ? 'paid' : trialEnd > now ? 'trial' : cancelled ? 'cancelled' : c && !c.active ? 'off' : c ? 'ended' : 'free';
     var paid = myPays.filter(function (p) { return !/^(off|refunded|rejected)/i.test(p.status) && !/^check/i.test(p.status); });
     return { id: a.id, shop: a.shop || (c && c.biz) || '', login: login, email: email, phone: phone, created: a.created, last: a.last, trialEnd: trialEnd,
-             code: a.code, tier: c ? (c.tier === 'pro' && /yearly/i.test(c.note) ? 'yearly' : c.tier) : '', exp: c ? c.exp : 0, codeActive: c ? c.active : false,
+             code: a.code, tier: c ? planKey_(c.tier, c.note) : '', exp: c ? c.exp : 0, codeActive: c ? c.active : false,
+             trialPlan: a.trialPlan, trialStart: a.trialStart, trialUsed: !!a.trialStart, founder: !!founders[a.id],
              cancelNote: cancelled ? (c.note.match(/Cancelled [^|]*/) || [''])[0].trim() : '', canUndo: cancelled && !!cancelled_(c.code),
              status: status, payments: myPays, paidTotal: paid.reduce(function (s, p) { return s + p.amount; }, 0), lastPaid: myPays.length ? Math.max.apply(null, myPays.map(function (p) { return p.at; })) : 0 };
   });
   var used = {}; shops.forEach(function (x) { if (x.code) used[x.code] = 1; });
   var spare = codes.filter(function (c) { return !used[c.code] && !c.master; }).map(function (c) {
-    return { code: c.code, biz: c.biz, phone: c.phone, tier: c.tier === 'pro' && /yearly/i.test(c.note) ? 'yearly' : c.tier, exp: c.exp, active: c.active, created: c.created, note: c.note, account: c.account };
+    return { code: c.code, biz: c.biz, phone: c.phone, tier: planKey_(c.tier, c.note), exp: c.exp, active: c.active, created: c.created, note: c.note, account: c.account };
   });
   var revMonth = 0, revAll = 0;
   pays.forEach(function (p) { if (/^(off|refunded|rejected|check)/i.test(p.status)) return; revAll += p.amount; if (p.at >= month.getTime()) revMonth += p.amount; });
   var waiting = pays.filter(function (p) { return /^check/i.test(p.status); }).sort(function (a, b) { return b.at - a.at; });
-  return { now: now, appUrl: adminUrl_().replace('?admin=1', ''), shops: shops, spare: spare, waiting: waiting, revMonth: revMonth, revAll: revAll, prices: PRICES, plans: PAY_PLANS };
+  return { now: now, appUrl: adminUrl_().replace('?admin=1', ''), shops: shops, spare: spare, waiting: waiting, revMonth: revMonth, revAll: revAll, prices: PRICES, plans: PAY_PLANS, foundingLeft: foundingLeft_(), foundingSeats: FOUNDING_SEATS };
 }
 /** Make a new code. If an account is given, the shop gets it straight away. */
 function adminCreateCode(key, o) {
@@ -894,9 +944,9 @@ function adminUpdateCode(key, code, o) {
   var sh = sheet_('codes');
   if (o.plan) {
     if (!PAY_PLANS[o.plan]) throw new Error('PLAN');
-    var tier = o.plan === 'yearly' ? 'pro' : o.plan, note = String(sh.getRange(c.row, 8).getValue() || '');
-    note = o.plan === 'yearly' ? (/yearly/i.test(note) ? note : 'Yearly · ' + note) : note.replace(/Yearly · /i, '');
-    sh.getRange(c.row, 4).setValue(tier); sh.getRange(c.row, 8).setValue(note);
+    var terms = payTerms_(o.plan), note = String(sh.getRange(c.row, 8).getValue() || '');
+    note = terms.note + note.replace(/(Founding|Yearly) · /gi, '');
+    sh.getRange(c.row, 4).setValue(terms.tier); sh.getRange(c.row, 8).setValue(note);
   }
   if (o.exp) {
     var d = new Date(+o.exp); d.setHours(23, 59, 59, 0); sh.getRange(c.row, 5).setValue(d);
@@ -966,7 +1016,7 @@ function adminEmailCode(key, code, to) {
   var c = findCode_(code); if (!c) throw new Error('NO_CODE');
   to = String(to || '').trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) throw new Error('NO_EMAIL');
-  var plan = PAY_PLANS[c.tier === 'pro' && /yearly/i.test(String(sheet_('codes').getRange(c.row, 8).getValue())) ? 'yearly' : c.tier] || c.tier;
+  var plan = PAY_PLANS[planKey_(c.tier, sheet_('codes').getRange(c.row, 8).getValue())] || c.tier;
   var bnMsg = 'আপনার স্টোর ফ্লো অ্যাক্সেস কোড: ' + c.code + '। মেয়াদ ' + fmt_(c.exp) + ' পর্যন্ত। লিংকে চাপ দিন অথবা অ্যাপের Plans পেজে কোডটি দিন।';
   mail_(to, 'Your Store Flow access code: ' + c.code, {
     pre: 'Your ' + plan + ' plan is ready. Valid until ' + fmt_(c.exp) + '.',
