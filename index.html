@@ -231,6 +231,21 @@ video.scan{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object
 .plans{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:860px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .plan.yearly{margin-top:14px;position:relative;display:grid;gap:14px;align-items:center;border:1.5px solid var(--accent,#3DDC97)}
+.billseg{max-width:360px;margin:0 0 14px}
+.billseg .save{font-size:.72rem;font-weight:700;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--gold-soft);color:var(--gold)}
+.billseg button.on .save{background:rgba(0,0,0,.18);color:inherit}
+.plan .per{margin:-6px 0 0;font-size:.9rem}
+.plan .per b{color:var(--accent)}
+.plan.free{opacity:.96}
+.plan .btn.ghost{background:transparent}
+.plan .tryb{border-style:dashed}
+.founding{margin:0 0 14px;padding:16px 18px;border-radius:var(--r);border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(245,185,58,.16),rgba(245,185,58,.04));display:grid;gap:10px}
+@media (min-width:860px){.founding{grid-template-columns:1fr auto;align-items:center}}
+.founding h2{margin:2px 0 0;font-size:1.15rem}
+.founding .fprice{font-family:var(--font-num);font-weight:800;font-size:1.6rem;color:var(--gold)}
+.founding .bar{height:8px;border-radius:99px;background:rgba(245,185,58,.2);overflow:hidden;margin-top:6px;max-width:320px}
+.founding .bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.trustline{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;font-size:.85rem;color:var(--muted)}
 .yearly-compare{display:grid;gap:6px}
 .ycrow{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
 .ycrow s{opacity:.7}
@@ -494,6 +509,29 @@ body::before{background:var(--bg)}
 .d-qa{display:none}
 @media (min-width:900px){.deskwrap{display:block;padding-bottom:0!important}.deskwrap+.main{padding-top:4px}.m-qa{display:none}.d-qa{display:block}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Helper button, chat and walk-through */
+.hbfab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px 11px 13px;background:var(--accent);color:var(--accent-ink);font-family:var(--font-head);font-weight:600;font-size:.95rem;box-shadow:0 10px 26px -6px rgba(0,0,0,.55);transition:bottom .2s ease,transform .12s}
+.hbfab:active{transform:scale(.96)}
+.hbfab svg{width:20px;height:20px}
+.hbfab.cart{bottom:calc(148px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.hbfab,.hbfab.cart{bottom:24px;right:24px}}
+.hbfab.new::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid var(--accent);animation:hbp 1.8s ease-out infinite;pointer-events:none}
+@keyframes hbp{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.22)}}
+@media (prefers-reduced-motion:reduce){.hbfab.new::after{animation:none}.co-spot{transition:none}}
+.hbico{width:30px;height:30px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:inline-grid;place-items:center;flex:none}.hbico svg{width:18px;height:18px}
+.hblog{display:flex;flex-direction:column;gap:10px;min-height:120px;max-height:min(52vh,460px);overflow:auto;padding:2px 2px 10px;overscroll-behavior:contain}
+.hbm{max-width:94%;padding:10px 13px;border-radius:16px;line-height:1.5}
+.hbm.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px;font-weight:500}
+.hbm.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line-2);border-bottom-left-radius:6px}
+.hbm ol{margin:6px 0 10px;padding-left:22px}.hbm li{margin:4px 0}
+.hblive{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--accent-soft)}
+.hbchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hbchips .chip{white-space:normal;text-align:left;padding:6px 12px;font-size:.88rem}
+.hbform{display:flex;gap:8px;align-items:center}.hbform .input{flex:1;min-width:0}
+.iconbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#coachRoot{position:fixed;inset:0;z-index:70;pointer-events:none}
+.co-spot{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--accent),0 0 0 9999px rgba(4,12,9,.66);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;pointer-events:none}
+.co-tip{position:fixed;pointer-events:auto;background:var(--surface);color:var(--ink);border:1px solid var(--accent-line);border-radius:16px;padding:12px 14px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.co-tip p{margin:6px 0 10px;font-size:1.02rem;line-height:1.45}
 </style>
 </head>
 <body>
@@ -560,7 +598,7 @@ const I = {
 
 /* ---------- words ---------- */
 const T = {
-en:{custW:"Customer",tier_yearly:"Pro Yearly",orYearly:"Or ৳{price} for a whole year and save ৳{save}.",tierd_yearly:"Everything in Pro for 12 months, paid once",perYear:"year",bestValue:"Best value",yMonthly:"Pro monthly × {n} (৳{price} each)",yYearly:"Pro Yearly, paid once",ySave:"You save",yPerMonth:"That is ৳{price} a month, more than {months} months free.",payW:"Payment",add:"Add",edit:"Edit",orders:"Orders",ordersActive:"To deliver",preOrders:"Pre-orders",codOwed:"Courier owes",ordersDone:"Done",noOrders:"No open orders. Add the orders you get on Facebook, Instagram or WhatsApp here.",newOrder:"New order",newPre:"New pre-order",noPre:"No pre-orders yet. Add cake and party orders with a pickup date.",owesYou:"owes you",ordersW:"orders",gotMoney:"I got the money",noCod:"No cash-on-delivery money is waiting. Orders you send by courier with cash on delivery show here until the courier pays you.",codHelp:"Money couriers collected for you and still have to pay.",preHelp:"Orders to make for a later day, with the advance already paid.",ordersHelp:"Orders from Facebook, Instagram and WhatsApp messages. Move each one from Pending to Sent to Paid.",editOrder:"Edit order",orderFrom:"Order came from",ch_facebook:"Facebook",ch_instagram:"Instagram",ch_whatsapp:"WhatsApp",ch_phone:"Phone call",ch_walkin:"In the shop",phoneW:"Phone",address:"Delivery address",itemsW2:"What did they order?",customItem:"Other item (e.g. 2 lb chocolate cake)",deliveryCharge:"Delivery charge",advancePaid:"Advance paid",advanceShort:"Advance",howPay:"How will they pay?",cod:"Cash on delivery",courier:"Courier",courier_own:"Own delivery person",courier_other:"Other courier",isPre:"This is a pre-order (make it for a later date)",pickupDate:"Pickup or delivery date",pickupTime:"Time",orderNotePh:"e.g. write 'Happy Birthday Rima' on the cake",toCollect:"Still to collect",noItemsYet:"No items yet. Pick a product or type another item below.",needItems:"Add at least one item",needCustomItem:"Write the item name and price",needCustOrder:"Write the customer's name",orderSaved:"Order saved",st_pending:"Pending",st_sent:"Sent",st_paid:"Paid",st_cancelled:"Cancelled",when_late:"Late, not delivered yet",when_today:"Today",when_tomorrow:"Tomorrow",when_later:"Later",orderWord:"Order",receiptW:"Receipt",paidBy:"Paid by",thanks:"Thank you for shopping with us! 🙏",shareReceipt:"Send receipt to customer",messengerMore:"Messenger and more",markSent:"Mark as sent",markPaidNow:"Mark as paid",codReceived:"Courier paid me",remindCustomer:"Remind customer on WhatsApp",cancelOrder:"Cancel order",preRemindMsg:"Hello {name}, this is {shop}. A reminder that your order will be ready on {date}. Amount left to pay: {due}. Thank you!",gotFrom:"Marked paid: {amt} from {c}",receiptCopied:"Receipt copied. Paste it in Messenger or any chat.",f_orders:"Order tracker for Facebook and Instagram, cash on delivery and pre-orders",fd_orders:"Track orders from messages, see what each courier owes you, and keep bakery pre-orders with pickup dates and advances.",b_receipt:"Send receipts on WhatsApp or Messenger",ordersCard:"Orders",preDueBanT:"{n} pre-orders due today",preDueBanS:"Tap to see what to make and deliver.",preTomorrow:"{n} due tomorrow",pendingW:"pending",sentW:"sent",courierOwes:"Couriers owe you",newOrderQA:"New order",renewT:"Your {plan} plan ends in {d} days",renewT1:"Your {plan} plan ends tomorrow",renewT0:"Your {plan} plan ends today",renewS:"Renew now with bKash, Nagad or Rocket so nothing stops.",renewBtn:"Renew now",trialEndT:"Your free trial: {left}",trialEndS:"Choose a plan to keep using every feature.",cod_label:"COD",sevenDays:"7 days",sampleT:"Want to see how it looks?",sampleS:"Fill the app with 30 days of example sales. It stays on this device only and is not saved to your sheet. Clear it any time.",sampleBtn:"Show example sales",sampleOn:"Example sales added",more:"More",planWord:"Plan",activeUntil:"Active until",gMorning:"Good morning",gAfternoon:"Good afternoon",gEvening:"Good evening",helloSub:"Here's how your shop is doing today.",vsPrev:"vs last period",marginW:"margin",lowBanT:"{n} products running low",lowBanS:"Tap to see them and add stock.",allStockT:"All products in stock",allStockS:"You're not running low on any product.",quickActions:"Quick actions",makeSale:"Make a sale",recIncome:"Record income",recExpense:"Record expense",incExp:"Income & expenses",viewReports:"View reports",viewAll:"View all",itemsW:"items",stockW:"Stock",customersW:"customers",qaTitle:"Quick actions",qaSell:"Sell now",qaSellS:"Tap products to make a bill",qaAddS:"Name, price and stock",qaOut:"Money out",qaOutS:"Rent, bills, salary",qaIn:"Money in",qaInS:"Any other income",home:"Home",sell:"Sell",products:"Products",money:"Money",shop:"My shop",setup:"Setup",tagline:"Stock, sales and cash",
+en:{tier_free:"Free",tierd_free:"The basics, free forever",monthlyW:"Monthly",yearlyW:"Yearly",twoFree:"2 months free",perYearEq:"= ৳{m} a month · you save ৳{s}",perMonthEq:"or ৳{y} a year (2 months free)",freeForever:"Free forever",yourPlanBtn:"Your plan",tryFree:"Try free for 7 days",tryingNow:"Trying now · {left}",onFreeT:"You are on the Free plan.",onFreeS:"Try Bepsha or Pro free for 7 days. No payment needed, and your shop keeps everything if you go back to Free.",onFreeS2:"Upgrade any time to unlock orders, barcode scanning, photos, 30-day reports, baki and more.",onTrialT:"You are trying {plan} free: {left}.",onTrialS:"When the trial ends your shop moves to the Free plan. Nothing you added is lost.",fTitle:"Founding 100",fHead:"Pro for ৳{price} a month, for life",fHeadY:"Pro for ৳{price} a year, for life",fBody:"Only for the first 100 shops. Every Pro feature, and your price never goes up while you stay with Store Flow.",fLeft:"{n} of {total} spots left",fYou:"You are a founding member. Your price is locked for life.",fBtn:"Claim my founding price",fRenew:"Renew at my founding price",errFoundingFull:"Sorry, all 100 founding spots are taken. Choose Bepsha or Pro instead.",trustLine:"Pay with bKash, Nagad or Rocket|No automatic charges|3-day money back|Your data stays safe on every plan",trialStarted:"Your 7-day {plan} trial has started",errTrialUsed:"You have already used your free trial.",tourFree:"Continue with the Free plan",tourTryPro:"Try Pro free for 7 days",freeBanT:"Free plan · {n} of {max} products used",freeBanS:"Try every Pro feature free for 7 days. No payment needed.",freeBanS2:"Unlock unlimited products, barcode, photos, baki and 30-day reports from ৳{price} a month.",upTry:"Try {plan} free for 7 days",bFreeProducts:"Up to {n} products",pickPlan:"Pick the plan that fits your shop",custW:"Customer",tier_yearly:"Pro Yearly",orYearly:"Or ৳{price} for a whole year and save ৳{save}.",tierd_yearly:"Everything in Pro for 12 months, paid once",perYear:"year",bestValue:"Best value",yMonthly:"Pro monthly × {n} (৳{price} each)",yYearly:"Pro Yearly, paid once",ySave:"You save",yPerMonth:"That is ৳{price} a month, more than {months} months free.",payW:"Payment",add:"Add",edit:"Edit",orders:"Orders",ordersActive:"To deliver",preOrders:"Pre-orders",codOwed:"Courier owes",ordersDone:"Done",noOrders:"No open orders. Add the orders you get on Facebook, Instagram or WhatsApp here.",newOrder:"New order",newPre:"New pre-order",noPre:"No pre-orders yet. Add cake and party orders with a pickup date.",owesYou:"owes you",ordersW:"orders",gotMoney:"I got the money",noCod:"No cash-on-delivery money is waiting. Orders you send by courier with cash on delivery show here until the courier pays you.",codHelp:"Money couriers collected for you and still have to pay.",preHelp:"Orders to make for a later day, with the advance already paid.",ordersHelp:"Orders from Facebook, Instagram and WhatsApp messages. Move each one from Pending to Sent to Paid.",editOrder:"Edit order",orderFrom:"Order came from",ch_facebook:"Facebook",ch_instagram:"Instagram",ch_whatsapp:"WhatsApp",ch_phone:"Phone call",ch_walkin:"In the shop",phoneW:"Phone",address:"Delivery address",itemsW2:"What did they order?",customItem:"Other item (e.g. 2 lb chocolate cake)",deliveryCharge:"Delivery charge",advancePaid:"Advance paid",advanceShort:"Advance",howPay:"How will they pay?",cod:"Cash on delivery",courier:"Courier",courier_own:"Own delivery person",courier_other:"Other courier",isPre:"This is a pre-order (make it for a later date)",pickupDate:"Pickup or delivery date",pickupTime:"Time",orderNotePh:"e.g. write 'Happy Birthday Rima' on the cake",toCollect:"Still to collect",noItemsYet:"No items yet. Pick a product or type another item below.",needItems:"Add at least one item",needCustomItem:"Write the item name and price",needCustOrder:"Write the customer's name",orderSaved:"Order saved",st_pending:"Pending",st_sent:"Sent",st_paid:"Paid",st_cancelled:"Cancelled",when_late:"Late, not delivered yet",when_today:"Today",when_tomorrow:"Tomorrow",when_later:"Later",orderWord:"Order",receiptW:"Receipt",paidBy:"Paid by",thanks:"Thank you for shopping with us! 🙏",shareReceipt:"Send receipt to customer",messengerMore:"Messenger and more",markSent:"Mark as sent",markPaidNow:"Mark as paid",codReceived:"Courier paid me",remindCustomer:"Remind customer on WhatsApp",cancelOrder:"Cancel order",preRemindMsg:"Hello {name}, this is {shop}. A reminder that your order will be ready on {date}. Amount left to pay: {due}. Thank you!",gotFrom:"Marked paid: {amt} from {c}",receiptCopied:"Receipt copied. Paste it in Messenger or any chat.",f_orders:"Order tracker for Facebook and Instagram, cash on delivery and pre-orders",fd_orders:"Track orders from messages, see what each courier owes you, and keep bakery pre-orders with pickup dates and advances.",b_receipt:"Send receipts on WhatsApp or Messenger",ordersCard:"Orders",preDueBanT:"{n} pre-orders due today",preDueBanS:"Tap to see what to make and deliver.",preTomorrow:"{n} due tomorrow",pendingW:"pending",sentW:"sent",courierOwes:"Couriers owe you",newOrderQA:"New order",renewT:"Your {plan} plan ends in {d} days",renewT1:"Your {plan} plan ends tomorrow",renewT0:"Your {plan} plan ends today",renewS:"Renew now with bKash, Nagad or Rocket so nothing stops.",renewBtn:"Renew now",trialEndT:"Your free trial: {left}",trialEndS:"After that your shop moves to the Free plan. Choose a plan to keep every feature.",cod_label:"COD",sevenDays:"7 days",sampleT:"Want to see how it looks?",sampleS:"Fill the app with 30 days of example sales. It stays on this device only and is not saved to your sheet. Clear it any time.",sampleBtn:"Show example sales",sampleOn:"Example sales added",more:"More",planWord:"Plan",activeUntil:"Active until",gMorning:"Good morning",gAfternoon:"Good afternoon",gEvening:"Good evening",helloSub:"Here's how your shop is doing today.",vsPrev:"vs last period",marginW:"margin",lowBanT:"{n} products running low",lowBanS:"Tap to see them and add stock.",allStockT:"All products in stock",allStockS:"You're not running low on any product.",quickActions:"Quick actions",makeSale:"Make a sale",recIncome:"Record income",recExpense:"Record expense",incExp:"Income & expenses",viewReports:"View reports",viewAll:"View all",itemsW:"items",stockW:"Stock",customersW:"customers",qaTitle:"Quick actions",qaSell:"Sell now",qaSellS:"Tap products to make a bill",qaAddS:"Name, price and stock",qaOut:"Money out",qaOutS:"Rent, bills, salary",qaIn:"Money in",qaInS:"Any other income",home:"Home",sell:"Sell",products:"Products",money:"Money",shop:"My shop",setup:"Setup",tagline:"Stock, sales and cash",
  today:"Today",d7:"7 days",d30:"30 days",month:"This month",sales:"Sales",profit:"Profit",expenses:"Running costs",net:"Net earnings",otherIncome:"Other income",
  bills:"bills",afterCost:"after product cost",inclIncome:"profit − expenses + other income",stockBought:"Stock bought (not counted)",stockValue:"Stock value",atCost:"at cost price",items:"products",dueTotal:"Customers owe you",
  lowStock:"Running low",topSellers:"Best sellers",salesChart:"Daily sales",noData:"Nothing here yet.",allGood:"Every product has enough stock.",
@@ -584,11 +622,11 @@ en:{custW:"Customer",tier_yearly:"Pro Yearly",orYearly:"Or ৳{price} for a whol
  stockAdded:"Stock added",margin:"margin",pcs:"pcs",kg:"kg",litre:"litre",dozen:"dozen",packet:"packet",box:"box",
  offline:"Works offline. Data stays on this device.",cloudNote:"Saved online to your Store Flow account. Keeps working when the internet drops.",install:"Install app",dataHere:"Your data is saved on this device.",
  hello:"Here is how the shop is doing",noSales:"No sales in this period yet.",entries:"entries",lang:"বাংলা",
- terms:"Terms and conditions",termsSub:"Please read and accept before using Store Flow.",termsAgree:"I have read and agree to these terms",termsNext:"Accept and continue",termsUpdated:"Last updated 29 November 2026",
+ terms:"Terms and conditions",termsSub:"Please read and accept before using Store Flow.",termsAgree:"I have read and agree to these terms",termsNext:"Accept and continue",termsUpdated:"Last updated 1 December 2026",
  introT:"You can try everything free for 7 days",introB:"Every feature is open for 7 days on this device, with example data for a grocery shop. When the time is up, the app locks.",introB2:"To keep using it, choose a plan and pay with bKash, Nagad or Rocket. We send you a personal access code on WhatsApp.",introStart:"Start my 7-day free trial",introCode:"I already have a code",
  tm:[["About the service","Store Flow is an app for shops to record products, stock, sales, dues, income and expenses. It is run by Shehran Sufyani, Gulshan, Dhaka, Bangladesh. Contact: WhatsApp +880 1951-134055 or shehransufyani@gmail.com."],
-  ["Free trial","Each new account gets one free trial of 7 days with all features. No payment is needed. After that, the app locks until you choose a plan. Your records are kept."],
-  ["Plans and payment","Plans are paid in Taka with bKash, Nagad or Rocket: Shuru ৳500, Bepsha ৳800 or Pro ৳1,200 a month, or Pro Yearly ৳10,000. Your plan starts when we confirm your payment. Plans never renew or charge you automatically."],
+  ["Free trial","Every account can use the Free plan with no time limit (up to 25 products and the basic features). Each account can also try Bepsha or Pro free for 7 days, once. No payment is needed. After the trial the shop moves back to the Free plan. Your records are kept."],
+  ["Plans and payment","The Free plan costs nothing and has no time limit. Paid plans are paid in Taka with bKash, Nagad or Rocket: Bepsha ৳499 a month or ৳4,990 a year, Pro ৳999 a month or ৳9,990 a year. The first 100 shops can get Pro for ৳200 a month or ৳2,000 a year (Founding 100), and keep that price for as long as they stay. Each account can try Bepsha or Pro free for 7 days once. Your plan starts when we confirm your payment. Plans never renew or charge you automatically."],
   ["Refunds","Ask within 3 days of a paid plan starting and we refund the full amount. Double payments and overpayments are refunded, and so is any payment we could not activate within 2 days. Refunds go to the number you paid from within 7 working days."],
   ["Your access code","Your code is for your business only. Do not share or sell it. We may cancel a code that is shared, copied or misused."],
   ["Your data","Your shop records are saved online in Store Flow's database on Google's servers, so you can log in from any device, and a copy is kept in your browser for when the internet drops. Passwords are stored encrypted (hashed). Only you and the Store Flow team, for support, can see your records. We never sell them. Ask us any time to delete your account."],
@@ -604,17 +642,17 @@ en:{custW:"Customer",tier_yearly:"Pro Yearly",orYearly:"Or ৳{price} for a whol
  badCode:"That code is not valid. Check it and try again.",codeExpired:"This code has ended. Renew your plan.",unlocked:"Unlocked: {plan} plan",
  demoOver:"Your 7-day free trial is over",demoOverBody:"Choose a plan and pay with bKash, Nagad or Rocket. We send you a personal access code on WhatsApp. Enter it here to open the app.",
  planEnded:"Your plan has ended",planEndedBody:"Your plan ended on {date}. Renew to keep selling and tracking stock.",dataSafe:"Everything you entered is still saved on this device.",
- needPlan:"This is part of the {plan} plan (৳{price} a month).",plansSub:"Pay monthly with bKash, Nagad or Rocket. Cancel any time.",yourPlan:"You are on the {plan} plan until {date}.",
+ needPlan:"This is part of the {plan} plan (৳{price} a month).",plansSub:"Start free. Upgrade when your shop needs more. Pay monthly or yearly with bKash, Nagad or Rocket.",yourPlan:"You are on the {plan} plan until {date}.",
  popular:"Most shops pick this",perMonth:"month",choose:"Choose {plan}",renew:"Renew",payFor:"{plan} plan",
  paySend:`Open {app} and send <b class="num">৳{price}</b> to <b class="num">{num}</b>.`,payNoNum:"Send the plan amount with {app}. Our payment number will be shown here.",
  payTrx:"Type the Transaction ID from the {app} message below.",payWait:"Press send. We check the payment and reply on WhatsApp with your access code.",
  trxId:"Transaction ID (TrxID)",yourPhone:"Your phone number",sendPayment:"Send payment details on WhatsApp",payNotReady:"Online plan orders open soon.",
  payFill:"Fill in the Transaction ID, shop name and phone number",paySent:"Payment details sent. We will check it and send your code on WhatsApp.",
- tier_basic:"Shuru",tier_standard:"Bepsha",tier_pro:"Pro",tierd_basic:"For a small shop starting out",tierd_standard:"For a growing shop",tierd_pro:"Sell online too",
+ tier_basic:"Shuru",tier_standard:"Bepsha",tier_pro:"Pro",tierd_basic:"For a small shop starting out",tierd_standard:"For a busy shop: stock, barcode and baki",tierd_pro:"For shops that sell on Facebook, Instagram and online",
  b_sell:"Sell by tapping product pictures",b_products:"Up to 50 products",b_cashbook:"Income and expense book",b_reports:"Today and 7-day reports",b_low:"Low stock alerts",b_lang:"Bangla and English, works offline",
- f_unlimited:"Unlimited products",f_barcode:"Barcode scanning",f_photos:"Product photos",f_due:"Due (baki) tracking",f_reports:"30-day and monthly reports, best sellers",f_export:"Backup and Excel export",f_shop:"Online shop with WhatsApp orders",fbTitle:"Facebook and Instagram catalog",fbFree:"free",fbSteps:"Tap Get my catalog link and copy it.|Open business.facebook.com/commerce and create a catalog for your Facebook Page (free).|Go to Catalog, then Data sources, then Add items, then Data feed, then Scheduled feed.|Paste the link and choose Daily. Your products, prices and stock update there every day by themselves.|Turn on Shops for Facebook and Instagram, or tag your products in posts.",fbLinkBtn:"Get my catalog link",fbCsvBtn:"Download catalog file",fbPhotoNote:"Meta needs a picture for every product. Products show the Store Flow logo until you add real photos in Commerce Manager. Customers who tap a product message you on WhatsApp.",fbErr:"Could not get the link. Check your internet and try again.",copy:"Copy",copied:"Copied",courierHelp:"Free with your own {c} merchant account: copy the parcel details, paste them in the courier panel, then type the tracking ID here.",copyParcel:"Copy parcel details",openPanel:"Open merchant panel",trackPh:"Tracking / consignment ID",trackBtn:"Track",sendTrack:"Send tracking link to customer",trackMsg:"Hi {name}, your order from {shop} is on the way with {c}. Tracking ID: {id}. Track it here: {url}",parcelCopied:"Parcel details copied",codAmount:"Cash to collect (COD)",parcelItems:"Items",reportTab:"Monthly report",repLock:"A month-by-month sales and VAT report you can send to your accountant. Part of the Bepsha and Pro plans.",vatRate:"VAT %",vatIncl:"My prices include VAT",repBills:"Bills",repGross:"Gross sales",repNet:"Net sales",repVat:"VAT ({r}%)",repExVat:"Sales without VAT",repPay:"Paid by",repBuy:"Stock bought",repExp:"Running costs",repOtherInc:"Other income",repProfit:"Net profit",repCsv:"Download for accountant (Excel CSV)",repShare:"Send summary",repNote:"VAT is worked out from your sales at the rate you set. Ask your accountant which rate applies to your shop.",repShareMsg:"{shop} monthly report, {mon}: {bills} bills, net sales {net}, VAT at {r}% {vat}, stock bought {buy}.",dailyEmail:"Email me a summary of yesterday every morning (free)",yBanT:"Yesterday: {sales} sales, {net} net",yBanS:"Tap to send the full summary to your WhatsApp",custPhone:"Customer phone (for reminders)",owesYou:"Owes you",remind:"Remind",remindT:"Remind {name}",remindMsgL:"Message (you can change it)",remindMsg:"Assalamu alaikum {name}. This is {shop}. A friendly reminder: you have {amt} due from {n} bill(s) since {date}.",remindPay:"You can pay at the shop or by bKash/Nagad to {num}.",remindThanks:"Thank you!",remindFree:"Free: the message goes from your own WhatsApp or phone. Nothing is charged by Store Flow.",remindedOn:"reminded {d}",remBanT:"{n} customer(s) to remind about baki",remBanS:"{amt} unpaid for over a week. Tap to send a reminder.",needPhone:"Add the customer's phone number first.",qbBtn:"Quick bill",qbTitle:"Quick bill by voice or text",qbHelp:"Type or say what the customer is buying, separated by commas. Example: 2 kg rice 140 taka, 1 soap, half kg onion",qbPh:"2 kg rice 140 taka, 1 soap…",qbSpeak:"Speak",qbListening:"Listening… speak now",qbAdd:"Add to bill",qbNone:"Nothing matched your products yet.",qbMiss:"Not found",qbAdded:"Added {n} item(s) to the bill",qbMicErr:"The microphone is not available here. Tap the mic on your phone keyboard instead.",qbCap:"only {n} in stock",f_ai:"Flow AI business assistant",fd_ai:"Ask anything about your shop: what to restock, what sells best, pricing and who owes you money.",ai:"Flow AI",aiSub:"Your business assistant. It reads your shop's numbers and tells you how to earn more.",aiAsk:"Ask Flow AI about your shop…",aiSend:"Send",aiThinking:"Flow AI is looking at your numbers…",aiHello:"Hi! I'm Flow AI. I can see your sales, stock, costs and dues. Ask me anything, or tap a question below.",aiS1:"What should I restock this week?",aiS2:"Which products make me the most profit?",aiS3:"Which items are not selling, and what should I do?",aiS4:"Who owes me money and how do I collect it?",aiS5:"How can I increase sales this month?",aiS6:"Are any of my prices too low?",aiOff:"Flow AI is being set up and will be ready soon.",aiLimit:"You have used all of today's Flow AI questions. More tomorrow.",aiErr:"Flow AI could not answer right now. Please try again in a minute.",aiLeft:"{n} questions left today",aiNote:"Flow AI can make mistakes. Check important numbers in your reports.",aiWeb:"Flow AI works in the online app after you log in.",aiBanT:"Ask Flow AI",aiBanS:"What to restock, what sells best, who owes you",aiTrialNote:"Free trial: {n} questions a day. Pro gives 50.",
+ f_unlimited:"Unlimited products",f_barcode:"Barcode scanning",f_photos:"Product photos",f_due:"Due (baki) tracking",f_reports:"Last 30 days report, monthly VAT report and best sellers",f_export:"Backup and Excel export",f_shop:"Online shop with WhatsApp orders",fbTitle:"Facebook and Instagram catalog",fbFree:"free",fbSteps:"Tap Get my catalog link and copy it.|Open business.facebook.com/commerce and create a catalog for your Facebook Page (free).|Go to Catalog, then Data sources, then Add items, then Data feed, then Scheduled feed.|Paste the link and choose Daily. Your products, prices and stock update there every day by themselves.|Turn on Shops for Facebook and Instagram, or tag your products in posts.",fbLinkBtn:"Get my catalog link",fbCsvBtn:"Download catalog file",fbPhotoNote:"Meta needs a picture for every product. Products show the Store Flow logo until you add real photos in Commerce Manager. Customers who tap a product message you on WhatsApp.",fbErr:"Could not get the link. Check your internet and try again.",copy:"Copy",copied:"Copied",courierHelp:"Free with your own {c} merchant account: copy the parcel details, paste them in the courier panel, then type the tracking ID here.",copyParcel:"Copy parcel details",openPanel:"Open merchant panel",trackPh:"Tracking / consignment ID",trackBtn:"Track",sendTrack:"Send tracking link to customer",trackMsg:"Hi {name}, your order from {shop} is on the way with {c}. Tracking ID: {id}. Track it here: {url}",parcelCopied:"Parcel details copied",codAmount:"Cash to collect (COD)",parcelItems:"Items",reportTab:"Monthly report",repLock:"A month-by-month sales and VAT report you can send to your accountant. Part of the Bepsha and Pro plans.",vatRate:"VAT %",vatIncl:"My prices include VAT",repBills:"Bills",repGross:"Gross sales",repNet:"Net sales",repVat:"VAT ({r}%)",repExVat:"Sales without VAT",repPay:"Paid by",repBuy:"Stock bought",repExp:"Running costs",repOtherInc:"Other income",repProfit:"Net profit",repCsv:"Download for accountant (Excel CSV)",repShare:"Send summary",repNote:"VAT is worked out from your sales at the rate you set. Ask your accountant which rate applies to your shop.",repShareMsg:"{shop} monthly report, {mon}: {bills} bills, net sales {net}, VAT at {r}% {vat}, stock bought {buy}.",dailyEmail:"Email me a summary of yesterday every morning (free)",yBanT:"Yesterday: {sales} sales, {net} net",yBanS:"Tap to send the full summary to your WhatsApp",custPhone:"Customer phone (for reminders)",owesYou:"Owes you",remind:"Remind",remindT:"Remind {name}",remindMsgL:"Message (you can change it)",remindMsg:"Assalamu alaikum {name}. This is {shop}. A friendly reminder: you have {amt} due from {n} bill(s) since {date}.",remindPay:"You can pay at the shop or by bKash/Nagad to {num}.",remindThanks:"Thank you!",remindFree:"Free: the message goes from your own WhatsApp or phone. Nothing is charged by Store Flow.",remindedOn:"reminded {d}",remBanT:"{n} customer(s) to remind about baki",remBanS:"{amt} unpaid for over a week. Tap to send a reminder.",needPhone:"Add the customer's phone number first.",qbBtn:"Quick bill",qbTitle:"Quick bill by voice or text",qbHelp:"Type or say what the customer is buying, separated by commas. Example: 2 kg rice 140 taka, 1 soap, half kg onion",qbPh:"2 kg rice 140 taka, 1 soap…",qbSpeak:"Speak",qbListening:"Listening… speak now",qbAdd:"Add to bill",qbNone:"Nothing matched your products yet.",qbMiss:"Not found",qbAdded:"Added {n} item(s) to the bill",qbMicErr:"The microphone is not available here. Tap the mic on your phone keyboard instead.",qbCap:"only {n} in stock",f_ai:"Flow AI business assistant",fd_ai:"Ask anything about your shop: what to restock, what sells best, pricing and who owes you money.",ai:"Flow AI",aiSub:"Your business assistant. It reads your shop's numbers and tells you how to earn more.",aiAsk:"Ask Flow AI about your shop…",aiSend:"Send",aiThinking:"Flow AI is looking at your numbers…",aiHello:"Hi! I'm Flow AI. I can see your sales, stock, costs and dues. Ask me anything, or tap a question below.",aiS1:"What should I restock this week?",aiS2:"Which products make me the most profit?",aiS3:"Which items are not selling, and what should I do?",aiS4:"Who owes me money and how do I collect it?",aiS5:"How can I increase sales this month?",aiS6:"Are any of my prices too low?",aiOff:"Flow AI is being set up and will be ready soon.",aiLimit:"You have used all of today's Flow AI questions. More tomorrow.",aiErr:"Flow AI could not answer right now. Please try again in a minute.",aiLeft:"{n} questions left today",aiNote:"Flow AI can make mistakes. Check important numbers in your reports.",aiWeb:"Flow AI works in the online app after you log in.",aiBanT:"Ask Flow AI",aiBanS:"What to restock, what sells best, who owes you",aiTrialNote:"Free trial: {n} questions a day. Pro gives 50.",
  fd_unlimited:"Add as many products as you stock.",fd_barcode:"Scan with a USB scanner or the phone camera to add items to the bill.",fd_photos:"Show a photo on each product so you find it fast.",fd_due:"Record sales on credit and see who owes you.",fd_reports:"See longer reports and your best-selling products.",fd_export:"Download a backup and your sales list for Excel.",fd_shop:"A shop page your customers browse and order from on WhatsApp.",
- productLimit:"The Shuru plan holds up to 50 products.",guideSub:"Nine short steps to get your shop running.",tryIt:"Open",newHere:"New here? Learn the app in nine short steps.",
+ productLimit:"The Free plan holds up to 25 products. Upgrade for unlimited products.",guideSub:"Nine short steps to get your shop running.",tryIt:"Open",newHere:"New here? Learn the app in nine short steps.",
  g1t:"Set up your shop",g1b:"Open Setup. Type your shop name and WhatsApp number, and pick English or Bangla.",
  g2t:"Add your products",g2b:"Go to Products and press Add product. Enter the name, selling price, buying cost and how many you have. Add a photo and barcode if you like.",
  g3t:"Make a sale",g3b:"Open Sell and tap each product the customer buys. Tap again for more. Press Complete sale and the stock goes down by itself.",
@@ -625,7 +663,7 @@ en:{custW:"Customer",tier_yearly:"Pro Yearly",orYearly:"Or ৳{price} for a whol
  g8t:"Share your online shop",g8b:"My shop shows your products, prices and stock. Customers choose items and send the order to your WhatsApp.",
  g9t:"Keep your plan active",g9b:"Pay with bKash, Nagad or Rocket on the Plans page. Your access code arrives on WhatsApp. Install the app from your browser menu to open it like any other app.",
  rent:"Rent",electricity:"Electricity",salary:"Salary",transport:"Transport",purchase:"Stock purchase",other:"Other",service:"Service",commission:"Commission"},
-bn:{custW:"কাস্টমার",tier_yearly:"প্রো বাৎসরিক",orYearly:"অথবা পুরো বছরের জন্য ৳{price}, সাশ্রয় ৳{save}।",tierd_yearly:"প্রো-র সব ফিচার ১২ মাস, একবারে পেমেন্ট",perYear:"বছর",bestValue:"সবচেয়ে সাশ্রয়ী",yMonthly:"প্রো মাসিক × {n} (প্রতি মাসে ৳{price})",yYearly:"প্রো বাৎসরিক, একবারে",ySave:"আপনার সাশ্রয়",yPerMonth:"মাসে মাত্র ৳{price}, মানে {months} মাসেরও বেশি ফ্রি।",payW:"পেমেন্ট",add:"যোগ",edit:"এডিট",orders:"অর্ডার",ordersActive:"ডেলিভারি বাকি",preOrders:"প্রি-অর্ডার",codOwed:"কুরিয়ারের কাছে পাওনা",ordersDone:"শেষ",noOrders:"কোনো খোলা অর্ডার নেই। ফেসবুক, ইনস্টাগ্রাম বা হোয়াটসঅ্যাপে পাওয়া অর্ডার এখানে লিখুন।",newOrder:"নতুন অর্ডার",newPre:"নতুন প্রি-অর্ডার",noPre:"এখনো প্রি-অর্ডার নেই। কেক ও পার্টির অর্ডার ডেলিভারির তারিখসহ লিখুন।",owesYou:"আপনাকে দেবে",ordersW:"টি অর্ডার",gotMoney:"টাকা পেয়েছি",noCod:"কুরিয়ারের কাছে কোনো টাকা পাওনা নেই। ক্যাশ অন ডেলিভারিতে পাঠানো অর্ডার কুরিয়ার টাকা না দেওয়া পর্যন্ত এখানে থাকবে।",codHelp:"কুরিয়ার আপনার হয়ে যে টাকা তুলেছে কিন্তু এখনো দেয়নি।",preHelp:"পরের দিনের জন্য বানানোর অর্ডার, অগ্রিম টাকাসহ।",ordersHelp:"ফেসবুক, ইনস্টাগ্রাম ও হোয়াটসঅ্যাপের অর্ডার। প্রতিটি অর্ডার অপেক্ষমাণ থেকে পাঠানো, তারপর টাকা পাওয়া পর্যন্ত নিন।",editOrder:"অর্ডার এডিট",orderFrom:"অর্ডার কোথা থেকে এসেছে",ch_facebook:"ফেসবুক",ch_instagram:"ইনস্টাগ্রাম",ch_whatsapp:"হোয়াটসঅ্যাপ",ch_phone:"ফোন কল",ch_walkin:"দোকানে এসে",phoneW:"ফোন",address:"ডেলিভারির ঠিকানা",itemsW2:"কী অর্ডার করেছে?",customItem:"অন্য আইটেম (যেমন ২ পাউন্ড চকলেট কেক)",deliveryCharge:"ডেলিভারি চার্জ",advancePaid:"অগ্রিম পেয়েছি",advanceShort:"অগ্রিম",howPay:"কীভাবে টাকা দেবে?",cod:"ক্যাশ অন ডেলিভারি",courier:"কুরিয়ার",courier_own:"নিজের ডেলিভারি লোক",courier_other:"অন্য কুরিয়ার",isPre:"এটি প্রি-অর্ডার (পরের তারিখে বানাতে হবে)",pickupDate:"নেওয়ার বা ডেলিভারির তারিখ",pickupTime:"সময়",orderNotePh:"যেমন কেকে 'Happy Birthday Rima' লিখতে হবে",toCollect:"এখনো নিতে হবে",noItemsYet:"এখনো কোনো আইটেম নেই। একটি পণ্য বাছুন বা নিচে অন্য আইটেম লিখুন।",needItems:"অন্তত একটি আইটেম যোগ করুন",needCustomItem:"আইটেমের নাম ও দাম লিখুন",needCustOrder:"কাস্টমারের নাম লিখুন",orderSaved:"অর্ডার সেভ হয়েছে",st_pending:"অপেক্ষমাণ",st_sent:"পাঠানো হয়েছে",st_paid:"টাকা পেয়েছি",st_cancelled:"বাতিল",when_late:"দেরি, এখনো দেওয়া হয়নি",when_today:"আজ",when_tomorrow:"আগামীকাল",when_later:"পরে",orderWord:"অর্ডার",receiptW:"রসিদ",paidBy:"পেমেন্ট",thanks:"আমাদের কাছ থেকে কেনার জন্য ধন্যবাদ! 🙏",shareReceipt:"কাস্টমারকে রসিদ পাঠান",messengerMore:"মেসেঞ্জার ও অন্যান্য",markSent:"পাঠানো হয়েছে",markPaidNow:"টাকা পেয়েছি",codReceived:"কুরিয়ার টাকা দিয়েছে",remindCustomer:"হোয়াটসঅ্যাপে কাস্টমারকে মনে করিয়ে দিন",cancelOrder:"অর্ডার বাতিল",preRemindMsg:"আসসালামু আলাইকুম {name}, {shop} থেকে বলছি। মনে করিয়ে দিচ্ছি, আপনার অর্ডার {date} তারিখে রেডি হবে। বাকি টাকা: {due}। ধন্যবাদ!",gotFrom:"{c} থেকে {amt} পাওয়া গেছে",receiptCopied:"রসিদ কপি হয়েছে। মেসেঞ্জার বা যেকোনো চ্যাটে পেস্ট করুন।",f_orders:"ফেসবুক ও ইনস্টাগ্রাম অর্ডার, ক্যাশ অন ডেলিভারি ও প্রি-অর্ডার",fd_orders:"মেসেজে আসা অর্ডার ট্র্যাক করুন, কোন কুরিয়ার কত টাকা দেবে দেখুন, আর বেকারির প্রি-অর্ডার তারিখ ও অগ্রিমসহ রাখুন।",b_receipt:"হোয়াটসঅ্যাপ বা মেসেঞ্জারে রসিদ পাঠান",ordersCard:"অর্ডার",preDueBanT:"আজ {n}টি প্রি-অর্ডার দিতে হবে",preDueBanS:"কী বানাতে ও দিতে হবে দেখতে চাপুন।",preTomorrow:"আগামীকাল {n}টি",pendingW:"অপেক্ষমাণ",sentW:"পাঠানো",courierOwes:"কুরিয়ারের কাছে পাওনা",newOrderQA:"নতুন অর্ডার",renewT:"আপনার {plan} প্ল্যান {d} দিন পর শেষ হবে",renewT1:"আপনার {plan} প্ল্যান আগামীকাল শেষ হবে",renewT0:"আপনার {plan} প্ল্যান আজ শেষ হবে",renewS:"বিকাশ, নগদ বা রকেটে এখনই রিনিউ করুন, যাতে কিছু বন্ধ না হয়।",renewBtn:"এখনই রিনিউ",trialEndT:"আপনার ফ্রি ট্রায়াল: {left}",trialEndS:"সব ফিচার চালু রাখতে একটি প্ল্যান বাছুন।",cod_label:"COD",sevenDays:"৭ দিন",sampleT:"দেখতে চান কেমন দেখায়?",sampleS:"৩০ দিনের উদাহরণ বিক্রি দিয়ে অ্যাপ ভরে দিন। এটি শুধু এই ডিভাইসে থাকে, আপনার শিটে সেভ হয় না। যেকোনো সময় মুছতে পারবেন।",sampleBtn:"উদাহরণ বিক্রি দেখুন",sampleOn:"উদাহরণ বিক্রি যোগ হয়েছে",more:"আরও",planWord:"প্ল্যান",activeUntil:"চালু থাকবে",gMorning:"শুভ সকাল",gAfternoon:"শুভ অপরাহ্ন",gEvening:"শুভ সন্ধ্যা",helloSub:"আজ আপনার দোকানের অবস্থা দেখুন।",vsPrev:"আগের সময়ের তুলনায়",marginW:"লাভের হার",lowBanT:"{n}টি পণ্যের স্টক কম",lowBanS:"দেখতে ও স্টক যোগ করতে চাপুন।",allStockT:"সব পণ্য স্টকে আছে",allStockS:"কোনো পণ্যের স্টক কম নেই।",quickActions:"দ্রুত কাজ",makeSale:"বিক্রি করুন",recIncome:"আয় লিখুন",recExpense:"খরচ লিখুন",incExp:"আয় ও খরচ",viewReports:"রিপোর্ট দেখুন",viewAll:"সব দেখুন",itemsW:"টি",stockW:"স্টক",customersW:"জন কাস্টমার",qaTitle:"দ্রুত কাজ",qaSell:"এখনই বিক্রি",qaSellS:"পণ্যে চাপ দিয়ে বিল করুন",qaAddS:"নাম, দাম ও স্টক",qaOut:"টাকা খরচ",qaOutS:"ভাড়া, বিল, বেতন",qaIn:"টাকা আয়",qaInS:"অন্য যেকোনো আয়",home:"হোম",sell:"বিক্রি",products:"পণ্য",money:"হিসাব",shop:"আমার দোকান",setup:"সেটআপ",tagline:"স্টক, বিক্রি ও টাকার হিসাব",
+bn:{tier_free:"ফ্রি",tierd_free:"বেসিক কাজ, সারাজীবন ফ্রি",monthlyW:"মাসিক",yearlyW:"বাৎসরিক",twoFree:"২ মাস ফ্রি",perYearEq:"= মাসে ৳{m} · সাশ্রয় ৳{s}",perMonthEq:"অথবা বছরে ৳{y} (২ মাস ফ্রি)",freeForever:"সারাজীবন ফ্রি",yourPlanBtn:"আপনার প্ল্যান",tryFree:"৭ দিন ফ্রি ব্যবহার করুন",tryingNow:"ট্রায়াল চলছে · {left}",onFreeT:"আপনি ফ্রি প্ল্যানে আছেন।",onFreeS:"৭ দিন ব্যবসা বা প্রো ফ্রিতে ব্যবহার করে দেখুন। কোনো পেমেন্ট লাগবে না, আর ফ্রিতে ফিরলেও আপনার সব তথ্য থাকবে।",onFreeS2:"যেকোনো সময় আপগ্রেড করে অর্ডার, বারকোড, ছবি, ৩০ দিনের রিপোর্ট, বাকি খাতা ও আরও অনেক কিছু চালু করুন।",onTrialT:"আপনি ফ্রিতে {plan} ব্যবহার করছেন: {left}।",onTrialS:"ট্রায়াল শেষ হলে দোকান ফ্রি প্ল্যানে চলে যাবে। আপনার কোনো তথ্য হারাবে না।",fTitle:"ফাউন্ডিং ১০০",fHead:"প্রো মাসে ৳{price}, সারাজীবন",fHeadY:"প্রো বছরে ৳{price}, সারাজীবন",fBody:"শুধু প্রথম ১০০টি দোকানের জন্য। প্রো-র সব ফিচার, আর স্টোর ফ্লো-তে থাকলে দাম কখনো বাড়বে না।",fLeft:"{total}টির মধ্যে {n}টি জায়গা বাকি",fYou:"আপনি ফাউন্ডিং মেম্বার। আপনার দাম সারাজীবনের জন্য একই থাকবে।",fBtn:"ফাউন্ডিং দাম নিন",fRenew:"ফাউন্ডিং দামে রিনিউ করুন",errFoundingFull:"দুঃখিত, ১০০টি ফাউন্ডিং জায়গা শেষ। ব্যবসা বা প্রো বেছে নিন।",trustLine:"বিকাশ, নগদ বা রকেটে পেমেন্ট|নিজে থেকে টাকা কাটে না|৩ দিনে টাকা ফেরত|সব প্ল্যানে আপনার তথ্য নিরাপদ",trialStarted:"আপনার ৭ দিনের {plan} ট্রায়াল শুরু হয়েছে",errTrialUsed:"আপনি ফ্রি ট্রায়াল আগেই ব্যবহার করেছেন।",tourFree:"ফ্রি প্ল্যানে চালিয়ে যান",tourTryPro:"৭ দিন প্রো ফ্রি ব্যবহার করুন",freeBanT:"ফ্রি প্ল্যান · {max}টির মধ্যে {n}টি পণ্য",freeBanS:"৭ দিন প্রো-র সব ফিচার ফ্রি ব্যবহার করুন। কোনো পেমেন্ট লাগবে না।",freeBanS2:"মাসে ৳{price} থেকে আনলিমিটেড পণ্য, বারকোড, ছবি, বাকি খাতা ও ৩০ দিনের রিপোর্ট চালু করুন।",upTry:"৭ দিন {plan} ফ্রি ব্যবহার করুন",bFreeProducts:"{n}টি পর্যন্ত পণ্য",pickPlan:"আপনার দোকানের জন্য প্ল্যান বাছুন",custW:"কাস্টমার",tier_yearly:"প্রো বাৎসরিক",orYearly:"অথবা পুরো বছরের জন্য ৳{price}, সাশ্রয় ৳{save}।",tierd_yearly:"প্রো-র সব ফিচার ১২ মাস, একবারে পেমেন্ট",perYear:"বছর",bestValue:"সবচেয়ে সাশ্রয়ী",yMonthly:"প্রো মাসিক × {n} (প্রতি মাসে ৳{price})",yYearly:"প্রো বাৎসরিক, একবারে",ySave:"আপনার সাশ্রয়",yPerMonth:"মাসে মাত্র ৳{price}, মানে {months} মাসেরও বেশি ফ্রি।",payW:"পেমেন্ট",add:"যোগ",edit:"এডিট",orders:"অর্ডার",ordersActive:"ডেলিভারি বাকি",preOrders:"প্রি-অর্ডার",codOwed:"কুরিয়ারের কাছে পাওনা",ordersDone:"শেষ",noOrders:"কোনো খোলা অর্ডার নেই। ফেসবুক, ইনস্টাগ্রাম বা হোয়াটসঅ্যাপে পাওয়া অর্ডার এখানে লিখুন।",newOrder:"নতুন অর্ডার",newPre:"নতুন প্রি-অর্ডার",noPre:"এখনো প্রি-অর্ডার নেই। কেক ও পার্টির অর্ডার ডেলিভারির তারিখসহ লিখুন।",owesYou:"আপনাকে দেবে",ordersW:"টি অর্ডার",gotMoney:"টাকা পেয়েছি",noCod:"কুরিয়ারের কাছে কোনো টাকা পাওনা নেই। ক্যাশ অন ডেলিভারিতে পাঠানো অর্ডার কুরিয়ার টাকা না দেওয়া পর্যন্ত এখানে থাকবে।",codHelp:"কুরিয়ার আপনার হয়ে যে টাকা তুলেছে কিন্তু এখনো দেয়নি।",preHelp:"পরের দিনের জন্য বানানোর অর্ডার, অগ্রিম টাকাসহ।",ordersHelp:"ফেসবুক, ইনস্টাগ্রাম ও হোয়াটসঅ্যাপের অর্ডার। প্রতিটি অর্ডার অপেক্ষমাণ থেকে পাঠানো, তারপর টাকা পাওয়া পর্যন্ত নিন।",editOrder:"অর্ডার এডিট",orderFrom:"অর্ডার কোথা থেকে এসেছে",ch_facebook:"ফেসবুক",ch_instagram:"ইনস্টাগ্রাম",ch_whatsapp:"হোয়াটসঅ্যাপ",ch_phone:"ফোন কল",ch_walkin:"দোকানে এসে",phoneW:"ফোন",address:"ডেলিভারির ঠিকানা",itemsW2:"কী অর্ডার করেছে?",customItem:"অন্য আইটেম (যেমন ২ পাউন্ড চকলেট কেক)",deliveryCharge:"ডেলিভারি চার্জ",advancePaid:"অগ্রিম পেয়েছি",advanceShort:"অগ্রিম",howPay:"কীভাবে টাকা দেবে?",cod:"ক্যাশ অন ডেলিভারি",courier:"কুরিয়ার",courier_own:"নিজের ডেলিভারি লোক",courier_other:"অন্য কুরিয়ার",isPre:"এটি প্রি-অর্ডার (পরের তারিখে বানাতে হবে)",pickupDate:"নেওয়ার বা ডেলিভারির তারিখ",pickupTime:"সময়",orderNotePh:"যেমন কেকে 'Happy Birthday Rima' লিখতে হবে",toCollect:"এখনো নিতে হবে",noItemsYet:"এখনো কোনো আইটেম নেই। একটি পণ্য বাছুন বা নিচে অন্য আইটেম লিখুন।",needItems:"অন্তত একটি আইটেম যোগ করুন",needCustomItem:"আইটেমের নাম ও দাম লিখুন",needCustOrder:"কাস্টমারের নাম লিখুন",orderSaved:"অর্ডার সেভ হয়েছে",st_pending:"অপেক্ষমাণ",st_sent:"পাঠানো হয়েছে",st_paid:"টাকা পেয়েছি",st_cancelled:"বাতিল",when_late:"দেরি, এখনো দেওয়া হয়নি",when_today:"আজ",when_tomorrow:"আগামীকাল",when_later:"পরে",orderWord:"অর্ডার",receiptW:"রসিদ",paidBy:"পেমেন্ট",thanks:"আমাদের কাছ থেকে কেনার জন্য ধন্যবাদ! 🙏",shareReceipt:"কাস্টমারকে রসিদ পাঠান",messengerMore:"মেসেঞ্জার ও অন্যান্য",markSent:"পাঠানো হয়েছে",markPaidNow:"টাকা পেয়েছি",codReceived:"কুরিয়ার টাকা দিয়েছে",remindCustomer:"হোয়াটসঅ্যাপে কাস্টমারকে মনে করিয়ে দিন",cancelOrder:"অর্ডার বাতিল",preRemindMsg:"আসসালামু আলাইকুম {name}, {shop} থেকে বলছি। মনে করিয়ে দিচ্ছি, আপনার অর্ডার {date} তারিখে রেডি হবে। বাকি টাকা: {due}। ধন্যবাদ!",gotFrom:"{c} থেকে {amt} পাওয়া গেছে",receiptCopied:"রসিদ কপি হয়েছে। মেসেঞ্জার বা যেকোনো চ্যাটে পেস্ট করুন।",f_orders:"ফেসবুক ও ইনস্টাগ্রাম অর্ডার, ক্যাশ অন ডেলিভারি ও প্রি-অর্ডার",fd_orders:"মেসেজে আসা অর্ডার ট্র্যাক করুন, কোন কুরিয়ার কত টাকা দেবে দেখুন, আর বেকারির প্রি-অর্ডার তারিখ ও অগ্রিমসহ রাখুন।",b_receipt:"হোয়াটসঅ্যাপ বা মেসেঞ্জারে রসিদ পাঠান",ordersCard:"অর্ডার",preDueBanT:"আজ {n}টি প্রি-অর্ডার দিতে হবে",preDueBanS:"কী বানাতে ও দিতে হবে দেখতে চাপুন।",preTomorrow:"আগামীকাল {n}টি",pendingW:"অপেক্ষমাণ",sentW:"পাঠানো",courierOwes:"কুরিয়ারের কাছে পাওনা",newOrderQA:"নতুন অর্ডার",renewT:"আপনার {plan} প্ল্যান {d} দিন পর শেষ হবে",renewT1:"আপনার {plan} প্ল্যান আগামীকাল শেষ হবে",renewT0:"আপনার {plan} প্ল্যান আজ শেষ হবে",renewS:"বিকাশ, নগদ বা রকেটে এখনই রিনিউ করুন, যাতে কিছু বন্ধ না হয়।",renewBtn:"এখনই রিনিউ",trialEndT:"আপনার ফ্রি ট্রায়াল: {left}",trialEndS:"এরপর দোকান ফ্রি প্ল্যানে চলে যাবে। সব ফিচার রাখতে একটি প্ল্যান বাছুন।",cod_label:"COD",sevenDays:"৭ দিন",sampleT:"দেখতে চান কেমন দেখায়?",sampleS:"৩০ দিনের উদাহরণ বিক্রি দিয়ে অ্যাপ ভরে দিন। এটি শুধু এই ডিভাইসে থাকে, আপনার শিটে সেভ হয় না। যেকোনো সময় মুছতে পারবেন।",sampleBtn:"উদাহরণ বিক্রি দেখুন",sampleOn:"উদাহরণ বিক্রি যোগ হয়েছে",more:"আরও",planWord:"প্ল্যান",activeUntil:"চালু থাকবে",gMorning:"শুভ সকাল",gAfternoon:"শুভ অপরাহ্ন",gEvening:"শুভ সন্ধ্যা",helloSub:"আজ আপনার দোকানের অবস্থা দেখুন।",vsPrev:"আগের সময়ের তুলনায়",marginW:"লাভের হার",lowBanT:"{n}টি পণ্যের স্টক কম",lowBanS:"দেখতে ও স্টক যোগ করতে চাপুন।",allStockT:"সব পণ্য স্টকে আছে",allStockS:"কোনো পণ্যের স্টক কম নেই।",quickActions:"দ্রুত কাজ",makeSale:"বিক্রি করুন",recIncome:"আয় লিখুন",recExpense:"খরচ লিখুন",incExp:"আয় ও খরচ",viewReports:"রিপোর্ট দেখুন",viewAll:"সব দেখুন",itemsW:"টি",stockW:"স্টক",customersW:"জন কাস্টমার",qaTitle:"দ্রুত কাজ",qaSell:"এখনই বিক্রি",qaSellS:"পণ্যে চাপ দিয়ে বিল করুন",qaAddS:"নাম, দাম ও স্টক",qaOut:"টাকা খরচ",qaOutS:"ভাড়া, বিল, বেতন",qaIn:"টাকা আয়",qaInS:"অন্য যেকোনো আয়",home:"হোম",sell:"বিক্রি",products:"পণ্য",money:"হিসাব",shop:"আমার দোকান",setup:"সেটআপ",tagline:"স্টক, বিক্রি ও টাকার হিসাব",
  today:"আজ",d7:"৭ দিন",d30:"৩০ দিন",month:"এই মাস",sales:"বিক্রি",profit:"লাভ",expenses:"চলতি খরচ",net:"নিট আয়",otherIncome:"অন্যান্য আয়",
  bills:"টি বিল",afterCost:"পণ্যের ক্রয়মূল্য বাদে",inclIncome:"লাভ − খরচ + অন্যান্য আয়",stockBought:"মাল কেনা (আলাদা)",stockValue:"স্টকের মূল্য",atCost:"ক্রয়মূল্যে",items:"টি পণ্য",dueTotal:"কাস্টমারের বাকি",
  lowStock:"স্টক কম",topSellers:"বেশি বিক্রিত",salesChart:"দৈনিক বিক্রি",noData:"এখনো কিছু নেই।",allGood:"সব পণ্যের পর্যাপ্ত স্টক আছে।",
@@ -649,11 +687,11 @@ bn:{custW:"কাস্টমার",tier_yearly:"প্রো বাৎসর�
  stockAdded:"স্টক যোগ হয়েছে",margin:"মার্জিন",pcs:"পিস",kg:"কেজি",litre:"লিটার",dozen:"ডজন",packet:"প্যাকেট",box:"বক্স",
  cloudNote:"আপনার স্টোর ফ্লো অ্যাকাউন্টে অনলাইনে সেভ হয়। ইন্টারনেট চলে গেলেও কাজ চলে।", offline:"ইন্টারনেট ছাড়াও চলে। ডেটা এই ডিভাইসে থাকে।",install:"অ্যাপ ইনস্টল",dataHere:"আপনার ডেটা এই ডিভাইসে সেভ থাকে।",
  hello:"দোকানের অবস্থা এক নজরে",noSales:"এই সময়ে এখনো বিক্রি নেই।",entries:"টি এন্ট্রি",lang:"English",
- terms:"শর্তাবলি",termsSub:"স্টোর ফ্লো ব্যবহারের আগে পড়ে সম্মতি দিন।",termsAgree:"আমি শর্তাবলি পড়েছি এবং রাজি আছি",termsNext:"সম্মতি দিয়ে এগিয়ে যান",termsUpdated:"সর্বশেষ হালনাগাদ ২৯ নভেম্বর ২০২৬",
+ terms:"শর্তাবলি",termsSub:"স্টোর ফ্লো ব্যবহারের আগে পড়ে সম্মতি দিন।",termsAgree:"আমি শর্তাবলি পড়েছি এবং রাজি আছি",termsNext:"সম্মতি দিয়ে এগিয়ে যান",termsUpdated:"সর্বশেষ হালনাগাদ ১ ডিসেম্বর ২০২৬",
  introT:"৭ দিন সবকিছু ফ্রি ব্যবহার করুন",introB:"এই ডিভাইসে ৭ দিন সব ফিচার খোলা থাকবে, সাথে একটি মুদি দোকানের উদাহরণ ডেটা। সময় শেষ হলে অ্যাপ লক হয়ে যাবে।",introB2:"চালিয়ে যেতে একটি প্ল্যান বাছুন এবং বিকাশ, নগদ বা রকেটে পেমেন্ট করুন। আমরা হোয়াটসঅ্যাপে আপনার ব্যক্তিগত অ্যাক্সেস কোড পাঠাব।",introStart:"আমার ৭ দিনের ফ্রি ট্রায়াল শুরু করুন",introCode:"আমার কোড আছে",
  tm:[["সেবা সম্পর্কে","স্টোর ফ্লো একটি অ্যাপ, যেখানে দোকানের পণ্য, স্টক, বিক্রি, বাকি, আয় ও খরচের হিসাব রাখা যায়। এটি পরিচালনা করেন শেহরান সুফিয়ানি, গুলশান, ঢাকা, বাংলাদেশ। যোগাযোগ: হোয়াটসঅ্যাপ +৮৮০ ১৯৫১-১৩৪০৫৫ অথবা shehransufyani@gmail.com।"],
-  ["ফ্রি ট্রায়াল","প্রতিটি নতুন অ্যাকাউন্টে একবার ৭ দিনের ফ্রি ট্রায়াল, সব ফিচারসহ। কোনো টাকা লাগে না। এরপর প্ল্যান না নেওয়া পর্যন্ত অ্যাপ লক থাকবে। আপনার হিসাব থেকে যাবে।"],
-  ["প্ল্যান ও পেমেন্ট","প্ল্যানের টাকা বিকাশ, নগদ বা রকেটে দিতে হয়: শুরু মাসে ৳৫০০, ব্যবসা ৳৮০০, প্রো ৳১,২০০, অথবা প্রো বাৎসরিক ৳১০,০০০। পেমেন্ট নিশ্চিত হলে প্ল্যান শুরু হয়। প্ল্যান কখনো নিজে থেকে রিনিউ হয় না বা টাকা কাটে না।"],
+  ["ফ্রি ট্রায়াল","প্রতিটি অ্যাকাউন্ট সময়সীমা ছাড়া ফ্রি প্ল্যান ব্যবহার করতে পারে (২৫টি পর্যন্ত পণ্য ও বেসিক ফিচার)। এছাড়া একবার ৭ দিন ব্যবসা বা প্রো ফ্রিতে ব্যবহার করা যায়। কোনো টাকা লাগে না। ট্রায়াল শেষে দোকান ফ্রি প্ল্যানে ফিরে যায়। আপনার হিসাব থেকে যাবে।"],
+  ["প্ল্যান ও পেমেন্ট","ফ্রি প্ল্যানে কোনো টাকা বা সময়সীমা নেই। পেইড প্ল্যানের টাকা বিকাশ, নগদ বা রকেটে দিতে হয়: ব্যবসা মাসে ৳৪৯৯ বা বছরে ৳৪,৯৯০, প্রো মাসে ৳৯৯৯ বা বছরে ৳৯,৯৯০। প্রথম ১০০টি দোকান প্রো পাবে মাসে ৳২০০ বা বছরে ৳২,০০০-এ (ফাউন্ডিং ১০০), আর থাকলে দাম একই থাকবে। প্রতিটি অ্যাকাউন্ট একবার ৭ দিন ব্যবসা বা প্রো ফ্রি ব্যবহার করতে পারে। পেমেন্ট নিশ্চিত হলে প্ল্যান শুরু হয়। প্ল্যান কখনো নিজে থেকে রিনিউ হয় না বা টাকা কাটে না।"],
   ["রিফান্ড","পেইড প্ল্যান শুরুর ৩ দিনের মধ্যে চাইলে পুরো টাকা ফেরত। দুবার বা বেশি টাকা পাঠালে বাড়তি টাকা ফেরত, আর পেমেন্টের ২ দিনের মধ্যে প্ল্যান চালু করতে না পারলেও পুরো টাকা ফেরত। যে নম্বর থেকে পাঠিয়েছেন, সেই নম্বরে ৭ কার্যদিবসের মধ্যে টাকা যাবে।"],
   ["আপনার অ্যাক্সেস কোড","কোডটি শুধু আপনার ব্যবসার জন্য। কাউকে দেবেন না বা বিক্রি করবেন না। শেয়ার, কপি বা অপব্যবহার হলে আমরা কোড বাতিল করতে পারি।"],
   ["আপনার তথ্য","আপনার দোকানের হিসাব অনলাইনে, গুগলের সার্ভারে রাখা স্টোর ফ্লোর ডেটাবেসে সেভ হয়, তাই যেকোনো ডিভাইস থেকে লগইন করতে পারবেন। ইন্টারনেট না থাকলেও চলার জন্য একটি কপি আপনার ব্রাউজারে থাকে। পাসওয়ার্ড এনক্রিপ্ট (হ্যাশ) করে রাখা হয়। শুধু আপনি আর সাপোর্টের জন্য স্টোর ফ্লো টিম আপনার হিসাব দেখতে পারে। আমরা কখনো তা বিক্রি করি না। যেকোনো সময় বললে আপনার অ্যাকাউন্ট মুছে দেওয়া হবে।"],
@@ -669,17 +707,17 @@ bn:{custW:"কাস্টমার",tier_yearly:"প্রো বাৎসর�
  badCode:"কোডটি সঠিক নয়। আবার দেখে চেষ্টা করুন।",codeExpired:"এই কোডের মেয়াদ শেষ। প্ল্যান রিনিউ করুন।",unlocked:"চালু হয়েছে: {plan} প্ল্যান",
  demoOver:"আপনার ৭ দিনের ফ্রি ট্রায়াল শেষ",demoOverBody:"একটি প্ল্যান বাছুন এবং বিকাশ, নগদ বা রকেটে পেমেন্ট করুন। আমরা হোয়াটসঅ্যাপে আপনার ব্যক্তিগত অ্যাক্সেস কোড পাঠাব। কোডটি এখানে দিলেই অ্যাপ খুলবে।",
  planEnded:"আপনার প্ল্যানের মেয়াদ শেষ",planEndedBody:"আপনার প্ল্যান {date} তারিখে শেষ হয়েছে। বিক্রি ও স্টকের হিসাব চালু রাখতে রিনিউ করুন।",dataSafe:"আপনার লেখা সব তথ্য এই ডিভাইসে সেভ আছে।",
- needPlan:"এটি {plan} প্ল্যানে আছে (মাসে ৳{price})।",plansSub:"বিকাশ, নগদ বা রকেটে মাসিক পেমেন্ট। যেকোনো সময় বন্ধ করতে পারবেন।",yourPlan:"আপনি {date} পর্যন্ত {plan} প্ল্যানে আছেন।",
+ needPlan:"এটি {plan} প্ল্যানে আছে (মাসে ৳{price})।",plansSub:"ফ্রিতে শুরু করুন। দোকানের দরকার হলে আপগ্রেড করুন। বিকাশ, নগদ বা রকেটে মাসিক বা বাৎসরিক পেমেন্ট।",yourPlan:"আপনি {date} পর্যন্ত {plan} প্ল্যানে আছেন।",
  popular:"বেশিরভাগ দোকান এটি নেয়",perMonth:"মাস",choose:"{plan} নিন",renew:"রিনিউ",payFor:"{plan} প্ল্যান",
  paySend:`{app} খুলে <b class="num">{num}</b> নম্বরে <b class="num">৳{price}</b> পাঠান।`,payNoNum:"{app} দিয়ে প্ল্যানের টাকা পাঠান। আমাদের পেমেন্ট নম্বর এখানে দেখানো হবে।",
  payTrx:"{app} মেসেজ থেকে ট্রানজেকশন আইডি নিচে লিখুন।",payWait:"পাঠান চাপুন। আমরা পেমেন্ট দেখে হোয়াটসঅ্যাপে আপনার অ্যাক্সেস কোড পাঠাব।",
  trxId:"ট্রানজেকশন আইডি (TrxID)",yourPhone:"আপনার ফোন নম্বর",sendPayment:"হোয়াটসঅ্যাপে পেমেন্টের তথ্য পাঠান",payNotReady:"অনলাইনে প্ল্যান অর্ডার শিগগিরই চালু হবে।",
  payFill:"ট্রানজেকশন আইডি, দোকানের নাম ও ফোন নম্বর লিখুন",paySent:"পেমেন্টের তথ্য পাঠানো হয়েছে। কোড হোয়াটসঅ্যাপে আসবে।",
- tier_basic:"শুরু",tier_standard:"ব্যবসা",tier_pro:"প্রো",tierd_basic:"নতুন ছোট দোকানের জন্য",tierd_standard:"বড় হতে থাকা দোকানের জন্য",tierd_pro:"অনলাইনেও বিক্রি করুন",
+ tier_basic:"শুরু",tier_standard:"ব্যবসা",tier_pro:"প্রো",tierd_basic:"নতুন ছোট দোকানের জন্য",tierd_standard:"ব্যস্ত দোকানের জন্য: স্টক, বারকোড ও বাকি",tierd_pro:"ফেসবুক, ইনস্টাগ্রাম ও অনলাইনে বিক্রি করা দোকানের জন্য",
  b_sell:"ছবিতে চাপ দিয়ে বিক্রি",b_products:"৫০টি পর্যন্ত পণ্য",b_cashbook:"আয় ও খরচের খাতা",b_reports:"আজ ও ৭ দিনের রিপোর্ট",b_low:"স্টক কমার সতর্কতা",b_lang:"বাংলা ও ইংরেজি, ইন্টারনেট ছাড়াও চলে",
- f_unlimited:"যত খুশি পণ্য",f_barcode:"বারকোড স্ক্যান",f_photos:"পণ্যের ছবি",f_due:"বাকির হিসাব",f_reports:"৩০ দিন ও মাসিক রিপোর্ট, বেশি বিক্রিত পণ্য",f_export:"ব্যাকআপ ও এক্সেল এক্সপোর্ট",f_shop:"হোয়াটসঅ্যাপ অর্ডারসহ অনলাইন দোকান",fbTitle:"ফেসবুক ও ইনস্টাগ্রাম ক্যাটালগ",fbFree:"ফ্রি",fbSteps:"আমার ক্যাটালগ লিংক চেপে লিংকটি কপি করুন।|business.facebook.com/commerce খুলে আপনার ফেসবুক পেজের জন্য একটি ক্যাটালগ বানান (ফ্রি)।|Catalog, তারপর Data sources, তারপর Add items, তারপর Data feed, তারপর Scheduled feed বাছুন।|লিংকটি বসিয়ে Daily বাছুন। আপনার পণ্য, দাম আর স্টক প্রতিদিন নিজে থেকেই আপডেট হবে।|ফেসবুক ও ইনস্টাগ্রামে Shops চালু করুন, অথবা পোস্টে পণ্য ট্যাগ করুন।",fbLinkBtn:"আমার ক্যাটালগ লিংক",fbCsvBtn:"ক্যাটালগ ফাইল ডাউনলোড",fbPhotoNote:"মেটা প্রতিটি পণ্যের ছবি চায়। কমার্স ম্যানেজারে আসল ছবি না দেওয়া পর্যন্ত পণ্যে স্টোর ফ্লো লোগো দেখাবে। কাস্টমার পণ্যে চাপ দিলে আপনাকে হোয়াটসঅ্যাপে মেসেজ করবে।",fbErr:"লিংক আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",copy:"কপি",copied:"কপি হয়েছে",courierHelp:"নিজের {c} মার্চেন্ট অ্যাকাউন্টে ফ্রি: পার্সেলের তথ্য কপি করে কুরিয়ারের প্যানেলে বসান, তারপর ট্র্যাকিং আইডি এখানে লিখুন।",copyParcel:"পার্সেলের তথ্য কপি",openPanel:"মার্চেন্ট প্যানেল খুলুন",trackPh:"ট্র্যাকিং / কনসাইনমেন্ট আইডি",trackBtn:"ট্র্যাক",sendTrack:"কাস্টমারকে ট্র্যাকিং লিংক পাঠান",trackMsg:"{name}, {shop} থেকে আপনার অর্ডার {c} দিয়ে পাঠানো হয়েছে। ট্র্যাকিং আইডি: {id}। এখানে দেখুন: {url}",parcelCopied:"পার্সেলের তথ্য কপি হয়েছে",codAmount:"ক্যাশ অন ডেলিভারি টাকা",parcelItems:"পণ্য",reportTab:"মাসিক রিপোর্ট",repLock:"মাসভিত্তিক বিক্রি ও ভ্যাটের রিপোর্ট, যা হিসাবরক্ষককে পাঠাতে পারবেন। ব্যবসা ও প্রো প্ল্যানে আছে।",vatRate:"ভ্যাট %",vatIncl:"আমার দামে ভ্যাট ধরা আছে",repBills:"বিল",repGross:"মোট বিক্রি",repNet:"নিট বিক্রি",repVat:"ভ্যাট ({r}%)",repExVat:"ভ্যাট ছাড়া বিক্রি",repPay:"যেভাবে পেমেন্ট",repBuy:"মাল কেনা",repExp:"চলতি খরচ",repOtherInc:"অন্যান্য আয়",repProfit:"নিট লাভ",repCsv:"হিসাবরক্ষকের জন্য ডাউনলোড (Excel CSV)",repShare:"সারাংশ পাঠান",repNote:"আপনার দেওয়া হারে বিক্রি থেকে ভ্যাট হিসাব করা হয়েছে। আপনার দোকানে কোন হার প্রযোজ্য, হিসাবরক্ষককে জিজ্ঞেস করুন।",repShareMsg:"{shop} মাসিক রিপোর্ট, {mon}: {bills}টি বিল, নিট বিক্রি {net}, {r}% হারে ভ্যাট {vat}, মাল কেনা {buy}।",dailyEmail:"প্রতিদিন সকালে গতকালের হিসাব ইমেইলে পাঠান (ফ্রি)",yBanT:"গতকাল: বিক্রি {sales}, নিট {net}",yBanS:"চাপ দিয়ে পুরো হিসাব নিজের হোয়াটসঅ্যাপে পাঠান",custPhone:"কাস্টমারের ফোন (মনে করিয়ে দিতে)",owesYou:"বাকি",remind:"মনে করান",remindT:"{name}-কে মনে করিয়ে দিন",remindMsgL:"মেসেজ (চাইলে বদলাতে পারেন)",remindMsg:"আসসালামু আলাইকুম {name}। {shop} থেকে বলছি। আপনার {date} থেকে {n}টি বিলে {amt} বাকি আছে, একটু মনে করিয়ে দিলাম।",remindPay:"দোকানে এসে বা বিকাশ/নগদে {num} নম্বরে দিতে পারেন।",remindThanks:"ধন্যবাদ!",remindFree:"ফ্রি: মেসেজ যাবে আপনার নিজের হোয়াটসঅ্যাপ বা ফোন থেকে। স্টোর ফ্লো কোনো টাকা নেয় না।",remindedOn:"{d} তারিখে মনে করানো হয়েছে",remBanT:"{n} জন কাস্টমারকে বাকির কথা মনে করাতে হবে",remBanS:"এক সপ্তাহের বেশি {amt} বাকি। চাপ দিয়ে মেসেজ পাঠান।",needPhone:"আগে কাস্টমারের ফোন নম্বর দিন।",qbBtn:"দ্রুত বিল",qbTitle:"মুখে বলে বা লিখে দ্রুত বিল",qbHelp:"ক্রেতা কী কিনছেন লিখুন বা বলুন, কমা দিয়ে আলাদা করে। যেমন: ২ কেজি চাল ১৪০ টাকা, ১টা সাবান, আধা কেজি পেঁয়াজ",qbPh:"২ কেজি চাল ১৪০ টাকা, ১টা সাবান…",qbSpeak:"বলুন",qbListening:"শুনছি… এখন বলুন",qbAdd:"বিলে যোগ করুন",qbNone:"এখনও কোনো পণ্য মেলেনি।",qbMiss:"পাওয়া যায়নি",qbAdded:"বিলে {n}টি পণ্য যোগ হয়েছে",qbMicErr:"এখানে মাইক্রোফোন চালু হচ্ছে না। ফোনের কিবোর্ডের মাইক চেপে বলুন।",qbCap:"স্টকে মাত্র {n}টি",f_ai:"ফ্লো এআই ব্যবসা সহকারী",fd_ai:"দোকান নিয়ে যেকোনো প্রশ্ন করুন: কী মাল আনবেন, কী বেশি বিক্রি হয়, দাম কেমন রাখবেন, কে কত বাকি রেখেছে।",ai:"ফ্লো এআই",aiSub:"আপনার ব্যবসার সহকারী। দোকানের হিসাব দেখে বলে দেয় কীভাবে আরও লাভ করবেন।",aiAsk:"দোকান নিয়ে ফ্লো এআই-কে জিজ্ঞেস করুন…",aiSend:"পাঠান",aiThinking:"ফ্লো এআই আপনার হিসাব দেখছে…",aiHello:"আসসালামু আলাইকুম! আমি ফ্লো এআই। আমি আপনার বিক্রি, স্টক, খরচ আর বাকির হিসাব দেখতে পাই। যা খুশি জিজ্ঞেস করুন, বা নিচের একটি প্রশ্নে চাপুন।",aiS1:"এই সপ্তাহে কোন মাল আনা দরকার?",aiS2:"কোন পণ্যে আমার সবচেয়ে বেশি লাভ?",aiS3:"কোন পণ্য বিক্রি হচ্ছে না, কী করব?",aiS4:"কে কত টাকা বাকি রেখেছে, কীভাবে আদায় করব?",aiS5:"এই মাসে বিক্রি কীভাবে বাড়াব?",aiS6:"আমার কোনো দাম কি খুব কম রাখা আছে?",aiOff:"ফ্লো এআই চালু করা হচ্ছে, শিগগিরই পাবেন।",aiLimit:"আজকের সব প্রশ্ন শেষ। কাল আবার জিজ্ঞেস করতে পারবেন।",aiErr:"ফ্লো এআই এখন উত্তর দিতে পারছে না। এক মিনিট পরে আবার চেষ্টা করুন।",aiLeft:"আজ আর {n}টি প্রশ্ন করতে পারবেন",aiNote:"ফ্লো এআই ভুল করতে পারে। জরুরি হিসাব রিপোর্টে মিলিয়ে নিন।",aiWeb:"লগ ইন করার পর অনলাইন অ্যাপে ফ্লো এআই পাবেন।",aiBanT:"ফ্লো এআই-কে জিজ্ঞেস করুন",aiBanS:"কী মাল আনবেন, কী বেশি চলে, কে বাকি রেখেছে",aiTrialNote:"ফ্রি ট্রায়ালে দিনে {n}টি প্রশ্ন। প্রো-তে ৫০টি।",
+ f_unlimited:"যত খুশি পণ্য",f_barcode:"বারকোড স্ক্যান",f_photos:"পণ্যের ছবি",f_due:"বাকির হিসাব",f_reports:"গত ৩০ দিনের রিপোর্ট, মাসিক ভ্যাট রিপোর্ট ও বেশি বিক্রিত পণ্য",f_export:"ব্যাকআপ ও এক্সেল এক্সপোর্ট",f_shop:"হোয়াটসঅ্যাপ অর্ডারসহ অনলাইন দোকান",fbTitle:"ফেসবুক ও ইনস্টাগ্রাম ক্যাটালগ",fbFree:"ফ্রি",fbSteps:"আমার ক্যাটালগ লিংক চেপে লিংকটি কপি করুন।|business.facebook.com/commerce খুলে আপনার ফেসবুক পেজের জন্য একটি ক্যাটালগ বানান (ফ্রি)।|Catalog, তারপর Data sources, তারপর Add items, তারপর Data feed, তারপর Scheduled feed বাছুন।|লিংকটি বসিয়ে Daily বাছুন। আপনার পণ্য, দাম আর স্টক প্রতিদিন নিজে থেকেই আপডেট হবে।|ফেসবুক ও ইনস্টাগ্রামে Shops চালু করুন, অথবা পোস্টে পণ্য ট্যাগ করুন।",fbLinkBtn:"আমার ক্যাটালগ লিংক",fbCsvBtn:"ক্যাটালগ ফাইল ডাউনলোড",fbPhotoNote:"মেটা প্রতিটি পণ্যের ছবি চায়। কমার্স ম্যানেজারে আসল ছবি না দেওয়া পর্যন্ত পণ্যে স্টোর ফ্লো লোগো দেখাবে। কাস্টমার পণ্যে চাপ দিলে আপনাকে হোয়াটসঅ্যাপে মেসেজ করবে।",fbErr:"লিংক আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",copy:"কপি",copied:"কপি হয়েছে",courierHelp:"নিজের {c} মার্চেন্ট অ্যাকাউন্টে ফ্রি: পার্সেলের তথ্য কপি করে কুরিয়ারের প্যানেলে বসান, তারপর ট্র্যাকিং আইডি এখানে লিখুন।",copyParcel:"পার্সেলের তথ্য কপি",openPanel:"মার্চেন্ট প্যানেল খুলুন",trackPh:"ট্র্যাকিং / কনসাইনমেন্ট আইডি",trackBtn:"ট্র্যাক",sendTrack:"কাস্টমারকে ট্র্যাকিং লিংক পাঠান",trackMsg:"{name}, {shop} থেকে আপনার অর্ডার {c} দিয়ে পাঠানো হয়েছে। ট্র্যাকিং আইডি: {id}। এখানে দেখুন: {url}",parcelCopied:"পার্সেলের তথ্য কপি হয়েছে",codAmount:"ক্যাশ অন ডেলিভারি টাকা",parcelItems:"পণ্য",reportTab:"মাসিক রিপোর্ট",repLock:"মাসভিত্তিক বিক্রি ও ভ্যাটের রিপোর্ট, যা হিসাবরক্ষককে পাঠাতে পারবেন। ব্যবসা ও প্রো প্ল্যানে আছে।",vatRate:"ভ্যাট %",vatIncl:"আমার দামে ভ্যাট ধরা আছে",repBills:"বিল",repGross:"মোট বিক্রি",repNet:"নিট বিক্রি",repVat:"ভ্যাট ({r}%)",repExVat:"ভ্যাট ছাড়া বিক্রি",repPay:"যেভাবে পেমেন্ট",repBuy:"মাল কেনা",repExp:"চলতি খরচ",repOtherInc:"অন্যান্য আয়",repProfit:"নিট লাভ",repCsv:"হিসাবরক্ষকের জন্য ডাউনলোড (Excel CSV)",repShare:"সারাংশ পাঠান",repNote:"আপনার দেওয়া হারে বিক্রি থেকে ভ্যাট হিসাব করা হয়েছে। আপনার দোকানে কোন হার প্রযোজ্য, হিসাবরক্ষককে জিজ্ঞেস করুন।",repShareMsg:"{shop} মাসিক রিপোর্ট, {mon}: {bills}টি বিল, নিট বিক্রি {net}, {r}% হারে ভ্যাট {vat}, মাল কেনা {buy}।",dailyEmail:"প্রতিদিন সকালে গতকালের হিসাব ইমেইলে পাঠান (ফ্রি)",yBanT:"গতকাল: বিক্রি {sales}, নিট {net}",yBanS:"চাপ দিয়ে পুরো হিসাব নিজের হোয়াটসঅ্যাপে পাঠান",custPhone:"কাস্টমারের ফোন (মনে করিয়ে দিতে)",owesYou:"বাকি",remind:"মনে করান",remindT:"{name}-কে মনে করিয়ে দিন",remindMsgL:"মেসেজ (চাইলে বদলাতে পারেন)",remindMsg:"আসসালামু আলাইকুম {name}। {shop} থেকে বলছি। আপনার {date} থেকে {n}টি বিলে {amt} বাকি আছে, একটু মনে করিয়ে দিলাম।",remindPay:"দোকানে এসে বা বিকাশ/নগদে {num} নম্বরে দিতে পারেন।",remindThanks:"ধন্যবাদ!",remindFree:"ফ্রি: মেসেজ যাবে আপনার নিজের হোয়াটসঅ্যাপ বা ফোন থেকে। স্টোর ফ্লো কোনো টাকা নেয় না।",remindedOn:"{d} তারিখে মনে করানো হয়েছে",remBanT:"{n} জন কাস্টমারকে বাকির কথা মনে করাতে হবে",remBanS:"এক সপ্তাহের বেশি {amt} বাকি। চাপ দিয়ে মেসেজ পাঠান।",needPhone:"আগে কাস্টমারের ফোন নম্বর দিন।",qbBtn:"দ্রুত বিল",qbTitle:"মুখে বলে বা লিখে দ্রুত বিল",qbHelp:"ক্রেতা কী কিনছেন লিখুন বা বলুন, কমা দিয়ে আলাদা করে। যেমন: ২ কেজি চাল ১৪০ টাকা, ১টা সাবান, আধা কেজি পেঁয়াজ",qbPh:"২ কেজি চাল ১৪০ টাকা, ১টা সাবান…",qbSpeak:"বলুন",qbListening:"শুনছি… এখন বলুন",qbAdd:"বিলে যোগ করুন",qbNone:"এখনও কোনো পণ্য মেলেনি।",qbMiss:"পাওয়া যায়নি",qbAdded:"বিলে {n}টি পণ্য যোগ হয়েছে",qbMicErr:"এখানে মাইক্রোফোন চালু হচ্ছে না। ফোনের কিবোর্ডের মাইক চেপে বলুন।",qbCap:"স্টকে মাত্র {n}টি",f_ai:"ফ্লো এআই ব্যবসা সহকারী",fd_ai:"দোকান নিয়ে যেকোনো প্রশ্ন করুন: কী মাল আনবেন, কী বেশি বিক্রি হয়, দাম কেমন রাখবেন, কে কত বাকি রেখেছে।",ai:"ফ্লো এআই",aiSub:"আপনার ব্যবসার সহকারী। দোকানের হিসাব দেখে বলে দেয় কীভাবে আরও লাভ করবেন।",aiAsk:"দোকান নিয়ে ফ্লো এআই-কে জিজ্ঞেস করুন…",aiSend:"পাঠান",aiThinking:"ফ্লো এআই আপনার হিসাব দেখছে…",aiHello:"আসসালামু আলাইকুম! আমি ফ্লো এআই। আমি আপনার বিক্রি, স্টক, খরচ আর বাকির হিসাব দেখতে পাই। যা খুশি জিজ্ঞেস করুন, বা নিচের একটি প্রশ্নে চাপুন।",aiS1:"এই সপ্তাহে কোন মাল আনা দরকার?",aiS2:"কোন পণ্যে আমার সবচেয়ে বেশি লাভ?",aiS3:"কোন পণ্য বিক্রি হচ্ছে না, কী করব?",aiS4:"কে কত টাকা বাকি রেখেছে, কীভাবে আদায় করব?",aiS5:"এই মাসে বিক্রি কীভাবে বাড়াব?",aiS6:"আমার কোনো দাম কি খুব কম রাখা আছে?",aiOff:"ফ্লো এআই চালু করা হচ্ছে, শিগগিরই পাবেন।",aiLimit:"আজকের সব প্রশ্ন শেষ। কাল আবার জিজ্ঞেস করতে পারবেন।",aiErr:"ফ্লো এআই এখন উত্তর দিতে পারছে না। এক মিনিট পরে আবার চেষ্টা করুন।",aiLeft:"আজ আর {n}টি প্রশ্ন করতে পারবেন",aiNote:"ফ্লো এআই ভুল করতে পারে। জরুরি হিসাব রিপোর্টে মিলিয়ে নিন।",aiWeb:"লগ ইন করার পর অনলাইন অ্যাপে ফ্লো এআই পাবেন।",aiBanT:"ফ্লো এআই-কে জিজ্ঞেস করুন",aiBanS:"কী মাল আনবেন, কী বেশি চলে, কে বাকি রেখেছে",aiTrialNote:"ফ্রি ট্রায়ালে দিনে {n}টি প্রশ্ন। প্রো-তে ৫০টি।",
  fd_unlimited:"যত পণ্য রাখেন সব যোগ করুন।",fd_barcode:"USB স্ক্যানার বা ফোনের ক্যামেরায় স্ক্যান করে বিলে যোগ করুন।",fd_photos:"প্রতিটি পণ্যে ছবি দিন, দ্রুত খুঁজে পাবেন।",fd_due:"বাকিতে বিক্রি লিখুন এবং কার কাছে কত পাওনা দেখুন।",fd_reports:"লম্বা সময়ের রিপোর্ট ও বেশি বিক্রিত পণ্য দেখুন।",fd_export:"ব্যাকআপ ও এক্সেলের জন্য বিক্রির তালিকা ডাউনলোড করুন।",fd_shop:"একটি দোকান পেজ, যেখান থেকে কাস্টমার হোয়াটসঅ্যাপে অর্ডার করবে।",
- productLimit:"শুরু প্ল্যানে ৫০টি পর্যন্ত পণ্য রাখা যায়।",guideSub:"দোকান চালু করতে নয়টি ছোট ধাপ।",tryIt:"খুলুন",newHere:"নতুন? নয়টি ছোট ধাপে অ্যাপটি শিখুন।",
+ productLimit:"ফ্রি প্ল্যানে ২৫টি পর্যন্ত পণ্য রাখা যায়। আনলিমিটেড পণ্যের জন্য আপগ্রেড করুন।",guideSub:"দোকান চালু করতে নয়টি ছোট ধাপ।",tryIt:"খুলুন",newHere:"নতুন? নয়টি ছোট ধাপে অ্যাপটি শিখুন।",
  g1t:"দোকান সেটআপ করুন",g1b:"সেটআপে যান। দোকানের নাম ও হোয়াটসঅ্যাপ নম্বর লিখুন, ভাষা বাছুন।",
  g2t:"পণ্য যোগ করুন",g2b:"পণ্য পেজে গিয়ে পণ্য যোগ করুন চাপুন। নাম, বিক্রয়মূল্য, ক্রয়মূল্য ও কতটি আছে লিখুন। চাইলে ছবি ও বারকোড দিন।",
  g3t:"বিক্রি করুন",g3b:"বিক্রি পেজে কাস্টমার যা কিনছে তাতে চাপ দিন। বেশি হলে আবার চাপুন। বিক্রি সম্পন্ন চাপলে স্টক নিজে থেকেই কমবে।",
@@ -710,7 +748,7 @@ Object.assign(T.en,{
  tour6t:"Track income and expenses",tour6b:"Open Money, then Income & expenses, and press Add.|Write rent, electricity, salaries or any extra income.|The Sales tab lists every bill by day. Tap a bill to see it or delete it.",
  tour7t:"Read your reports",tour7b:"Home shows sales, profit, running costs and net earnings.|Switch between Today, 7 days, 30 days and This month.|See your best sellers, products running low and the value of your stock.",
  tour8t:"Pro tools",tour8b:"Due (baki): choose Due on the bill and write the customer's name. Mark it paid later under Money.|My shop: share a page of your products. Customers choose items and send the order to your WhatsApp.|Backup and Excel: download your data and your sales list from Setup.",
- tour9t:"Your trial and plans",tour9b:"Next you get 7 days to try every feature yourself, free.|When the time is up, choose a plan: Shuru ৳500, Bepsha ৳800 or Pro ৳1,200 a month, or Pro Yearly ৳10,000 for a whole year (you save ৳4,400).|Pay with bKash, Nagad or Rocket, then enter the access code we send you.|Your plan opens on every device you log in from.",
+ tour9t:"Your trial and plans",tour9b:"You start on the Free plan: selling, cashbook, today's reports and up to 25 products, free forever.|Want everything? Try Pro free for 7 days. No payment needed.|Paid plans: Bepsha ৳499 or Pro ৳999 a month, or pay yearly and get 2 months free. The first 100 shops get Pro for ৳200 a month, for life.|Pay with bKash, Nagad or Rocket, then enter the access code we send you. Your plan opens on every device you log in from.",
  trialOverT:"Your 7-day free trial has ended.",trialOverB:"Choose the plan that fits your shop. Everything you added is saved and comes back when your plan starts.",
  codeT:"Enter your access code",codeB:"We are checking your {plan} payment. Once it is confirmed, we send your access code by WhatsApp or SMS to {phone}. Type it below to unlock your plan.",
  codeB2:"This usually takes a few hours, between 9 AM and 10 PM.",choosePlanAgain:"Choose a different plan",errCodeUsed:"This code is already used on another account.",
@@ -735,7 +773,7 @@ Object.assign(T.bn,{
  tour6t:"আয় ও খরচ লিখুন",tour6b:"হিসাব খুলে আয় ও খরচ এ যান, তারপর যোগ চাপুন।|ভাড়া, বিদ্যুৎ, বেতন বা বাড়তি আয় লিখুন।|বিক্রি ট্যাবে দিন অনুযায়ী সব বিল থাকে। বিলে চাপ দিয়ে দেখুন বা মুছুন।",
  tour7t:"রিপোর্ট দেখুন",tour7b:"হোমে বিক্রি, লাভ, চলতি খরচ ও নিট আয় দেখবেন।|আজ, ৭ দিন, ৩০ দিন ও এই মাস বদলে দেখুন।|বেশি বিক্রিত পণ্য, কমে আসা স্টক ও স্টকের মূল্য দেখুন।",
  tour8t:"প্রো ফিচার",tour8b:"বাকি: বিলে বাকি বেছে কাস্টমারের নাম লিখুন। পরে হিসাব থেকে পরিশোধ হয়েছে চাপুন।|আমার দোকান: আপনার পণ্যের একটি পেজ শেয়ার করুন। কাস্টমার পণ্য বেছে আপনার হোয়াটসঅ্যাপে অর্ডার পাঠাবে।|ব্যাকআপ ও এক্সেল: সেটআপ থেকে তথ্য ও বিক্রির তালিকা ডাউনলোড করুন।",
- tour9t:"ট্রায়াল ও প্ল্যান",tour9b:"এরপর ৭ দিন ফ্রিতে নিজে সব ফিচার ব্যবহার করে দেখবেন।|সময় শেষ হলে একটি প্ল্যান বাছুন: শুরু ৳৫০০, ব্যবসা ৳৮০০ বা প্রো ৳১,২০০ প্রতি মাসে, অথবা পুরো এক বছরের জন্য প্রো বাৎসরিক ৳১০,০০০ (৳৪,৪০০ সাশ্রয়)।|বিকাশ, নগদ বা রকেটে পেমেন্ট করে আমাদের পাঠানো অ্যাক্সেস কোড দিন।|যে ডিভাইসেই লগ ইন করুন, আপনার প্ল্যান চালু থাকবে।",
+ tour9t:"ট্রায়াল ও প্ল্যান",tour9b:"আপনি ফ্রি প্ল্যানে শুরু করবেন: বিক্রি, ক্যাশবুক, আজকের রিপোর্ট আর ২৫টি পর্যন্ত পণ্য, সারাজীবন ফ্রি।|সব ফিচার চান? ৭ দিন প্রো ফ্রিতে ব্যবহার করুন। কোনো পেমেন্ট লাগবে না।|পেইড প্ল্যান: ব্যবসা মাসে ৳৪৯৯ বা প্রো ৳৯৯৯, অথবা বাৎসরিক নিলে ২ মাস ফ্রি। প্রথম ১০০টি দোকান প্রো পাবে মাসে ৳২০০-তে, সারাজীবন।|বিকাশ, নগদ বা রকেটে পেমেন্ট করে আমাদের পাঠানো অ্যাক্সেস কোড দিন। যে ডিভাইসেই লগ ইন করুন, প্ল্যান চালু থাকবে।",
  trialOverT:"আপনার ৭ দিনের ফ্রি ট্রায়াল শেষ।",trialOverB:"আপনার দোকানের জন্য একটি প্ল্যান বাছুন। আপনার যোগ করা সব তথ্য সেভ আছে, প্ল্যান চালু হলেই ফিরে পাবেন।",
  codeT:"অ্যাক্সেস কোড দিন",codeB:"আমরা আপনার {plan} প্ল্যানের পেমেন্ট দেখছি। নিশ্চিত হলে {phone} নম্বরে হোয়াটসঅ্যাপ বা এসএমএসে অ্যাক্সেস কোড পাঠাব। প্ল্যান চালু করতে কোডটি নিচে লিখুন।",
  codeB2:"সাধারণত কয়েক ঘণ্টার মধ্যে, সকাল ৯টা থেকে রাত ১০টার মধ্যে।",choosePlanAgain:"অন্য প্ল্যান বাছুন",errCodeUsed:"এই কোড অন্য একটি অ্যাকাউন্টে ব্যবহার হয়ে গেছে।",
@@ -755,6 +793,8 @@ const $ = (s,r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const sum = (a,f) => a.reduce((x,y)=>x+(+f(y)||0),0);
+/* one entry per id (the last copy wins), so two cards can never share a product id */
+const uniqById = a => { const m=new Map(); (a||[]).forEach(o=>{ if(o&&o.id!=null){ m.delete(String(o.id)); m.set(String(o.id),o); } }); return [...m.values()]; };
 const nf = () => new Intl.NumberFormat(S.meta.lang==="bn"?"bn-BD":"en-IN",{maximumFractionDigits:2});
 const N = n => nf().format(Math.round((+n||0)*100)/100);
 const M = n => (n<0?"−":"")+"৳"+N(Math.abs(n));
@@ -796,7 +836,7 @@ const GAS = !!(window.google && google.script && google.script.run);
 const gs = (fn,...args) => new Promise((res,rej)=>{ google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args); });
 const Sync = {
   q:[], timer:null, busy:false, state:"idle",
-  on(){ return GAS && !!S.auth && !S.meta.sample && !S.noSync && ((S.access&&S.access.exp>=Date.now()) || inDemo()); },
+  on(){ return GAS && !!S.auth && !S.meta.sample && !S.noSync; },
   load(){ try{ this.q=JSON.parse(localStorage.getItem("dk-queue")||"[]"); }catch(e){ this.q=[]; } },
   keep(){ try{ localStorage.setItem("dk-queue",JSON.stringify(this.q)); }catch(e){} },
   push(op){ if(S.noSync||!this.on()) return; this.q.push(op); this.keep(); this.later(1200); },
@@ -811,10 +851,19 @@ const Sync = {
   },
   async pull(){
     if(!GAS||!S.auth) return;
+    if(this.q.length) await this.flush();
     let d; try{ d=await gs("loadAll",S.auth.token); }catch(e){ return; }
-    d.orders=d.orders||[]; const has=d.products.length||d.sales.length||d.entries.length||d.orders.length;
+    const ST=["products","sales","entries","orders"];
+    ST.forEach(st=>{ d[st]=uniqById(d[st]||[]); });
+    const has=d.products.length||d.sales.length||d.entries.length||d.orders.length;
     if(has){
-      ["products","sales","entries","orders"].forEach(st=>{ DB.clear(st); S[st]=d[st]; d[st].forEach(o=>DB.put(st,o)); });
+      // changes made on this device that are not online yet stay on top of what the sheet sent
+      this.q.forEach(op=>{ const L=d[op.store]; if(!L||op.store==="meta") return;
+        if(op.op==="clear") d[op.store]=[];
+        else if(op.op==="del") d[op.store]=L.filter(x=>x.id!==op.id);
+        else if(op.op==="put"&&op.obj){ d[op.store]=L.filter(x=>x.id!==op.obj.id); d[op.store].push(op.obj); } });
+      // only this device is refreshed here; nothing is sent back, so opening the app never rewrites the sheet
+      localOnly(()=>ST.forEach(st=>{ DB.clear(st); S[st]=d[st]; d[st].forEach(o=>DB.put(st,o)); }));
       const m=(d.meta||[]).find(x=>x.id==="settings");
       if(m){ const keep={acct:S.meta.acct,paySent:S.meta.paySent,shopName:S.meta.shopName,lang:S.meta.lang,access:S.meta.access,demoStart:S.meta.demoStart,termsOk:S.meta.termsOk,guideSeen:S.meta.guideSeen,scanMode:S.meta.scanMode,scanSound:S.meta.scanSound}; S.meta=Object.assign(S.meta,m,keep); }
       S.meta.sample=false; DB.put("meta",S.meta); S.cart=[]; shell(); render();
@@ -888,20 +937,31 @@ const CONFIG = {
   ownerWhatsApp:"",                       // where plan orders go, e.g. "017XXXXXXXX"
   pay:{bkash:"01951134055",nagad:"01951134055",rocket:"01951134055"},      // numbers customers send money to
   ai:false,                               // Flow AI: set true once FlowAI.gs is added and AI keys are set
-  productLimit:50                          // product cap on the Shuru plan
+  productLimit:25,                         // product cap on the Free plan
+  basicLimit:50                            // product cap on the old Shuru plan (no longer sold)
 };
-const PLAN_ORDER=["basic","standard","pro"];
+/* Plans (Dec 2026): Free forever, Bepsha and Pro monthly or yearly (yearly = 10 months' price),
+   and Founding 100 (Pro for ৳200 a month or ৳2,000 a year, for life, first 100 shops). Shuru (basic) is kept for old codes. */
+const PLAN_ORDER=["free","standard","pro"];
 const TIERS={
-  basic:{price:500,features:[]},
-  standard:{price:800,features:["unlimited","barcode","photos","reports","orders"]},
-  pro:{price:1200,features:["unlimited","barcode","photos","reports","orders","due","export","shop",...(CONFIG.ai?["ai"]:[])]}
+  free:{price:0,yprice:0,features:[]},
+  basic:{price:500,yprice:5000,features:[]},
+  standard:{price:499,yprice:4990,features:["unlimited","barcode","photos","reports","due"]},
+  pro:{price:999,yprice:9990,features:["unlimited","barcode","photos","reports","orders","due","export","shop",...(CONFIG.ai?["ai"]:[])]}
 };
-/* Pro paid once for 12 months: same features as Pro, cheaper than 12 monthly payments. */
-const YEARLY={tier:"pro",price:10000,months:12};
-const planPrice=k=>k==="yearly"?YEARLY.price:TIERS[k].price;
+const FOUNDING={tier:"pro",price:200,yprice:2000,seats:100};
+/* Payment options (same keys as PAY_PLANS in Code.gs). */
+const OPT={standard:{tier:"standard"},standard_y:{tier:"standard",y:1},pro:{tier:"pro"},yearly:{tier:"pro",y:1},founding:{tier:"pro",f:1},founding_y:{tier:"pro",y:1,f:1},basic:{tier:"basic"}};
+const optKey=(tier,y,f)=>f?(y?"founding_y":"founding"):tier==="pro"?(y?"yearly":"pro"):tier==="standard"?(y?"standard_y":"standard"):tier;
+const planPrice=k=>{ const o=OPT[k]||{tier:k}; return o.f?(o.y?FOUNDING.yprice:FOUNDING.price):o.y?TIERS[o.tier].yprice:TIERS[o.tier].price; };
+const optName=k=>{ const o=OPT[k]||{tier:k}; return (o.f?t("fTitle")+" · ":"")+t("tier_"+o.tier)+" · "+t(o.y?"yearlyW":"monthlyW"); };
+const YEARLY={tier:"pro",price:TIERS.pro.yprice,months:12};
 const yearlySave=()=>TIERS.pro.price*12-YEARLY.price;
+const prodLimit=()=>curTier()==="basic"?CONFIG.basicLimit:CONFIG.productLimit;
+const trialFree=()=>GAS&&!!S.auth&&!S.auth.trialStart&&!S.access;
+const foundingOpen=()=>GAS&&S.auth&&(S.auth.founder||(S.auth.foundingLeft||0)>0);
 const BASE_FEATURES=["b_sell","b_products","b_cashbook","b_reports","b_low","b_receipt","b_lang"];
-const PAID_FEATURES=["unlimited","barcode","photos","reports","orders","due","export","shop",...(CONFIG.ai?["ai"]:[])];
+const PAID_FEATURES=["unlimited","barcode","photos","reports","due","orders","export","shop",...(CONFIG.ai?["ai"]:[])];
 const b64u={
   dec:s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0))
 };
@@ -919,21 +979,23 @@ async function verifyCode(raw){
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function demoEnd(){ if(GAS) return S.auth&&S.auth.trialStart?S.auth.trialStart+CONFIG.demoSeconds*1000:0; const st=+S.meta.demoStart||+lsGet("dk-demo")||0; return st?st+CONFIG.demoSeconds*1000:0; }
+/* Everyone has a plan: a paid code, a 7-day trial of Bepsha or Pro, or Free. */
 function curTier(){
   if(S.access&&S.access.exp>=Date.now()) return S.access.tier;
-  if(!S.access&&Date.now()<demoEnd()) return "pro";
-  return null;
+  if(inDemo()) return trialTier();
+  return "free";
 }
-const inDemo=()=>!S.access&&Date.now()<demoEnd();
+const trialTier=()=>GAS&&S.auth&&S.auth.trialPlan==="standard"?"standard":"pro";
+const inDemo=()=>!S.access&&Date.now()<demoEnd(); // a shop that has had a paid code (even ended or cancelled) does not get a trial
 const can=f=>{const tr=curTier(); return !!tr&&TIERS[tr].features.includes(f);};
 const minTier=f=>PLAN_ORDER.find(k=>TIERS[k].features.includes(f))||"pro";
 const lockIc=()=>`<span class="lockic" aria-hidden="true">${I.lock}</span>`;
 function upgradeSheet(f){
   const need=minTier(f);
   openSheet("upgrade",`<div class="sheet-head"><h2>${I.lock.replace("<svg",'<svg width="20" height="20" style="vertical-align:-3px;margin-right:6px"')}${t("f_"+f)}</h2><button class="iconbtn" data-act="close" aria-label="${t("cancel")}">${I.x}</button></div>
-  <p style="margin:0 0 6px">${t("needPlan",{plan:t("tier_"+need),price:N(TIERS[need].price)})}${need==="pro"?" "+t("orYearly",{price:N(YEARLY.price),save:N(yearlySave())}):""}</p>
+  <p style="margin:0 0 6px">${t("needPlan",{plan:t("tier_"+need),price:N(TIERS[need].price)})}${need==="pro"&&foundingOpen()?" "+t("fHead",{price:N(FOUNDING.price)})+" ("+t("fTitle")+").":""}</p>
   <p class="muted small" style="margin:0 0 16px">${t("fd_"+f)}</p>
-  <a class="btn primary block" href="#plans">${t("seePlans")}</a>`);
+  ${trialFree()?`<button class="btn primary block" data-act="tryPlan" data-v="${need}" style="margin-bottom:8px">${t("upTry",{plan:t("tier_"+need)})}</button><a class="btn block" href="#plans">${t("seePlans")}</a>`:`<a class="btn primary block" href="#plans">${t("seePlans")}</a>`}`);
 }
 async function activate(raw,quiet){
   let a=null;
@@ -951,8 +1013,8 @@ async function activate(raw,quiet){
   return true;
 }
 function tierChip(){
-  if(inDemo()) return `<a class="pill gold" href="#plans" id="demoPill">${t("demo")} ${demoLeft()}</a>`;
-  const tr=curTier(); if(!tr) return `<a class="pill out" href="#plans">${I.lock.replace("<svg",'<svg width="12" height="12"')} ${t("locked")}</a>`;
+  if(inDemo()) return `<a class="pill gold" href="#plans" id="demoPill">${t("tier_"+trialTier())} ${t("demo")} ${demoLeft()}</a>`;
+  const tr=curTier(); if(tr==="free") return `<a class="pill gold" href="#plans">${t("tier_free")}</a>`; if(!tr) return `<a class="pill out" href="#plans">${I.lock.replace("<svg",'<svg width="12" height="12"')} ${t("locked")}</a>`;
   return `<a class="pill ok" href="#plans">${t("tier_"+tr)}</a>`;
 }
 function demoLeft(){ const s=Math.max(0,Math.ceil((demoEnd()-Date.now())/1000)); if(s>=3600){ const d=Math.floor(s/86400), h=Math.floor(s%86400/3600); if(d) return t("daysLeft",{d:N(d),h:N(h)}); }
@@ -962,7 +1024,7 @@ function startDemoTicker(){
   clearInterval(demoTimer);
   demoTimer=setInterval(()=>{
     if(!inDemo()){ clearInterval(demoTimer); closeSheet(); shell(); render(); return; }
-    document.querySelectorAll("#demoPill").forEach(x=>x.textContent=t("demo")+" "+demoLeft());
+    document.querySelectorAll("#demoPill").forEach(x=>x.textContent=(x.classList.contains("pill")?t("tier_"+trialTier())+" "+t("demo")+" ":"")+demoLeft());
   },1000);
 }
 function codeBox(g){
@@ -984,34 +1046,44 @@ function vLocked(){
   </div></div>`;
 }
 function vPlans(){
-  const cur=S.access&&S.access.exp>=Date.now()?S.access.tier:null;
+  const now=Date.now(), paid=S.access&&S.access.exp>=now?S.access:null, y=(S.bill||lsGet("dk-bill")||"m")==="y";
+  const curKey=paid?(paid.plan||optKey(paid.tier,0,0)):null, curY=!!(curKey&&OPT[curKey]&&OPT[curKey].y);
+  const founder=GAS&&S.auth&&S.auth.founder, left=GAS&&S.auth?+S.auth.foundingLeft||0:0, seats=(S.auth&&S.auth.foundingSeats)||FOUNDING.seats;
   const rows=[...BASE_FEATURES.map(f=>[f,PLAN_ORDER]),...PAID_FEATURES.map(f=>[f,PLAN_ORDER.filter(k=>TIERS[k].features.includes(f))])];
-  return `<div class="page-head"><div><h1>${t("plans")}</h1><p>${t("plansSub")}</p></div></div>
-  ${cur?`<div class="banner"><p>${t("yourPlan",{plan:t("tier_"+cur),date:fdate(S.access.exp,{day:"numeric",month:"long",year:"numeric"})})}</p></div>`:""}
-  <div class="plans">${PLAN_ORDER.map(k=>`<section class="card plan ${k==="standard"?"pop":""}">
-    ${k==="standard"?`<span class="pill gold popbadge">${t("popular")}</span>`:""}
+  const head=paid?`<div class="banner"><p>${t("yourPlan",{plan:esc(optName(curKey)),date:fdate(paid.exp,{day:"numeric",month:"long",year:"numeric"})})}</p></div>`
+    :inDemo()?`<div class="banner"><p><b>${t("onTrialT",{plan:t("tier_"+trialTier()),left:demoLeft()})}</b> ${t("onTrialS")}</p></div>`
+    :`<div class="banner"><p><b>${t("onFreeT")}</b> ${trialFree()?t("onFreeS"):t("onFreeS2")}</p></div>`;
+  const fcard=foundingOpen()?`<section class="founding"><div><span class="pill gold">★ ${t("fTitle")}</span>
+      <h2>${t(y?"fHeadY":"fHead",{price:N(y?FOUNDING.yprice:FOUNDING.price)})}</h2>
+      <p class="small muted" style="margin:4px 0 0">${founder?t("fYou"):t("fBody")} <s class="num">৳${N(y?TIERS.pro.yprice:TIERS.pro.price)}</s></p>
+      ${founder?"":`<div class="small" style="margin-top:8px;font-weight:700;color:var(--gold)">${t("fLeft",{n:N(left),total:N(seats)})}</div><div class="bar"><i style="width:${Math.max(4,Math.round((seats-left)/seats*100))}%"></i></div>`}</div>
+      <button class="btn primary" data-act="buy" data-v="${y?"founding_y":"founding"}" style="min-height:48px">${founder&&curKey&&OPT[curKey]&&OPT[curKey].f?t("fRenew"):t("fBtn")} · ৳${N(y?FOUNDING.yprice:FOUNDING.price)}</button></section>`:"";
+  const card=k=>{
+    const T0=TIERS[k], free=k==="free", key=optKey(k,y,0), mine=free?(!paid&&!inDemo()):(paid&&paid.tier===k&&!(OPT[curKey]||{}).f), trying=!free&&inDemo()&&trialTier()===k;
+    const price=free?`<div class="price"><span class="num">৳0</span><span class="muted small"> / ${t("perMonth")}</span></div><p class="per muted">${t("freeForever")}</p>`
+      :y?`<div class="price"><span class="num">৳${N(T0.yprice)}</span><span class="muted small"> / ${t("perYear")}</span></div><p class="per muted"><b>${t("perYearEq",{m:N(Math.round(T0.yprice/12)),s:N(T0.price*12-T0.yprice)})}</b></p>`
+      :`<div class="price"><span class="num">৳${N(T0.price)}</span><span class="muted small"> / ${t("perMonth")}</span></div><p class="per muted">${t("perMonthEq",{y:N(T0.yprice)})}</p>`;
+    const btns=free?`<button class="btn block ghost" disabled>${mine?t("yourPlanBtn"):t("freeForever")}</button>`
+      :`<button class="btn ${k==="standard"?"primary":""} block" data-act="buy" data-v="${key}">${mine&&curY===y?t("renew"):t("choose",{plan:t("tier_"+k)})} · ৳${N(planPrice(key))}</button>`+
+       (trying?`<button class="btn block tryb" disabled>${t("tryingNow",{left:demoLeft()})}</button>`:trialFree()?`<button class="btn block tryb" data-act="tryPlan" data-v="${k}">${t("tryFree")}</button>`:"");
+    return `<section class="card plan ${k==="standard"?"pop":""} ${free?"free":""}">
+    ${k==="standard"?`<span class="pill gold popbadge">${t("popular")}</span>`:mine||trying?`<span class="pill ok popbadge">${trying?t("demo"):t("yourPlanBtn")}</span>`:""}
     <h2>${t("tier_"+k)}</h2><p class="muted small" style="margin:0">${t("tierd_"+k)}</p>
-    <div class="price"><span class="num">৳${N(TIERS[k].price)}</span><span class="muted small"> / ${t("perMonth")}</span></div>
-    <ul class="feat">${rows.map(([f,tiers])=>{const on=tiers.includes(k); const label=f==="b_products"&&k!=="basic"?null:t(f.startsWith("b_")?f:"f_"+f); if(!label) return ""; return `<li class="${on?"":"off"}"><span class="tick">${on?"✓":"–"}</span>${esc(label)}</li>`;}).join("")}</ul>
-    <button class="btn ${k==="standard"?"primary":""} block" data-act="buy" data-v="${k}">${cur===k?t("renew"):t("choose",{plan:t("tier_"+k)})}</button>
-  </section>`).join("")}</div>
-  <section class="card plan yearly">
-    <span class="pill gold popbadge">${t("bestValue")}</span>
-    <div class="yearly-main"><h2>${t("tier_yearly")}</h2><p class="muted small" style="margin:0">${t("tierd_yearly")}</p>
-    <div class="price"><span class="num">৳${N(YEARLY.price)}</span><span class="muted small"> / ${t("perYear")}</span></div></div>
-    <div class="yearly-compare">
-      <div class="ycrow"><span>${t("yMonthly",{n:N(12),price:N(TIERS.pro.price)})}</span><s class="num">৳${N(TIERS.pro.price*12)}</s></div>
-      <div class="ycrow"><span>${t("yYearly")}</span><b class="num">৳${N(YEARLY.price)}</b></div>
-      <div class="ycrow save"><span>${t("ySave")}</span><b class="num">৳${N(yearlySave())}</b></div>
-      <p class="small muted" style="margin:6px 0 0">${t("yPerMonth",{price:N(Math.round(YEARLY.price/12)),months:N(Math.floor(yearlySave()/TIERS.pro.price))})}</p>
-    </div>
-    <button class="btn primary block" data-act="buy" data-v="yearly">${t("choose",{plan:t("tier_yearly")})}</button>
-  </section>
+    ${price}
+    <ul class="feat">${rows.map(([f,tiers])=>{const on=tiers.includes(k); const label=f==="b_products"?(free?t("bFreeProducts",{n:N(CONFIG.productLimit)}):null):t(f.startsWith("b_")?f:"f_"+f); if(!label) return ""; return `<li class="${on?"":"off"}"><span class="tick">${on?"✓":"–"}</span>${esc(label)}</li>`;}).join("")}</ul>
+    ${btns}
+  </section>`; };
+  return `<div class="page-head"><div><h1>${t("plans")}</h1><p>${t("plansSub")}</p></div></div>
+  ${head}
+  <div class="seg billseg" role="group" aria-label="${t("pickPlan")}"><button type="button" class="${y?"":"on"}" data-act="bill" data-v="m">${t("monthlyW")}</button><button type="button" class="${y?"on":""}" data-act="bill" data-v="y">${t("yearlyW")}<span class="save">${t("twoFree")}</span></button></div>
+  ${fcard}
+  <div class="plans">${PLAN_ORDER.map(card).join("")}</div>
+  <div class="trustline">${t("trustLine").split("|").map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div>
   <section class="card" style="margin-top:14px;max-width:560px">${codeBox()}</section>`;
 }
 function paySheet(k){
   S.edit={tier:k,method:"bkash"};
-  openSheet("pay",`<div class="sheet-head"><h2>${t("payFor",{plan:t("tier_"+k)})} · <span class="num">৳${N(planPrice(k))}</span></h2><button class="iconbtn" data-act="close" aria-label="${t("cancel")}">${I.x}</button></div>
+  openSheet("pay",`<div class="sheet-head"><h2>${esc(optName(k))} · <span class="num">৳${N(planPrice(k))}</span></h2><button class="iconbtn" data-act="close" aria-label="${t("cancel")}">${I.x}</button></div>
   <div class="seg" id="paySeg">${["bkash","nagad","rocket"].map(m=>`<button type="button" class="${m==="bkash"?"on":""}" data-act="payMethod" data-v="${m}">${t(m)}</button>`).join("")}</div>
   <div id="payBody" style="margin-top:14px">${payBody()}</div>`);
 }
@@ -1036,8 +1108,8 @@ function submitPayment(){
   if(!trx||!shop||!ph){ toast(t("payFill")); return; }
   const k=S.edit.tier;
   if(GAS){ const btn=$("#payForm button[type=submit]"); if(btn) btn.disabled=true;
-    gs("submitPayment",S.auth.token,{tier:k,method:S.edit.method,trx,shop,phone:ph}).then(()=>{ closeSheet(); S.meta.paySent={tier:k,phone:ph,at:Date.now()}; saveMeta(); toast(t("paySent")); location.hash="#code"; route(); }).catch(e=>{ if(btn) btn.disabled=false; toast(String(e&&e.message||e).includes("DUP_TRX")?t("errDupTrx"):t("payFail")); }); return; }
-  const msg=`Store Flow plan payment\nPlan: ${T.en["tier_"+k]} (৳${planPrice(k)}/${k==="yearly"?"year":"month"})\nPaid with: ${T.en[S.edit.method]}\nTransaction ID: ${trx}\nShop: ${shop}\nPhone: ${ph}`;
+    gs("submitPayment",S.auth.token,{tier:k,method:S.edit.method,trx,shop,phone:ph}).then(()=>{ closeSheet(); S.meta.paySent={tier:k,phone:ph,at:Date.now()}; saveMeta(); toast(t("paySent")); location.hash="#code"; route(); }).catch(e=>{ if(btn) btn.disabled=false; const m=String(e&&e.message||e); toast(m.includes("DUP_TRX")?t("errDupTrx"):m.includes("FOUNDING_FULL")?t("errFoundingFull"):t("payFail")); }); return; }
+  const msg=`Store Flow plan payment\nPlan: ${k} (৳${planPrice(k)}/${OPT[k]&&OPT[k].y?"year":"month"})\nPaid with: ${T.en[S.edit.method]}\nTransaction ID: ${trx}\nShop: ${shop}\nPhone: ${ph}`;
   let d=CONFIG.ownerWhatsApp.replace(/\D/g,""); if(d.startsWith("0")) d="88"+d;
   const a=document.createElement("a"); a.href=`https:\/\/api.whatsapp.com/send?phone=${d}&text=${encodeURIComponent(msg)}`; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove();
   closeSheet(); toast(t("paySent"));
@@ -1048,7 +1120,7 @@ const GUIDE=[["g1","setup"],["g2","products"],["g3","sell"],["g4","sell"],["g5",
 function vGuide(){
   return `<div class="page-head"><div><h1>${t("guide")}</h1><p>${t("guideSub")}</p></div>
     <div class="seg" style="min-width:200px"><button class="${S.meta.lang==="en"?"on":""}" data-act="setLang" data-v="en">English</button><button class="${S.meta.lang==="bn"?"on":""}" data-act="setLang" data-v="bn">বাংলা</button></div></div>
-  <p class="row" style="margin:0 0 12px"><a class="linkbtn" href="#terms">${t("terms")} →</a>${GAS&&S.auth?`<button class="btn" data-act="tourAgain">${t("tourAgain")}</button>`:""}</p><ol class="guide">${GUIDE.map(([g,v])=>`<li class="card"><div class="gnum num">${N(+g.slice(1))}</div><div style="min-width:0"><h2>${t(g+"t")}</h2><p>${t(g+"b")}</p>${curTier()||v==="plans"?`<a class="linkbtn" href="#${v}">${t("tryIt")} →</a>`:""}</div></li>`).join("")}</ol>`;
+  <p class="row" style="margin:0 0 12px"><a class="linkbtn" href="#terms">${t("terms")} →</a>${GAS&&S.auth?`<button class="btn" data-act="tourAgain">${t("tourAgain")}</button>`:""}<button class="btn primary" data-act="helper">${I.spark}<span>${t("hbTitle")}</span></button></p><ol class="guide">${GUIDE.map(([g,v])=>`<li class="card"><div class="gnum num">${N(+g.slice(1))}</div><div style="min-width:0"><h2>${t(g+"t")}</h2><p>${t(g+"b")}</p>${curTier()||v==="plans"?`<a class="linkbtn" href="#${v}">${t("tryIt")} →</a>`:""}</div></li>`).join("")}</ol>`;
 }
 
 /* ---------- accounts (Apps Script version): log in, shop name, walkthrough, trial ---------- */
@@ -1057,7 +1129,7 @@ function saveAuth(){ try{ if(S.auth) localStorage.setItem("dk-auth",JSON.stringi
 function loadAuth(){ try{ return JSON.parse(localStorage.getItem("dk-auth")||"null"); }catch(e){ return null; } }
 function applyState(st){
   const off=st.now?Date.now()-st.now:0, token=st.token||(S.auth&&S.auth.token);
-  S.auth={token,id:st.id,login:st.login,store:st.store,trialStart:st.trialStart?st.trialStart+off:0,access:st.access||null};
+  S.auth={token,id:st.id,login:st.login,store:st.store,trialStart:st.trialStart?st.trialStart+off:0,trialPlan:st.trialPlan||"",founder:!!st.founder,foundingLeft:st.foundingLeft||0,foundingSeats:st.foundingSeats||FOUNDING.seats,access:st.access||null};
   S.access=st.access||null; saveAuth();
 }
 function localOnly(fn){ S.noSync=true; try{ fn(); }finally{ S.noSync=false; } }
@@ -1071,7 +1143,7 @@ function adoptAccount(){
   localOnly(()=>saveMeta());
 }
 function errText(e){
-  const m=String(e&&e.message||e), map={EXISTS:"errExists",WRONG:"errLogin",LOGIN_FORMAT:"errLoginFmt",PASSWORD_SHORT:"errPw",TOO_MANY:"errTooMany",BAD_RESET:"errCode",STORE:"errStore",BAD_CODE:"badCode",CODE_USED:"errCodeUsed"};
+  const m=String(e&&e.message||e), map={TRIAL_USED:"errTrialUsed",HAS_PLAN:"errTrialUsed",EXISTS:"errExists",WRONG:"errLogin",LOGIN_FORMAT:"errLoginFmt",PASSWORD_SHORT:"errPw",TOO_MANY:"errTooMany",BAD_RESET:"errCode",STORE:"errStore",BAD_CODE:"badCode",CODE_USED:"errCodeUsed"};
   for(const k in map) if(m.includes(k)) return t(map[k]);
   return t("errNet");
 }
@@ -1107,7 +1179,7 @@ function gateStore(langSeg){
   </div></div>`;
 }
 function gateTour(langSeg){
-  const i=Math.min(S.tourStep||0,TOUR.length-1), [ic,k]=TOUR[i], last=i===TOUR.length-1, started=!!(S.auth.trialStart||S.access);
+  const i=Math.min(S.tourStep||0,TOUR.length-1), [ic,k]=TOUR[i], last=i===TOUR.length-1, started=!!(S.auth.trialStart||S.access||tourSeen());
   return `<div class="gate"><div class="gatecard" role="dialog" aria-modal="true" aria-labelledby="gateTitle" style="max-width:600px;min-height:min(560px,calc(100vh - 48px))">
     <div class="row between"><span class="small muted" style="font-weight:600">${t("tourOf",{n:N(i+1),total:N(TOUR.length)})}</span>${langSeg}</div>
     <div class="tourdots" aria-hidden="true">${TOUR.map((_,x)=>`<span class="${x<=i?"on":""}"></span>`).join("")}</div>
@@ -1115,7 +1187,7 @@ function gateTour(langSeg){
     <ol class="steps tourlist">${t(k+"b").split("|").map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
     <p class="small" id="authErr" role="alert" style="margin:0;color:var(--danger)"></p>
     <div class="row between" style="margin-top:auto"><button type="button" class="btn" data-act="tourBack" ${i?"":"disabled"}>${t("back")}</button>
-      <button type="button" class="btn primary" id="authBtn" data-act="tourNext" style="min-height:48px">${last?t(started?"tourDone":"tourStart"):t("next")}</button></div>
+      ${last&&!started?`<span class="row" style="gap:8px"><button type="button" class="btn" data-act="tourFree" style="min-height:48px">${t("tourFree")}</button><button type="button" class="btn primary" id="authBtn" data-act="tourNext" style="min-height:48px">${t("tourTryPro")}</button></span>`:`<button type="button" class="btn primary" id="authBtn" data-act="tourNext" style="min-height:48px">${last?t(started?"tourDone":"tourStart"):t("next")}</button>`}</div>
   </div></div>`;
 }
 function authErr(m){ const e=$("#authErr"); if(e) e.textContent=m; const b=$("#authBtn"); if(b) b.disabled=false; }
@@ -1152,7 +1224,7 @@ function vCodeEntry(){
   return `<div class="lockwrap"><div class="card stack lockcard">
     <div class="lockbadge" style="background:var(--accent-soft);color:var(--accent)">${I.lock}</div>
     <h1>${t("codeT")}</h1>
-    ${ps.tier?`<p style="margin:0">${t("codeB",{plan:t("tier_"+ps.tier),phone:esc(ps.phone||"")})}</p><p class="small muted" style="margin:0">${t("codeB2")}</p>`:""}
+    ${ps.tier?`<p style="margin:0">${t("codeB",{plan:esc(optName(ps.tier)),phone:esc(ps.phone||"")})}</p><p class="small muted" style="margin:0">${t("codeB2")}</p>`:""}
     ${codeBox()}
     <div class="row"><a class="btn" href="#plans" data-act="payAgain">${t("choosePlanAgain")}</a><button class="btn" data-act="lang">${I.globe}${t("lang")}</button></div>
   </div></div>`;
@@ -1164,11 +1236,12 @@ const AUTH_ACTS={
   tourBack(){ S.tourStep=Math.max(0,(S.tourStep||0)-1); renderGate(); },
   async tourNext(){
     if((S.tourStep||0)<TOUR.length-1){ S.tourStep=(S.tourStep||0)+1; renderGate(); return; }
-    if(S.tourOpen||S.auth.trialStart||S.access){ S.tourOpen=false; S.tourStep=0; render(); return; }
+    if(S.tourOpen||S.auth.trialStart||S.access||tourSeen()){ S.tourOpen=false; S.tourStep=0; render(); return; }
     const b=$("#authBtn"); if(b) b.disabled=true;
-    try{ applyState(await gs("startTrial",S.auth.token)); }catch(e){ return authErr(errText(e)); }
-    S.tourStep=0; startDemoTicker(); shell(); location.hash="#home"; route();
+    try{ applyState(await gs("startTrial",S.auth.token,"pro")); }catch(e){ return authErr(errText(e)); }
+    lsSet("dk-tour-"+S.auth.id,"1"); S.tourStep=0; startDemoTicker(); shell(); location.hash="#home"; route(); toast(t("trialStarted",{plan:t("tier_pro")}));
   },
+  tourFree(){ lsSet("dk-tour-"+S.auth.id,"1"); S.tourOpen=false; S.tourStep=0; shell(); location.hash="#home"; route(); },
   tourAgain(){ S.tourOpen=true; S.tourStep=0; render(); },
   payAgain(){ S.meta.paySent=null; saveMeta(); },
   logout(){
@@ -1181,7 +1254,8 @@ const AUTH_ACTS={
 
 /* ---------- first-open gate: terms, then trial notice ---------- */
 function termsList(){ return `<ol class="terms">${t("tm").map(([h,b])=>`<li><h3>${esc(h)}</h3><p>${esc(b)}</p></li>`).join("")}</ol>`; }
-function gateNeeded(){ if(GAS){ if(!S.auth) return "auth"; if(!S.auth.store) return "store"; if(S.tourOpen||(!S.auth.trialStart&&!S.access)) return "tour"; return null; } if(!S.meta.termsOk) return "terms"; if(!S.access&&!S.meta.demoStart&&!(S.peek&&(S.view==="plans"||S.view==="guide"||S.view==="terms"))) return "intro"; return null; }
+const tourSeen=()=>!!(S.auth&&lsGet("dk-tour-"+S.auth.id));
+function gateNeeded(){ if(GAS){ if(!S.auth) return "auth"; if(!S.auth.store) return "store"; if(S.tourOpen||(!S.auth.trialStart&&!S.access&&!tourSeen())) return "tour"; return null; } if(!S.meta.termsOk) return "terms"; if(!S.access&&!S.meta.demoStart&&!(S.peek&&(S.view==="plans"||S.view==="guide"||S.view==="terms"))) return "intro"; return null; }
 function renderGate(){
   const g=gateNeeded(), root=$("#gateRoot");
   if(!g){ root.innerHTML=""; document.body.classList.remove("gated"); return; }
@@ -1462,11 +1536,12 @@ function shell(){
     <main class="main" id="main"></main>
   </div>
   <nav class="bottomnav" aria-label="Main">${MNAV.map(([v,ic])=>`<a href="#${v}" data-nav="${v}">${I[ic]}<span>${t(v)}</span></a>`).join("")}<button data-act="more" data-nav="more">${I.dots}<span>${t("more")}</span></button></nav>
-  <div id="cartbarRoot"></div>`;
+  <div id="cartbarRoot"></div>
+  <button class="hbfab${lsGet("dk-hb")?"":" new"}" data-act="helper" aria-label="${t("hbTitle")}">${I.spark}<span>${t("hbFab")}</span></button>`;
 }
 function planCard(){
   const tr=curTier();
-  if(inDemo()) return `<a class="plancard" href="#plans"><span class="crown">${I.crown}</span><span class="grow"><b>${t("demo")}</b><span id="demoPill">${demoLeft()}</span></span>${I.chev.replace("<svg",'<svg class="chev"')}</a>`;
+  if(inDemo()) return `<a class="plancard" href="#plans"><span class="crown">${I.crown}</span><span class="grow"><b>${t("tier_"+trialTier())} · ${t("demo")}</b><span id="demoPill">${demoLeft()}</span></span>${I.chev.replace("<svg",'<svg class="chev"')}</a>`;
   if(!tr) return `<a class="plancard" href="#plans"><span class="crown">${I.lock}</span><span class="grow"><b>${t("locked")}</b><span>${t("seePlans")}</span></span>${I.chev.replace("<svg",'<svg class="chev"')}</a>`;
   const exp=S.access&&S.access.exp?fdate(S.access.exp,{day:"numeric",month:"short",year:"numeric"}):"";
   return `<a class="plancard" href="#plans"><span class="crown">${I.crown}</span><span class="grow"><b>${t("tier_"+tr)} ${t("planWord")}</b><span>${exp?t("activeUntil")+" "+esc(exp):""}</span></span>${I.chev.replace("<svg",'<svg class="chev"')}</a>`;
@@ -1484,6 +1559,7 @@ function render(){
 }
 function renderCartbar(){
   const r=$("#cartbarRoot"); if(!r) return;
+  document.querySelector(".hbfab")?.classList.toggle("cart",S.view==="sell"&&S.cart.length>0);
   if(S.view!=="sell"||!S.cart.length){ r.innerHTML=""; return; }
   const n=sum(S.cart,c=>c.qty);
   r.innerHTML=`<div class="cartbar"><button data-act="openCart"><span>${t("checkout")} · <span class="num">${N(n)}</span></span><span class="num">${M(cartTotals().total)}</span></button></div>`;
@@ -1535,6 +1611,8 @@ function vHome(){
   if(S.access&&!inDemo()&&S.access.exp<Date.now()+5*864e5&&S.access.exp>Date.now()){ const d=Math.floor((startOfDay(S.access.exp)-startOfDay(Date.now()))/864e5), pl=t("tier_"+S.access.tier);
     topBan=`<a class="statusban warn always" href="#plans">${I.crown}<span class="grow"><b>${t(d<=0?"renewT0":d===1?"renewT1":"renewT",{plan:pl,d:N(d)})}</b><span>${t("renewS")}</span></span><span class="btn" style="background:#3A2600;color:#FFE9B8;border:0;min-height:40px">${t("renewBtn")}</span></a>`; }
   else if(inDemo()&&demoEnd()-Date.now()<2*864e5){ topBan=`<a class="statusban warn always" href="#plans">${I.crown}<span class="grow"><b>${t("trialEndT",{left:demoLeft()})}</b><span>${t("trialEndS")}</span></span>${chev0}</a>`; }
+  else if(curTier()==="free"&&!S.meta.sample){ topBan=trialFree()?`<a class="statusban always" href="#plans">${I.crown}<span class="grow"><b>${t("freeBanT",{n:N(S.products.length),max:N(CONFIG.productLimit)})}</b><span>${t("freeBanS")}</span></span>${chev0}</a>`
+      :`<a class="statusban always" href="#plans">${I.crown}<span class="grow"><b>${t("freeBanT",{n:N(S.products.length),max:N(CONFIG.productLimit)})}</b><span>${t("freeBanS2",{price:N(TIERS.standard.price)})}</span></span>${chev0}</a>`; }
   const toRemind=can("due")?dueToRemind():[];
   const remBan=toRemind.length?`<a class="statusban always" href="#money" data-act="goDue" style="background:linear-gradient(135deg,#FFD98A,#F5B93A);color:#3A2600">${I.users}<span class="grow"><b>${t("remBanT",{n:N(toRemind.length)})}</b><span>${t("remBanS",{amt:M(sum(toRemind,x=>x.amt))})}</span></span>${I.chev.replace("<svg",'<svg class="chev"')}</a>`:"";
   const yb=(()=>{ if(new Date().getHours()>=14) return ""; const d=new Date(); d.setHours(0,0,0,0); const to=d.getTime(), from=to-864e5; const ss=S.sales.filter(x=>x.at>=from&&x.at<to); if(!ss.length) return "";
@@ -1700,21 +1778,11 @@ function quickBillSheet(){
   <button class="btn primary block" data-act="qbAdd" id="qbAddBtn" disabled>${t("qbAdd")}</button>`);
   setTimeout(()=>$("#qbText")?.focus(),50);
 }
-function qbMic(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ toast(t("qbMicErr")); return; }
-  if(S.qbRec){ try{S.qbRec.stop();}catch(e){} return; }
-  const r=new SR(); r.lang=S.meta.lang==="bn"?"bn-BD":"en-IN"; r.interimResults=false; r.maxAlternatives=1; S.qbRec=r;
-  const b=$("#qbMic"); if(b){ b.classList.add("primary"); b.querySelector("span").textContent=t("qbListening"); }
-  r.onresult=e=>{ const said=[...e.results].map(x=>x[0].transcript).join(" "); const ta=$("#qbText"); if(ta){ ta.value=(ta.value.trim()?ta.value.trim()+", ":"")+said; qbPreview(); } };
-  r.onerror=e=>{ if(e.error!=="no-speech"&&e.error!=="aborted") toast(t("qbMicErr")); };
-  r.onend=()=>{ S.qbRec=null; const b=$("#qbMic"); if(b){ b.classList.remove("primary"); b.querySelector("span").textContent=t("qbSpeak"); } };
-  try{ r.start(); }catch(e){ S.qbRec=null; toast(t("qbMicErr")); }
-}
 function qbAdd(){
   const lines=qbParse($("#qbText").value).filter(l=>!l.miss); let n=0;
   lines.forEach(l=>{ const q=Math.min(l.qty,Math.max(0,l.p.stock)); if(!(q>0)) return; const c=S.cart.find(x=>x.pid===l.p.id);
     if(c){ c.qty=Math.min(Math.round((c.qty+q)*1000)/1000,l.p.stock); c.price=l.price; } else S.cart.push({pid:l.p.id,qty:q,price:l.price}); n++; });
-  if(S.qbRec){ try{S.qbRec.stop();}catch(e){} }
+  if(S.rec){ try{S.rec.stop();}catch(e){} }
   closeSheet(); if(n){ toast(t("qbAdded",{n:N(n)})); } else toast(t("onlyLeft",{n:N(0)})); render();
 }
 function completeSale(){
@@ -2112,22 +2180,6 @@ function openSheet(name,html){ S.sheet=name; $("#sheetRoot").innerHTML=`<div cla
 function closeSheet(){ if(S.scanStream){S.scanStream.getTracks().forEach(x=>x.stop());S.scanStream=null;} S.sheet=null; S.armed=null; $("#sheetRoot").innerHTML=""; }
 let toastT; function toast(m){ $("#toastRoot").innerHTML=`<div class="toast" role="status">${esc(m)}</div>`; clearTimeout(toastT); toastT=setTimeout(()=>$("#toastRoot").innerHTML="",2600); }
 
-async function openScanner(target){
-  S.scanTarget=target==="form"?"form":null;
-  if(!("BarcodeDetector" in window)||!navigator.mediaDevices?.getUserMedia){ toast(t("noCamScan")); return; }
-  const prev=S.sheet==="product"?$("#sheetBody").innerHTML:null;
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-    const det=new BarcodeDetector();
-    const holder=document.createElement("div"); holder.className="overlay"; holder.style.zIndex=55;
-    holder.innerHTML=`<div class="sheet"><div class="sheet-head"><h2>${t("camera")}</h2><button class="iconbtn" id="scanClose">${I.x}</button></div><video class="scan" playsinline autoplay muted></video></div>`;
-    document.body.appendChild(holder); const v=holder.querySelector("video"); v.srcObject=stream;
-    let done=false; const stop=()=>{done=true;stream.getTracks().forEach(x=>x.stop());holder.remove();};
-    holder.querySelector("#scanClose").onclick=stop;
-    const loop=async()=>{ if(done) return; try{ const r=await det.detect(v); if(r&&r[0]){ stop(); handleBarcode(r[0].rawValue); return; } }catch(e){} setTimeout(loop,250); };
-    v.onloadedmetadata=loop;
-  }catch(e){ toast(t("camDenied")); }
-}
 function resizeImage(file){ return new Promise(res=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const s=320, sc=Math.min(1,s/Math.max(img.width,img.height)); const c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",.78)); }; img.onerror=()=>res(""); img.src=r.result; }; r.onerror=()=>res(""); r.readAsDataURL(file); }); }
 
 /* ---------- events ---------- */
@@ -2149,7 +2201,7 @@ const A={
   openCart(){ openSheet("cart",""); $("#sheetBody").innerHTML=cartHTML(); },
   completeSale,
   camera(el){ openScanner(el.dataset.target); },
-  newProduct(){ if(!can("unlimited")&&S.products.length>=CONFIG.productLimit){ upgradeSheet("unlimited"); toast(t("productLimit")); return; } productForm(null); },
+  newProduct(){ if(!can("unlimited")&&S.products.length>=prodLimit()){ upgradeSheet("unlimited"); toast(t("productLimit")); return; } productForm(null); },
   editProduct(el){ productForm(S.products.find(p=>p.id===el.dataset.id)); },
   delProduct(el){ if(S.armed!=="p"+el.dataset.id){ S.armed="p"+el.dataset.id; el.textContent=t("tapAgain"); el.classList.add("armed"); return; }
     S.products=S.products.filter(p=>p.id!==el.dataset.id); S.cart=S.cart.filter(c=>c.pid!==el.dataset.id); DB.del("products",el.dataset.id); closeSheet(); render(); toast(t("deleted")); },
@@ -2173,9 +2225,13 @@ const A={
   close(){ closeSheet(); },
   scanMode(){ S.meta.scanMode=!S.meta.scanMode; if(S.meta.scanMode&&S.meta.scanSound===undefined) S.meta.scanSound=true; saveMeta(); if(S.meta.scanMode) beep(true); render(); },
   scanSound(){ S.meta.scanSound=!S.meta.scanSound; saveMeta(); if(S.meta.scanSound) beep(true); render(); },
-  newFromCode(el){ const code=el.dataset.v; closeSheet(); if(!can("unlimited")&&S.products.length>=CONFIG.productLimit){ upgradeSheet("unlimited"); return; } productForm(null); const b=$("#pBarcode"); if(b) b.value=code; setTimeout(()=>$("#pName")?.focus(),50); },
+  newFromCode(el){ const code=el.dataset.v; closeSheet(); if(!can("unlimited")&&S.products.length>=prodLimit()){ upgradeSheet("unlimited"); return; } productForm(null); const b=$("#pBarcode"); if(b) b.value=code; setTimeout(()=>$("#pName")?.focus(),50); },
   gateLang(el){ S.meta.lang=el.dataset.v; saveMeta(); shell(); render(); },
   acceptTerms(){ if(!$("#termsChk")?.checked) return; S.meta.termsOk=Date.now(); lsSet("dk-terms",String(S.meta.termsOk)); saveMeta(); render(); },
+  bill(el){ S.bill=el.dataset.v; lsSet("dk-bill",S.bill); render(); },
+  async tryPlan(el){ const k=el.dataset.v==="standard"?"standard":"pro"; if(!GAS||!S.auth) return; el.disabled=true;
+    try{ applyState(await gs("startTrial",S.auth.token,k)); }catch(e){ el.disabled=false; toast(errText(e)); return; }
+    closeSheet(); startDemoTicker(); shell(); location.hash="#home"; route(); toast(t("trialStarted",{plan:t("tier_"+k)})); },
   startTrial(){ S.meta.demoStart=Date.now(); lsSet("dk-demo",String(S.meta.demoStart)); saveMeta(); startDemoTicker(); shell(); location.hash="#home"; render(); },
   gatePeek(){ S.meta.demoStart=S.meta.demoStart||0; $("#gateRoot").innerHTML=""; document.body.classList.remove("gated"); S.peek=true; },
   upgrade(el){ upgradeSheet(el.dataset.f); },
@@ -2225,7 +2281,7 @@ document.addEventListener("change",async ev=>{
   if(el.id==="oDel"||el.id==="oAdv"){ renderOLines(); }
   if(el.id==="pPhoto"&&el.files[0]){ S.edit.photo=await resizeImage(el.files[0]); if(S.edit.photo) $("#pPhotoPrev").innerHTML=`<img src="${S.edit.photo}" alt="">`; }
   if(el.id==="importFile"&&el.files[0]){ try{ const d=JSON.parse(await el.files[0].text()); if(!["store-flow","dokan-khata"].includes(d.app)||!Array.isArray(d.products)) throw 0;
-      wipe(); S.products=d.products; S.sales=d.sales||[]; S.entries=d.entries||[]; S.orders=d.orders||[]; S.meta=Object.assign(S.meta,d.meta||{},{id:"settings"});
+      wipe(); S.products=uniqById(d.products); S.sales=uniqById(d.sales); S.entries=uniqById(d.entries); S.orders=uniqById(d.orders); S.meta=Object.assign(S.meta,d.meta||{},{id:"settings"});
       S.products.forEach(p=>DB.put("products",p)); S.sales.forEach(s=>DB.put("sales",s)); S.entries.forEach(e=>DB.put("entries",e)); S.orders.forEach(o=>DB.put("orders",o)); saveMeta(); shell(); render(); toast(t("imported"));
     }catch(e){ toast(t("badFile")); } el.value=""; }
 });
@@ -2239,6 +2295,413 @@ document.addEventListener("keydown",e=>{ const el=e.target; if(el&&el.id==="gq"&
 function route(){ const h=location.hash.replace("#",""); S.view=VIEWS.includes(h)?h:"home"; if(S.view==="guide"&&!S.meta.guideSeen){ S.meta.guideSeen=true; saveMeta(); } S.q=""; S.cat=""; S.armed=null; if(S.sheet) closeSheet(); render(); window.scrollTo(0,0); }
 addEventListener("hashchange",route);
 let wasWide=wide(); addEventListener("resize",()=>{ const w=wide(); if(w!==wasWide){ wasWide=w; if(S.sheet==="cart") closeSheet(); if(S.view==="sell") render(); } });
+
+/* ---------- camera and mic ----------
+   Google serves the Apps Script app inside a frame that is not allowed to use the camera or the microphone.
+   A small window opened from the app is a normal page, so the browser can ask for the camera and mic there.
+   It sends each barcode or spoken sentence straight back to the app. On GitHub Pages it all runs in the page. */
+Object.assign(T.en,{camAim:"Point the camera at the barcode. Keep it steady and in good light.",camAllow:"Camera permission was refused. Tap the lock or camera icon in the address bar, allow the camera, then open the scanner again.",camNone:"No camera could be opened here. Take a photo of the barcode instead.",camLost:"The Store Flow tab was closed. Close this window and open the scanner again.",camReading:"Reading the barcode…",camNoCode:"No barcode found. Hold the phone closer, fill the photo with the barcode, and try again.",camPhoto:"Take a photo of the barcode",camPhotoHelp:"Your phone camera opens. Take a clear, close photo of the barcode and the app reads it.",camGot:"Barcode {code} added to the product",camDone:"Done",camHint:"Scanned items go straight into your bill. Tap Done when you finish.",camPop:"Allow pop-ups for this site so the camera window can open.",micT:"Speak",micListening:"Listening… speak now",micTap:"Tap the mic and speak",micGot:"Got it. Sending to Store Flow…",micUse:"Use this",micNoSR:"This browser cannot turn speech into text. Tap the box below, then tap the mic on your phone keyboard.",micDenied:"Microphone permission was refused. Tap the lock icon in the address bar, allow the microphone, then try again.",micNoSpeech:"I didn't hear anything. Tap the mic and try again.",micErr:"Voice typing stopped. Check your internet, then tap the mic again.",micPh:"Your words show here. You can fix them before sending."});
+Object.assign(T.bn,{camAim:"বারকোডের দিকে ক্যামেরা ধরুন। হাত স্থির রাখুন, আলো যেন ভালো থাকে।",camAllow:"ক্যামেরার অনুমতি দেওয়া হয়নি। ঠিকানার ঘরের তালা বা ক্যামেরা চিহ্নে চাপ দিয়ে ক্যামেরা চালু করুন, তারপর আবার স্ক্যানার খুলুন।",camNone:"এখানে ক্যামেরা খোলা যাচ্ছে না। বরং বারকোডের একটি ছবি তুলুন।",camLost:"স্টোর ফ্লো-র ট্যাব বন্ধ হয়ে গেছে। এই উইন্ডো বন্ধ করে আবার স্ক্যানার খুলুন।",camReading:"বারকোড পড়ছি…",camNoCode:"বারকোড পাওয়া যায়নি। ফোন আরও কাছে ধরুন, ছবিতে যেন বারকোডটাই বড় করে আসে, তারপর আবার চেষ্টা করুন।",camPhoto:"বারকোডের ছবি তুলুন",camPhotoHelp:"ফোনের ক্যামেরা খুলবে। বারকোডের কাছ থেকে একটি পরিষ্কার ছবি তুলুন, অ্যাপ নিজেই পড়ে নেবে।",camGot:"পণ্যে বারকোড {code} যোগ হয়েছে",camDone:"শেষ",camHint:"স্ক্যান করা পণ্য সরাসরি বিলে যোগ হবে। শেষ হলে শেষ চাপুন।",camPop:"ক্যামেরার উইন্ডো খুলতে এই সাইটের জন্য পপ-আপ চালু করুন।",micT:"বলুন",micListening:"শুনছি… এখন বলুন",micTap:"মাইকে চাপ দিয়ে বলুন",micGot:"পেয়েছি। স্টোর ফ্লো-তে পাঠাচ্ছি…",micUse:"এটা নিন",micNoSR:"এই ব্রাউজার কথা থেকে লেখা বানাতে পারে না। নিচের ঘরে চাপ দিয়ে ফোনের কিবোর্ডের মাইক চাপুন।",micDenied:"মাইক্রোফোনের অনুমতি দেওয়া হয়নি। ঠিকানার ঘরের তালা চিহ্নে চাপ দিয়ে মাইক্রোফোন চালু করুন, তারপর আবার চেষ্টা করুন।",micNoSpeech:"কিছু শুনতে পাইনি। মাইকে চাপ দিয়ে আবার বলুন।",micErr:"ভয়েস টাইপিং থেমে গেছে। ইন্টারনেট দেখে আবার মাইকে চাপ দিন।",micPh:"আপনার কথা এখানে লেখা হবে। পাঠানোর আগে ঠিক করে নিতে পারবেন।"});
+
+const ZX_URL="https:\/\/cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
+function allowsHere(f){ if(!window.isSecureContext) return false; try{ const fp=document.permissionsPolicy||document.featurePolicy; if(fp&&fp.allowsFeature) return fp.allowsFeature(f); }catch(e){} return !GAS; }
+let zxP=null, bdOk=null, bdet=null, zxr=null, decCv=null;
+function loadZX(){ if(window.ZXing) return Promise.resolve(window.ZXing);
+  if(!zxP) zxP=new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=ZX_URL; s.async=true; s.onload=()=>window.ZXing?res(window.ZXing):rej(new Error("zx")); s.onerror=()=>{ zxP=null; rej(new Error("zx")); }; document.head.appendChild(s); });
+  return zxP; }
+async function useBD(){ if(bdOk!==null) return bdOk; bdOk=false;
+  try{ if("BarcodeDetector" in window){ const f=await BarcodeDetector.getSupportedFormats(); if(f&&f.length){ bdet=new BarcodeDetector(); bdOk=true; } } }catch(e){}
+  return bdOk; }
+function warmDecoder(){ useBD().then(ok=>{ if(!ok) loadZX().catch(()=>{}); }); }
+/* reads one picture (ImageData) and returns the barcode text, or null */
+async function decodeFrame(img){
+  if(await useBD()){ try{ const r=await bdet.detect(img); return r&&r[0]?r[0].rawValue:null; }catch(e){ return null; } }
+  const Z=await loadZX();
+  if(!zxr){ const h=new Map(), F=Z.BarcodeFormat; h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.CODE_93,F.ITF,F.CODABAR,F.QR_CODE,F.DATA_MATRIX]); h.set(Z.DecodeHintType.TRY_HARDER,true); zxr=new Z.MultiFormatReader(); zxr.setHints(h); }
+  decCv=decCv||document.createElement("canvas"); decCv.width=img.width; decCv.height=img.height; decCv.getContext("2d",{willReadFrequently:true}).putImageData(img,0,0);
+  try{ return zxr.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(decCv)))).getText(); }catch(e){ return null; }
+}
+function grabFrame(src,sw,sh,max,cv){ const sc=Math.min(1,max/Math.max(sw,sh)); cv.width=Math.max(1,Math.round(sw*sc)); cv.height=Math.max(1,Math.round(sh*sc)); const c=cv.getContext("2d",{willReadFrequently:true}); c.drawImage(src,0,0,cv.width,cv.height); return c.getImageData(0,0,cv.width,cv.height); }
+async function decodeFile(file){
+  const url=URL.createObjectURL(file);
+  try{ const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; }); const cv=document.createElement("canvas");
+    for(const m of [1400,900,2200]){ const c=await decodeFrame(grabFrame(img,img.naturalWidth,img.naturalHeight,m,cv)); if(c) return c; } return null; }
+  catch(e){ return null; } finally{ URL.revokeObjectURL(url); }
+}
+/* what a scan does in the app; the camera window shows the label */
+function scanResult(code){
+  code=String(code||"").trim(); if(!code) return {label:"",close:false};
+  if(S.scanTarget==="form"){ handleBarcode(code); return {label:t("camGot",{code}),close:true}; }
+  const p=S.products.find(x=>x.barcode&&x.barcode===code);
+  handleBarcode(code);
+  if(!p) return {label:t("notFound")+" ("+code+")",close:true,bad:true};
+  const c=S.cart.find(x=>x.pid===p.id); return {label:"✓ "+pname(p)+(c?" × "+N(c.qty):""),close:false};
+}
+const SFM={cb:null, decode:img=>decodeFrame(img), decodeFile:f=>decodeFile(f), onCode:c=>scanResult(c), onSpeech:txt=>{ const cb=SFM.cb; SFM.cb=null; if(cb) cb(String(txt||"")); }};
+window.SFM=SFM;
+
+/* the camera window: its code runs in the new window and talks to the app through window.opener */
+function scanPopup(L){
+  const O=window.opener, v=document.getElementById("v"), st=document.getElementById("st"), log=document.getElementById("log"), cv=document.createElement("canvas");
+  let stream=null, last="", lastAt=0, busy=false, stop=false;
+  const say=(m,c)=>{ st.textContent=m; st.className=c||""; };
+  const beep=ok=>{ try{ const a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(), g=a.createGain(); o.frequency.value=ok?1250:330; g.gain.value=.12; o.connect(g); g.connect(a.destination); o.start(); setTimeout(()=>{ o.stop(); a.close(); },ok?110:260); }catch(e){} };
+  const end=()=>{ stop=true; if(stream) stream.getTracks().forEach(x=>x.stop()); window.close(); };
+  document.getElementById("done").onclick=end;
+  addEventListener("pagehide",()=>{ if(stream) stream.getTracks().forEach(x=>x.stop()); });
+  const got=code=>{ let r={label:code}; try{ r=O.SFM.onCode(code)||r; }catch(e){ say(L.lost,"bad"); return; }
+    beep(!r.bad); try{ navigator.vibrate&&navigator.vibrate(60); }catch(e){}
+    const li=document.createElement("div"); li.className="it"+(r.bad?" bad":""); li.textContent=r.label; log.prepend(li); say(r.label,r.bad?"bad":"ok");
+    if(r.close) setTimeout(end,900); };
+  const tick=async()=>{ if(stop) return; if(!O||O.closed){ say(L.lost,"bad"); return; }
+    if(v.readyState>=2&&v.videoWidth&&!busy){ busy=true;
+      try{ const sc=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight)); cv.width=Math.round(v.videoWidth*sc); cv.height=Math.round(v.videoHeight*sc); const c=cv.getContext("2d",{willReadFrequently:true}); c.drawImage(v,0,0,cv.width,cv.height);
+        const code=await O.SFM.decode(c.getImageData(0,0,cv.width,cv.height)); const now=Date.now(); if(code){ if(code!==last||now-lastAt>1500) got(code); last=code; lastAt=now; } }catch(e){}
+      busy=false; }
+    setTimeout(tick,180); };
+  const ph=document.getElementById("photo");
+  ph.onchange=async()=>{ const f=ph.files[0]; if(!f) return; say(L.reading); let code=null; try{ code=await O.SFM.decodeFile(f); }catch(e){} ph.value=""; if(code) got(code); else say(L.noCode,"bad"); };
+  (async()=>{ try{ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error("none");
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+      v.srcObject=stream; await v.play(); say(L.aim); tick(); }
+    catch(e){ document.body.classList.add("nocam"); say(e&&e.name==="NotAllowedError"?L.denied:L.nocam,"bad"); } })();
+}
+/* the mic window */
+function micPopup(L){
+  const O=window.opener, SR=window.SpeechRecognition||window.webkitSpeechRecognition, out=document.getElementById("txt"), st=document.getElementById("st"), b=document.getElementById("mic");
+  let rec=null, fin="", on=false, bad=false;
+  const say=(m,c)=>{ st.textContent=m; st.className=c||""; bad=c==="bad"; };
+  const send=()=>{ const s=out.value.trim(); try{ if(s&&O&&!O.closed) O.SFM.onSpeech(s); }catch(e){} window.close(); };
+  document.getElementById("use").onclick=send;
+  document.getElementById("cancel").onclick=()=>window.close();
+  const start=()=>{ if(!SR){ say(L.noSR,"bad"); out.focus(); return; }
+    if(on){ try{ rec.stop(); }catch(e){} return; }
+    rec=new SR(); rec.lang=L.lang; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1; fin=out.value.trim();
+    rec.onstart=()=>{ on=true; b.classList.add("on"); say(L.listening,"ok"); };
+    rec.onresult=e=>{ let f="", tmp=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) f+=r[0].transcript; else tmp+=r[0].transcript; }
+      if(f.trim()) fin=(fin?fin+", ":"")+f.trim(); out.value=fin+(tmp?(fin?", ":"")+tmp:""); };
+    rec.onerror=e=>{ say(e.error==="not-allowed"||e.error==="service-not-allowed"?L.denied:e.error==="no-speech"?L.noSpeech:L.err,"bad"); };
+    rec.onend=()=>{ on=false; b.classList.remove("on"); out.value=fin; if(fin&&!bad){ say(L.got,"ok"); setTimeout(send,700); } else if(!bad) say(L.tap); };
+    try{ rec.start(); }catch(e){ say(L.err,"bad"); } };
+  b.onclick=start; start();
+}
+function mediaPage(kind,L){
+  const css="*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.5 'Hind Siliguri',system-ui,sans-serif;background:#0A1712;color:#EAF6EF;display:flex;flex-direction:column;gap:12px;padding:16px}h1{font:600 1.15rem Poppins,system-ui,sans-serif;margin:0}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}button,.btn{font:inherit;font-weight:600;border-radius:12px;border:1px solid #284A39;background:#163024;color:#EAF6EF;padding:11px 16px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}.pri{background:#3DDC97;color:#05281A;border-color:#3DDC97}video{width:100%;max-height:52vh;object-fit:cover;border-radius:16px;background:#000}#st{min-height:1.5em;color:#9BB8A8}#st.ok{color:#3DDC97}#st.bad{color:#F5B93A}.it{padding:8px 12px;border-radius:10px;background:#10241B;border:1px solid #1C3628;margin-bottom:6px}.it.bad{border-color:#F5B93A}.hint{color:#9BB8A8;font-size:.9rem;margin:0}body.nocam video{display:none}textarea{width:100%;min-height:120px;border-radius:12px;border:1px solid #284A39;background:#10241B;color:#EAF6EF;padding:12px;font:inherit}#mic{width:120px;height:120px;border-radius:50%;margin:10px auto;background:#163024;border:2px solid #3DDC97;color:#3DDC97}#mic svg{width:52px;height:52px}#mic.on{background:#3DDC97;color:#05281A;animation:p 1.2s infinite}@keyframes p{50%{box-shadow:0 0 0 14px rgba(61,220,151,.18)}}.row{display:flex;gap:10px}.row>*{flex:1}";
+  const body=kind==="scan"
+    ?`<div class="top"><h1>${esc(L.title)}</h1><button class="pri" id="done">${esc(L.done)}</button></div><video id="v" playsinline muted autoplay></video><div id="st">…</div><label class="btn" for="photo">${esc(L.photo)}</label><input type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/heic" capture="environment" hidden><p class="hint">${esc(L.hint)}</p><div id="log"></div>`
+    :`<div class="top"><h1>${esc(L.title)}</h1><button id="cancel">✕</button></div><button id="mic" aria-label="${esc(L.title)}">${I.mic}</button><div id="st" style="text-align:center">…</div><textarea id="txt" placeholder="${esc(L.ph)}"></textarea><div class="row"><button class="pri" id="use">${esc(L.use)}</button></div>`;
+  const fn=kind==="scan"?scanPopup:micPopup;
+  return `<!doctype html><html lang="${S.meta.lang==="bn"?"bn":"en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(L.title)}</title><style>${css}</style></head><body>${body}<script>(${fn.toString()})(${JSON.stringify(L).replace(/</g,"\\u003c")});<\/script></body></html>`;
+}
+/* opens the camera or mic window; must run straight inside the tap, or the browser blocks it */
+function mediaWin(kind){
+  const L=kind==="scan"
+    ?{title:t("camera"),aim:t("camAim"),denied:t("camAllow"),nocam:t("camNone"),lost:t("camLost"),reading:t("camReading"),noCode:t("camNoCode"),done:t("camDone"),photo:t("camPhoto"),hint:t(S.scanTarget==="form"?"camPhotoHelp":"camHint")}
+    :{title:t("micT"),lang:S.meta.lang==="bn"?"bn-BD":"en-IN",listening:t("micListening"),tap:t("micTap"),got:t("micGot"),use:t("micUse"),noSR:t("micNoSR"),denied:t("micDenied"),noSpeech:t("micNoSpeech"),err:t("micErr"),ph:t("micPh")};
+  let w=null;
+  try{ const url=URL.createObjectURL(new Blob([mediaPage(kind,L)],{type:"text/html"})); w=window.open(url,"sf_"+kind,wide()?"popup,width=460,height=720":""); setTimeout(()=>URL.revokeObjectURL(url),120000); }catch(e){ w=null; }
+  return w;
+}
+/* photo fallback: the phone's own camera app takes a picture and the app reads the barcode in it */
+function photoScan(){
+  const h=document.createElement("div"); h.className="overlay"; h.style.zIndex=56;
+  h.innerHTML=`<div class="sheet"><div class="sheet-head"><h2>${t("camera")}</h2><button class="iconbtn" data-x aria-label="${t("cancel")}">${I.x}</button></div><p class="muted" style="margin:0 0 12px">${t("camPhotoHelp")}</p><label class="btn primary block" for="scanPhoto">${I.scan}<span>${t("camPhoto")}</span></label><input type="file" id="scanPhoto" accept="image/png,image/jpeg,image/webp,image/heic" capture="environment" hidden><p class="small muted" id="scanPhotoMsg" style="margin:10px 0 0"></p></div>`;
+  document.body.appendChild(h); warmDecoder();
+  h.querySelector("[data-x]").onclick=()=>h.remove(); h.onclick=e=>{ if(e.target===h) h.remove(); };
+  const inp=h.querySelector("#scanPhoto"), msg=m=>{ h.querySelector("#scanPhotoMsg").textContent=m; };
+  inp.onchange=async()=>{ const f=inp.files[0]; if(!f) return; msg(t("camReading")); const code=await decodeFile(f); inp.value=""; if(code){ h.remove(); handleBarcode(code); } else msg(t("camNoCode")); };
+}
+async function openScanner(target){
+  S.scanTarget=target==="form"?"form":null; warmDecoder();
+  if(!allowsHere("camera")||!navigator.mediaDevices?.getUserMedia){
+    if(mediaWin("scan")) return;
+    toast(t("camPop")); photoScan(); return;
+  }
+  let stream;
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}}); }
+  catch(e){ toast(e&&e.name==="NotAllowedError"?t("camAllow"):t("camNone")); photoScan(); return; }
+  const h=document.createElement("div"); h.className="overlay"; h.style.zIndex=55;
+  h.innerHTML=`<div class="sheet"><div class="sheet-head"><h2>${t("camera")}</h2><button class="iconbtn" data-x aria-label="${t("cancel")}">${I.x}</button></div><video class="scan" playsinline autoplay muted></video><p class="small muted" id="scanMsg" style="margin:8px 0">${t("camAim")}</p><button class="btn block" data-photo>${t("camPhoto")}</button></div>`;
+  document.body.appendChild(h); const v=h.querySelector("video"), cv=document.createElement("canvas"); v.srcObject=stream;
+  let done=false; const stop=()=>{ done=true; stream.getTracks().forEach(x=>x.stop()); h.remove(); };
+  h.querySelector("[data-x]").onclick=stop; h.querySelector("[data-photo]").onclick=()=>{ stop(); photoScan(); };
+  let last="", lastAt=0;
+  const loop=async()=>{ if(done) return;
+    try{ if(v.readyState>=2&&v.videoWidth){ const code=await decodeFrame(grabFrame(v,v.videoWidth,v.videoHeight,960,cv));
+      const now=Date.now(); if(code&&!(code===last&&now-lastAt<=1500)){ last=code; lastAt=now; const r=scanResult(code); const m=h.querySelector("#scanMsg"); if(m) m.textContent=r.label; if(r.close) setTimeout(stop,r.bad?0:500); } else if(code) lastAt=now; } }catch(e){}
+    setTimeout(loop,200); };
+  v.onloadedmetadata=loop;
+}
+/* voice: in the page when allowed, otherwise in the mic window */
+function listen(cb,onState){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast(t("qbMicErr")); return; }
+  if(allowsHere("microphone")){
+    if(S.rec){ try{ S.rec.stop(); }catch(e){} return; }
+    const r=new SR(); r.lang=S.meta.lang==="bn"?"bn-BD":"en-IN"; r.interimResults=false; r.maxAlternatives=1; S.rec=r; if(onState) onState(true);
+    r.onresult=e=>cb([...e.results].map(x=>x[0].transcript).join(" "));
+    r.onerror=e=>{ if(e.error!=="no-speech"&&e.error!=="aborted") toast(t("qbMicErr")); };
+    r.onend=()=>{ S.rec=null; if(onState) onState(false); };
+    try{ r.start(); }catch(e){ S.rec=null; if(onState) onState(false); toast(t("qbMicErr")); }
+    return;
+  }
+  SFM.cb=cb; if(!mediaWin("mic")){ SFM.cb=null; toast(t("qbMicErr")); }
+}
+function qbMic(){
+  listen(said=>{ const ta=$("#qbText"); if(ta){ ta.value=(ta.value.trim()?ta.value.trim()+", ":"")+said; qbPreview(); } },
+    on=>{ const b=$("#qbMic"); if(b){ b.classList.toggle("primary",on); b.querySelector("span").textContent=t(on?"qbListening":"qbSpeak"); } });
+}
+
+/* ---------- Helper: a free, built-in guide that answers "how do I…" and walks the owner through each screen ----------
+   It needs no AI key and works offline. It matches the question against the list below (English, Bangla and
+   Banglish words). If Flow AI is switched on later (CONFIG.ai), questions it cannot match go to Flow AI. */
+Object.assign(T.en,{hbFab:"Help",hbTitle:"Store Flow Helper",hbSub:"Ask how to do anything. I show you where to tap. Free, works without internet.",hbPh:"How do I… (e.g. add a product)",hbHello:"Hi! I can show you how to use Store Flow. Ask in English or Bangla, or tap a question.",hbHere:"On this screen, people often ask:",hbShow:"Show me",hbOpen:"Open this screen",hbRelated:"Related",hbMiss:"I don't know that one yet. Try different words, or pick one of these:",hbMissAi:"Let me ask Flow AI…",hbGuide:"Read the full guide",hbNoEl:"I can't see this button right now. It may need another plan, or the screen needs more data first. Tap Next to go on.",hbDoneT:"Done! Ask me anything else any time.",hbNow:"Right now",hbOnly:"Your helper",hbMore:"More questions",
+ v_home:"Home",v_sell:"Sell",v_orders:"Orders",v_products:"Products",v_money:"Money",v_shop:"My shop",v_setup:"Setup",v_plans:"Plans",v_guide:"Guide",v_ai:"Flow AI"});
+Object.assign(T.bn,{hbFab:"সাহায্য",hbTitle:"স্টোর ফ্লো সহায়ক",hbSub:"কীভাবে কী করবেন জিজ্ঞেস করুন। কোথায় চাপতে হবে দেখিয়ে দেব। ফ্রি, ইন্টারনেট ছাড়াও চলে।",hbPh:"কীভাবে… (যেমন: পণ্য যোগ করব)",hbHello:"আসসালামু আলাইকুম! স্টোর ফ্লো কীভাবে চালাবেন, আমি দেখিয়ে দিতে পারি। বাংলা বা ইংরেজিতে জিজ্ঞেস করুন, বা একটি প্রশ্নে চাপুন।",hbHere:"এই পাতায় সবাই সাধারণত জানতে চায়:",hbShow:"দেখিয়ে দিন",hbOpen:"পাতাটি খুলুন",hbRelated:"আরও জানুন",hbMiss:"এটা এখনো জানি না। অন্য কথায় জিজ্ঞেস করুন, বা এগুলোর একটি বাছুন:",hbMissAi:"ফ্লো এআই-কে জিজ্ঞেস করছি…",hbGuide:"পুরো গাইড পড়ুন",hbNoEl:"এই বোতামটি এখন দেখা যাচ্ছে না। হয়তো অন্য প্ল্যানে আছে, বা আগে আরও তথ্য লাগবে। এগোতে পরেরটি চাপুন।",hbDoneT:"হয়ে গেছে! আর কিছু জানতে চাইলে যেকোনো সময় জিজ্ঞেস করুন।",hbNow:"এই মুহূর্তে",hbOnly:"আপনার সহায়ক",hbMore:"আরও প্রশ্ন",
+ v_home:"হোম",v_sell:"বিক্রি",v_orders:"অর্ডার",v_products:"পণ্য",v_money:"হিসাব",v_shop:"আমার দোকান",v_setup:"সেটআপ",v_plans:"প্ল্যান",v_guide:"গাইড",v_ai:"ফ্লো এআই"});
+
+const navSel=v=>`.bottomnav [data-nav="${v}"],.side [data-nav="${v}"]`;
+const nav=v=>({nav:v,s:navSel(v),en:"Tap "+(T.en[v]||v)+" in the menu.",bn:"মেনু থেকে "+(T.bn[v]||v)+" চাপুন।"});
+const st=(s,en,bn,o)=>Object.assign({s,en,bn},o||{});
+/* k: words people use (comma separated). a: answer steps split by |. tour: the walk-through. fn: a live answer from the shop's own numbers */
+const HELP=[
+ {id:"addProduct",v:"products",k:{en:"add product,new product,add item,new item,create product,add goods,product add,notun product,mal add,mal tolbo,item add",bn:"পণ্য যোগ,নতুন পণ্য,প্রোডাক্ট যোগ,মাল যোগ,আইটেম যোগ,নতুন মাল,পণ্য এড,পণ্য তুলব,পণ্য রাখব"},
+  t:{en:"Add a product",bn:"পণ্য যোগ করা"},
+  a:{en:"Open Products and tap Add product.|Type the name. You can add a Bangla name too.|Write the selling price, what it cost you, and how many you have.|Tap Save. It shows on the Sell screen right away.",bn:"পণ্য পাতায় গিয়ে পণ্য যোগ করুন চাপুন।|নাম লিখুন। চাইলে বাংলা নামও দিন।|বিক্রির দাম, কেনা দাম আর কতগুলো আছে লিখুন।|সেভ চাপুন। সঙ্গে সঙ্গে বিক্রি পাতায় দেখা যাবে।"},
+  tour:[nav("products"),st('[data-act="newProduct"]',"Tap Add product.","পণ্য যোগ করুন চাপুন।"),st("#pName","Type the product name here.","এখানে পণ্যের নাম লিখুন।"),st("#pPrice","The price you sell it for.","যে দামে বিক্রি করবেন।"),st("#pCost","What it cost you. The app uses this to show your real profit.","আপনার কেনা দাম। এটা দিয়েই আসল লাভ দেখায়।"),st("#pStock","How many you have now.","এখন কতগুলো আছে।"),st('#pForm button[type="submit"]',"Tap Save. Done!","সেভ চাপুন। হয়ে গেল!")]},
+ {id:"sell",v:"sell",k:{en:"sell,make a sale,new sale,make bill,bill,sale,billing,checkout,cash memo,sell item,bikri,bikri korbo,bill korbo,memo",bn:"বিক্রি,বিক্রি করব,বিল,বিল করব,মেমো,ক্যাশ মেমো,বেচা,বিক্রি লিখব,নতুন বিক্রি"},
+  t:{en:"Make a sale",bn:"বিক্রি করা"},
+  a:{en:"Open Sell.|Tap product pictures to add them to the bill. Tap again to add more.|Open the bill, choose how the customer paid (cash, bKash, Nagad, card or due).|Tap Complete sale. Stock goes down by itself.",bn:"বিক্রি পাতা খুলুন।|পণ্যের ছবিতে চাপ দিয়ে বিলে যোগ করুন। আবার চাপলে সংখ্যা বাড়বে।|বিল খুলে কীভাবে টাকা দিল বাছুন (ক্যাশ, বিকাশ, নগদ, কার্ড বা বাকি)।|বিক্রি শেষ চাপুন। স্টক নিজে থেকেই কমে যাবে।"},
+  tour:[nav("sell"),st(".ptile","Tap a product picture to add it to the bill. Tap again for more.","পণ্যের ছবিতে চাপ দিন, বিলে যোগ হবে। আবার চাপলে আরও একটি।"),st('.cartbar button,#cartPanel',"This is the bill. On a phone, tap it to open.","এটাই বিল। ফোনে চাপ দিয়ে খুলুন।"),st('[data-act="method"]',"Choose how the customer paid.","ক্রেতা কীভাবে টাকা দিল বাছুন।"),st('[data-act="completeSale"]',"Tap Complete sale. Stock and reports update by themselves.","বিক্রি শেষ চাপুন। স্টক আর হিসাব নিজে থেকেই ঠিক হবে।")]},
+ {id:"camera",v:"sell",k:{en:"scan,camera,scan barcode,barcode camera,scan with phone,phone camera,qr,scanner camera,camera scan,scan product",bn:"স্ক্যান,ক্যামেরা,বারকোড স্ক্যান,ক্যামেরায় স্ক্যান,ফোনের ক্যামেরা,কিউআর,বারকোড পড়া"},
+  t:{en:"Scan barcodes with the camera",bn:"ক্যামেরায় বারকোড স্ক্যান"},
+  a:{en:"Open Sell and tap Scan with camera.|The first time, allow the camera. On the online app a small camera window opens. That is normal.|Point at the barcode. Each scan adds the item to the bill with a beep. Tap Done when you finish.|No luck? Tap Take a photo of the barcode instead.",bn:"বিক্রি পাতায় ক্যামেরায় স্ক্যান চাপুন।|প্রথমবার ক্যামেরার অনুমতি দিন। অনলাইন অ্যাপে ছোট একটি ক্যামেরা উইন্ডো খুলবে, এটাই স্বাভাবিক।|বারকোডের দিকে ধরুন। প্রতিটি স্ক্যানে বিপ শব্দসহ পণ্য বিলে যোগ হবে। শেষ হলে শেষ চাপুন।|না হলে বারকোডের ছবি তুলুন চাপুন।"},
+  tour:[nav("sell"),st('[data-act="camera"][data-target="sell"]',"Tap Scan with camera. Allow the camera the first time.","ক্যামেরায় স্ক্যান চাপুন। প্রথমবার ক্যামেরার অনুমতি দিন।")]},
+ {id:"usbScanner",v:"sell",k:{en:"usb scanner,barcode scanner,bluetooth scanner,barcode gun,scanner machine,connect scanner,scanner",bn:"বারকোড স্ক্যানার,ইউএসবি স্ক্যানার,ব্লুটুথ স্ক্যানার,স্ক্যানার মেশিন,স্ক্যানার লাগাব"},
+  t:{en:"Use a USB or Bluetooth scanner",bn:"ইউএসবি বা ব্লুটুথ স্ক্যানার"},
+  a:{en:"Plug in a USB scanner, or pair a Bluetooth scanner with your phone.|On Sell, tap Barcode scanner so it stays ready.|Scan. Each code adds the item with a beep. An unknown code lets you add it as a new product.",bn:"ইউএসবি স্ক্যানার লাগান, বা ফোনের সঙ্গে ব্লুটুথ স্ক্যানার জোড়া দিন।|বিক্রি পাতায় বারকোড স্ক্যানার চাপুন, তাহলে সবসময় তৈরি থাকবে।|স্ক্যান করুন। প্রতিটি কোডে বিপসহ পণ্য যোগ হবে। অজানা কোড হলে নতুন পণ্য হিসেবে যোগ করতে পারবেন।"},
+  tour:[nav("sell"),st('[data-act="scanMode"]',"Tap Barcode scanner. Then just scan.","বারকোড স্ক্যানার চাপুন। তারপর শুধু স্ক্যান করুন।"),st("#scanInput","You can also type a barcode here and press Enter.","চাইলে এখানে বারকোড লিখে Enter চাপতে পারেন।")]},
+ {id:"barcodeProduct",v:"products",k:{en:"barcode to product,link barcode,save barcode,product barcode,add barcode,set barcode",bn:"পণ্যে বারকোড,বারকোড যোগ,বারকোড সেভ,বারকোড বসাব"},
+  t:{en:"Save a barcode on a product",bn:"পণ্যে বারকোড সেভ"},
+  a:{en:"Open Products and tap the product.|In the Barcode box, scan or type the code. The scan button next to it uses the camera.|Tap Save.",bn:"পণ্য পাতায় পণ্যটিতে চাপুন।|বারকোড ঘরে স্ক্যান করুন বা কোড লিখুন। পাশের বোতাম দিয়ে ক্যামেরায় স্ক্যান হয়।|সেভ চাপুন।"},
+  tour:[nav("products"),st('[data-act="editProduct"]',"Tap a product to open it.","একটি পণ্যে চাপ দিয়ে খুলুন।"),st("#pBarcode","Scan or type the barcode here. The button beside it opens the camera.","এখানে বারকোড স্ক্যান করুন বা লিখুন। পাশের বোতামে ক্যামেরা খোলে।"),st('#pForm button[type="submit"]',"Tap Save.","সেভ চাপুন।")]},
+ {id:"voice",v:"sell",k:{en:"voice,mic,microphone,speak,talk,quick bill,voice bill,say,dictate,bole bill,mukhe bole",bn:"ভয়েস,মাইক,মাইক্রোফোন,মুখে বলে,বলে বিল,দ্রুত বিল,কথা বলে,বলব"},
+  t:{en:"Bill by voice (quick bill)",bn:"মুখে বলে বিল (দ্রুত বিল)"},
+  a:{en:"Open Sell and tap Quick bill.|Tap Speak and say the items, for example: 2 kg rice 140 taka, 1 soap. On the online app a small mic window opens.|Check the list, then tap Add to bill.|You can also type, or use the mic on your phone keyboard.",bn:"বিক্রি পাতায় দ্রুত বিল চাপুন।|বলুন চেপে পণ্যের নাম বলুন, যেমন: ২ কেজি চাল ১৪০ টাকা, ১টা সাবান। অনলাইন অ্যাপে ছোট একটি মাইক উইন্ডো খুলবে।|তালিকা দেখে বিলে যোগ করুন চাপুন।|চাইলে লিখতেও পারেন, বা ফোনের কিবোর্ডের মাইক ব্যবহার করুন।"},
+  tour:[nav("sell"),st('[data-act="quickBill"]',"Tap Quick bill.","দ্রুত বিল চাপুন।"),st("#qbMic","Tap Speak and say what the customer is buying.","বলুন চেপে ক্রেতা কী কিনছেন বলুন।"),st("#qbAddBtn","Check the list, then tap Add to bill.","তালিকা মিলিয়ে বিলে যোগ করুন চাপুন।")]},
+ {id:"dueSale",v:"sell",k:{en:"due,credit,baki,sell on credit,sell on due,udhar,khata,credit sale,customer will pay later,pay later",bn:"বাকি,বাকিতে বিক্রি,বাকি লিখব,ধার,উধার,খাতা,পরে দেবে,বাকির খাতা"},
+  t:{en:"Sell on due (baki)",bn:"বাকিতে বিক্রি"},
+  a:{en:"Add the items on Sell as usual.|In the bill, choose Due as the payment.|Write the customer's name, and their phone for reminders.|Tap Complete sale. It shows in Money, Due.",bn:"বিক্রি পাতায় যথারীতি পণ্য যোগ করুন।|বিলে পেমেন্ট হিসেবে বাকি বাছুন।|কাস্টমারের নাম লিখুন, মনে করাতে ফোন নম্বরও দিন।|বিক্রি শেষ চাপুন। হিসাব পাতার বাকি ঘরে দেখা যাবে।"},
+  tour:[nav("sell"),st(".ptile","Add the items to the bill first.","আগে পণ্যগুলো বিলে যোগ করুন।"),st('.cartbar button,#cartPanel',"Open the bill.","বিল খুলুন।"),st('[data-act="method"][data-v="due"],[data-act="upgrade"][data-f="due"]',"Choose Due.","বাকি বাছুন।"),st("#coCust","Write the customer's name.","কাস্টমারের নাম লিখুন।"),st('[data-act="completeSale"]',"Tap Complete sale.","বিক্রি শেষ চাপুন।")]},
+ {id:"collectDue",v:"money",k:{en:"collect due,who owes,remind,reminder,mark paid,got paid,due list,customer paid,baki tola,baki aday,owe me",bn:"বাকি আদায়,কে বাকি,বাকি তোলা,মনে করাব,রিমাইন্ড,টাকা পেয়েছি,বাকির তালিকা,বাকি শোধ,কে কত টাকা দেবে"},
+  t:{en:"Collect due and send reminders",bn:"বাকি আদায় ও মনে করানো"},
+  a:{en:"Open Money and tap the Due tab.|You see who owes you and how much.|Tap Remind to send a WhatsApp or SMS from your own phone (free).|When they pay, tap Mark as paid.",bn:"হিসাব পাতায় বাকি ট্যাব চাপুন।|কে কত টাকা বাকি রেখেছে দেখবেন।|মনে করান চাপলে নিজের ফোন থেকে হোয়াটসঅ্যাপ বা এসএমএস যাবে (ফ্রি)।|টাকা দিলে টাকা পেয়েছি চাপুন।"},
+  tour:[nav("money"),st('[data-act="mtab"][data-v="due"]',"Tap the Due tab.","বাকি ট্যাবে চাপুন।"),st('[data-act="remind"]',"Tap Remind to send a message from your phone.","মনে করান চাপলে আপনার ফোন থেকে মেসেজ যাবে।"),st('[data-act="markPaid"]',"When they pay, tap here.","টাকা দিলে এখানে চাপুন।")]},
+ {id:"expense",v:"money",k:{en:"expense,cost,spend,rent,bill payment,salary,electricity,add expense,money out,khoroch,khoroc,vara",bn:"খরচ,খরচ লিখব,ভাড়া,বেতন,বিদ্যুৎ বিল,টাকা খরচ,খরচের হিসাব,দোকান ভাড়া"},
+  t:{en:"Write an expense (rent, salary, bills)",bn:"খরচ লেখা (ভাড়া, বেতন, বিল)"},
+  a:{en:"On Home tap Money out, or open Money, Income and expenses.|Choose Expense, write the amount and what it was for.|Tap Save. Your net earnings update.",bn:"হোমে টাকা খরচ চাপুন, বা হিসাব পাতায় আয় ও খরচ খুলুন।|খরচ বাছুন, টাকার পরিমাণ আর কীসের খরচ লিখুন।|সেভ চাপুন। আপনার নিট আয় ঠিক হয়ে যাবে।"},
+  tour:[nav("money"),st('[data-act="mtab"][data-v="cashbook"]',"Tap Income and expenses.","আয় ও খরচ চাপুন।"),st('[data-act="newEntry"]',"Tap Add.","যোগ চাপুন।"),st("#eAmt","Write the amount.","টাকার পরিমাণ লিখুন।"),st('#eForm button[type="submit"]',"Tap Save.","সেভ চাপুন।")]},
+ {id:"income",v:"money",k:{en:"income,money in,other income,add income,aay,ay",bn:"আয়,অন্য আয়,আয় লিখব,টাকা আয়"},
+  t:{en:"Write other income",bn:"অন্য আয় লেখা"},
+  a:{en:"Open Money, Income and expenses, and tap Add.|Choose Income, write the amount and a note.|Tap Save.",bn:"হিসাব পাতায় আয় ও খরচ খুলে যোগ চাপুন।|আয় বাছুন, টাকার পরিমাণ ও নোট লিখুন।|সেভ চাপুন।"},
+  tour:[nav("money"),st('[data-act="mtab"][data-v="cashbook"]',"Tap Income and expenses.","আয় ও খরচ চাপুন।"),st('[data-act="newEntry"]',"Tap Add.","যোগ চাপুন।"),st('[data-act="etype"][data-v="income"]',"Choose Income.","আয় বাছুন।"),st("#eAmt","Write the amount, then Save.","টাকার পরিমাণ লিখে সেভ করুন।")]},
+ {id:"restock",v:"products",k:{en:"restock,add stock,stock in,new stock,more stock,update stock,purchase,bought goods,stock barano,mal kinlam",bn:"স্টক যোগ,স্টক বাড়াব,নতুন মাল এসেছে,মাল কিনেছি,স্টক আপডেট,মাল আনলাম"},
+  t:{en:"Add stock when new goods arrive",bn:"নতুন মাল এলে স্টক যোগ"},
+  a:{en:"Open Products.|Tap the + Stock button on the product.|Write how many came in. You can also log what you paid.|Tap Save.",bn:"পণ্য পাতা খুলুন।|পণ্যের পাশে স্টক যোগের বোতাম চাপুন।|কতগুলো এসেছে লিখুন। চাইলে কত টাকায় কিনলেন তাও লিখুন।|সেভ চাপুন।"},
+  tour:[nav("products"),st('[data-act="restock"]',"Tap the add stock button on a product.","পণ্যের স্টক যোগ বোতামে চাপুন।"),st("#rQty","How many came in.","কতগুলো এসেছে।"),st('#rForm button[type="submit"]',"Tap Save.","সেভ চাপুন।")]},
+ {id:"lowStock",v:"products",k:{en:"low stock,running out,finished,out of stock,stock alert,what to buy",bn:"স্টক কম,শেষ হয়ে যাচ্ছে,স্টক শেষ,কী আনতে হবে,মাল ফুরিয়ে"},
+  t:{en:"See what is running low",bn:"কী কমে গেছে দেখা"},
+  a:{en:"Open Products and tap Low or Out.|The bell at the top also shows a dot when something is low.|Set the low-stock number inside each product.",bn:"পণ্য পাতায় কম বা শেষ চাপুন।|উপরের ঘণ্টায় লাল বিন্দু থাকলে কিছু কমে গেছে।|প্রতিটি পণ্যের ভেতরে কত হলে সতর্ক করবে তা ঠিক করুন।"},
+  fn:"low", tour:[nav("products"),st('[data-act="pf"][data-v="low"]',"Tap Low to see them.","কম চাপলে দেখা যাবে।")]},
+ {id:"editProduct",v:"products",k:{en:"edit product,change price,update price,change name,delete product,remove product,edit item,price change,dam change",bn:"দাম বদলাব,দাম পরিবর্তন,নাম বদলাব,পণ্য মুছব,পণ্য ডিলিট,পণ্য এডিট,দাম ঠিক"},
+  t:{en:"Change a price or delete a product",bn:"দাম বদলানো বা পণ্য মোছা"},
+  a:{en:"Open Products and tap the product.|Change the name, price or stock and tap Save.|To remove it, tap Delete and tap again to confirm.",bn:"পণ্য পাতায় পণ্যটিতে চাপুন।|নাম, দাম বা স্টক বদলে সেভ চাপুন।|মুছতে চাইলে ডিলিট চেপে আবার চাপুন।"},
+  tour:[nav("products"),st('[data-act="editProduct"]',"Tap the product you want to change.","যে পণ্য বদলাবেন সেটিতে চাপুন।"),st("#pPrice","Change the price here.","এখানে দাম বদলান।"),st('#pForm button[type="submit"]',"Tap Save.","সেভ চাপুন।")]},
+ {id:"photo",v:"products",k:{en:"photo,picture,image,product photo,add picture,chobi",bn:"ছবি,পণ্যের ছবি,ছবি দেব,ছবি যোগ"},
+  t:{en:"Add a product photo",bn:"পণ্যের ছবি দেওয়া"},
+  a:{en:"Open the product.|Tap the photo box and choose or take a picture.|Tap Save. Photos are on the Bepsha and Pro plans.",bn:"পণ্যটি খুলুন।|ছবির ঘরে চাপ দিয়ে ছবি বাছুন বা তুলুন।|সেভ চাপুন। ছবি ব্যবসা ও প্রো প্ল্যানে আছে।"},
+  tour:[nav("products"),st('[data-act="editProduct"]',"Tap a product.","একটি পণ্যে চাপুন।"),st('label[for="pPhoto"],[data-act="upgrade"][data-f="photos"]',"Tap here to add a photo.","ছবি দিতে এখানে চাপুন।")]},
+ {id:"deleteSale",v:"money",k:{en:"delete sale,wrong sale,cancel sale,refund,return,undo sale,mistake bill,vul bill",bn:"বিক্রি মুছব,ভুল বিক্রি,বিল বাতিল,ফেরত,রিটার্ন,ভুল বিল"},
+  t:{en:"Delete a wrong sale or a return",bn:"ভুল বিক্রি বা ফেরত মোছা"},
+  a:{en:"Open Money, Sales.|Tap the sale to open it.|Tap Delete, then tap again. The stock goes back.",bn:"হিসাব পাতায় বিক্রি ট্যাব খুলুন।|বিক্রিটিতে চাপ দিয়ে খুলুন।|ডিলিট চেপে আবার চাপুন। স্টক ফিরে আসবে।"},
+  tour:[nav("money"),st('[data-act="mtab"][data-v="sales"]',"Tap Sales.","বিক্রি চাপুন।"),st('[data-act="viewSale"]',"Tap the sale to open it, then Delete.","বিক্রিটিতে চাপ দিয়ে খুলুন, তারপর ডিলিট।")]},
+ {id:"reports",v:"home",k:{en:"report,profit,how much profit,earnings,sales report,today sales,how is business,chart,best seller,labh,lav,hisab",bn:"রিপোর্ট,লাভ,কত লাভ,আয়ের হিসাব,বিক্রির হিসাব,হিসাব দেখব,চার্ট,বেশি বিক্রি,ব্যবসা কেমন"},
+  t:{en:"See sales and profit",bn:"বিক্রি ও লাভ দেখা"},
+  a:{en:"Open Home.|Pick Today, 7 days, 30 days or This month at the top.|You see sales, profit after product cost, costs, net earnings, a chart and best sellers.",bn:"হোম খুলুন।|উপরে আজ, ৭ দিন, ৩০ দিন বা এই মাস বাছুন।|বিক্রি, কেনা দাম বাদে লাভ, খরচ, নিট আয়, চার্ট আর বেশি বিক্রিত পণ্য দেখবেন।"},
+  fn:"today", tour:[nav("home"),st('[data-act="period"],[data-act="upgrade"][data-f="reports"]',"Pick the time you want to see.","কোন সময়ের হিসাব দেখবেন বাছুন।"),st("#barg,.chart","Your daily sales chart.","প্রতিদিনের বিক্রির চার্ট।")]},
+ {id:"monthly",v:"money",k:{en:"monthly report,vat,tax,accountant,month report,excel report,csv report",bn:"মাসিক রিপোর্ট,ভ্যাট,ট্যাক্স,হিসাবরক্ষক,মাসের হিসাব"},
+  t:{en:"Monthly report and VAT",bn:"মাসিক রিপোর্ট ও ভ্যাট"},
+  a:{en:"Open Money and tap Monthly report.|Use the arrows to change month. Set your VAT %.|Download it for your accountant, or send a summary.",bn:"হিসাব পাতায় মাসিক রিপোর্ট চাপুন।|তীর দিয়ে মাস বদলান। ভ্যাট % দিন।|হিসাবরক্ষকের জন্য ডাউনলোড করুন, বা সারাংশ পাঠান।"},
+  tour:[nav("money"),st('[data-act="mtab"][data-v="report"]',"Tap Monthly report.","মাসিক রিপোর্ট চাপুন।"),st("#vatRate","Set your VAT rate here.","এখানে ভ্যাটের হার দিন।"),st('[data-act="repCsv"]',"Download for your accountant.","হিসাবরক্ষকের জন্য ডাউনলোড।")]},
+ {id:"orders",v:"orders",k:{en:"order,orders,facebook order,whatsapp order,instagram order,online order,new order,delivery,courier,cod,cash on delivery,parcel",bn:"অর্ডার,ফেসবুক অর্ডার,হোয়াটসঅ্যাপ অর্ডার,অনলাইন অর্ডার,নতুন অর্ডার,ডেলিভারি,কুরিয়ার,ক্যাশ অন ডেলিভারি,পার্সেল"},
+  t:{en:"Track Facebook and WhatsApp orders",bn:"ফেসবুক ও হোয়াটসঅ্যাপ অর্ডার রাখা"},
+  a:{en:"Open Orders and tap New order.|Pick where it came from, the items, delivery charge and payment (COD or paid).|Move each order from Pending to Sent to Paid. Couriers' COD money shows in its own tab.",bn:"অর্ডার পাতায় নতুন অর্ডার চাপুন।|কোথা থেকে এসেছে, পণ্য, ডেলিভারি চার্জ আর পেমেন্ট (ক্যাশ অন ডেলিভারি বা পরিশোধিত) দিন।|প্রতিটি অর্ডার অপেক্ষমাণ থেকে পাঠানো, তারপর টাকা পাওয়া পর্যন্ত নিন। কুরিয়ারের কাছে পাওনা আলাদা ট্যাবে থাকে।"},
+  tour:[nav("orders"),st('[data-act="newOrder"]',"Tap New order.","নতুন অর্ডার চাপুন।"),st("#oCust","Write the customer's name.","কাস্টমারের নাম লিখুন।"),st("#oProd","Pick the products they ordered.","কী অর্ডার করেছে বাছুন।")]},
+ {id:"preorder",v:"orders",k:{en:"pre order,preorder,cake order,advance,booking,later date,party order",bn:"প্রি-অর্ডার,প্রি অর্ডার,কেকের অর্ডার,অগ্রিম,বুকিং,পরের তারিখ"},
+  t:{en:"Take a pre-order with advance",bn:"অগ্রিমসহ প্রি-অর্ডার"},
+  a:{en:"Open Orders and tap New pre-order.|Write the items, pickup date and time, and the advance paid.|Home reminds you on the day.",bn:"অর্ডার পাতায় নতুন প্রি-অর্ডার চাপুন।|পণ্য, নেওয়ার তারিখ ও সময়, আর অগ্রিম কত পেলেন লিখুন।|সেদিন হোম পাতায় মনে করিয়ে দেবে।"},
+  tour:[nav("orders"),st('[data-act="otab"][data-v="pre"]',"Open Pre-orders.","প্রি-অর্ডার খুলুন।"),st('[data-act="newOrder"]',"Tap New pre-order.","নতুন প্রি-অর্ডার চাপুন।")]},
+ {id:"receipt",v:"sell",k:{en:"receipt,send receipt,memo whatsapp,invoice,print",bn:"রসিদ,রসিদ পাঠাব,ইনভয়েস,মেমো পাঠাব,প্রিন্ট"},
+  t:{en:"Send a receipt to the customer",bn:"কাস্টমারকে রসিদ পাঠানো"},
+  a:{en:"After you complete a sale, the receipt opens.|Tap WhatsApp to send it, or Messenger and more to copy it.|Old receipts: open Money, Sales and tap the sale.",bn:"বিক্রি শেষ করলেই রসিদ খুলবে।|হোয়াটসঅ্যাপে পাঠাতে চাপুন, বা মেসেঞ্জার ও অন্যান্য চেপে কপি করুন।|পুরনো রসিদ: হিসাব পাতায় বিক্রি খুলে বিক্রিটিতে চাপুন।"},
+  tour:[nav("money"),st('[data-act="mtab"][data-v="sales"]',"Tap Sales.","বিক্রি চাপুন।"),st('[data-act="viewSale"]',"Tap a sale to see and send its receipt.","বিক্রিতে চাপ দিয়ে রসিদ দেখুন ও পাঠান।")]},
+ {id:"shop",v:"shop",k:{en:"online shop,my shop,shop page,customer order,share shop,website,catalog",bn:"অনলাইন দোকান,আমার দোকান,দোকানের পাতা,শেয়ার,ওয়েবসাইট,ক্যাটালগ"},
+  t:{en:"Your online shop",bn:"আপনার অনলাইন দোকান"},
+  a:{en:"Open My shop to see what customers see.|Customers pick items and send the order to your WhatsApp.|Put your WhatsApp number in Setup first. This is a Pro feature.",bn:"ক্রেতারা কী দেখবে তা আমার দোকান পাতায় দেখুন।|ক্রেতা পণ্য বেছে আপনার হোয়াটসঅ্যাপে অর্ডার পাঠাবে।|আগে সেটআপে আপনার হোয়াটসঅ্যাপ নম্বর দিন। এটি প্রো ফিচার।"},
+  tour:[nav("shop"),st(".shopgrid,#grid","Customers see your products like this.","ক্রেতারা আপনার পণ্য এভাবে দেখবে।")]},
+ {id:"facebook",v:"shop",k:{en:"facebook catalog,instagram shop,facebook shop,meta catalog,commerce manager,fb shop",bn:"ফেসবুক ক্যাটালগ,ইনস্টাগ্রাম শপ,ফেসবুক শপ,মেটা"},
+  t:{en:"Show products on Facebook and Instagram",bn:"ফেসবুক ও ইনস্টাগ্রামে পণ্য দেখানো"},
+  a:{en:"Open My shop and find Facebook and Instagram catalog.|Tap Get my catalog link and copy it.|Paste it in Facebook Commerce Manager as a daily scheduled feed. It is free.",bn:"আমার দোকান পাতায় ফেসবুক ও ইনস্টাগ্রাম ক্যাটালগ খুঁজুন।|আমার ক্যাটালগ লিংক চেপে কপি করুন।|ফেসবুক কমার্স ম্যানেজারে প্রতিদিনের ফিড হিসেবে বসান। এটা ফ্রি।"},
+  tour:[nav("shop"),st('[data-act="fbLink"],[data-act="fbCsv"]',"Tap here to get your catalog link.","ক্যাটালগ লিংক পেতে এখানে চাপুন।")]},
+ {id:"backup",v:"setup",k:{en:"backup,export,excel,download data,restore,import,csv,save data",bn:"ব্যাকআপ,এক্সপোর্ট,এক্সেল,ডেটা ডাউনলোড,রিস্টোর,ইমপোর্ট"},
+  t:{en:"Backup and Excel export",bn:"ব্যাকআপ ও এক্সেল"},
+  a:{en:"Open Setup.|Tap Download backup to keep a copy, or Sales for Excel.|To bring a backup back, tap Restore backup. This is a Pro feature.",bn:"সেটআপ খুলুন।|কপি রাখতে ব্যাকআপ ডাউনলোড, বা এক্সেলের জন্য বিক্রি চাপুন।|ব্যাকআপ ফিরিয়ে আনতে রিস্টোর চাপুন। এটি প্রো ফিচার।"},
+  tour:[nav("setup"),st('[data-act="exportJson"],[data-act="upgrade"][data-f="export"]',"Tap here to download a backup.","ব্যাকআপ নিতে এখানে চাপুন।")]},
+ {id:"shopName",v:"setup",k:{en:"shop name,change shop name,whatsapp number,phone number,my number,settings,setup",bn:"দোকানের নাম,নাম বদলাব,হোয়াটসঅ্যাপ নম্বর,ফোন নম্বর,সেটিংস,সেটআপ"},
+  t:{en:"Shop name and WhatsApp number",bn:"দোকানের নাম ও হোয়াটসঅ্যাপ নম্বর"},
+  a:{en:"Open Setup.|Type your shop name and WhatsApp number. They save by themselves.",bn:"সেটআপ খুলুন।|দোকানের নাম আর হোয়াটসঅ্যাপ নম্বর লিখুন। নিজে থেকেই সেভ হয়।"},
+  tour:[nav("setup"),st("#sName","Your shop name.","আপনার দোকানের নাম।"),st("#sPhone","Your WhatsApp number. Customers' orders come here.","আপনার হোয়াটসঅ্যাপ নম্বর। ক্রেতার অর্ডার এখানে আসবে।")]},
+ {id:"language",v:"setup",k:{en:"language,bangla,english,change language,bengali",bn:"ভাষা,বাংলা,ইংরেজি,ভাষা বদলাব,ইংলিশ"},
+  t:{en:"Switch Bangla and English",bn:"বাংলা ও ইংরেজি বদলানো"},
+  a:{en:"Tap English or বাংলা in the side menu, the More menu, or Setup.",bn:"পাশের মেনু, আরও মেনু বা সেটআপে English বা বাংলা চাপুন।"},
+  tour:[nav("setup"),st('#main [data-act="setLang"]',"Tap the language you want.","যে ভাষা চান সেটিতে চাপুন।")]},
+ {id:"dailyEmail",v:"setup",k:{en:"daily summary,email summary,morning email,daily report",bn:"প্রতিদিনের হিসাব,ইমেইল,সকালের ইমেইল,দৈনিক রিপোর্ট"},
+  t:{en:"Get yesterday's summary every morning",bn:"প্রতিদিন সকালে গতকালের হিসাব"},
+  a:{en:"Open Setup and tick Email me a summary of yesterday every morning (if you log in with email).|Phone logins get a WhatsApp button on Home instead.",bn:"সেটআপে প্রতিদিন সকালে ইমেইল টিক দিন (ইমেইল দিয়ে লগ ইন করলে)।|ফোন নম্বরে লগ ইন করলে হোমে হোয়াটসঅ্যাপ বোতাম পাবেন।"},
+  tour:[nav("setup"),st('[data-meta="dailyEmail"]',"Tick this box.","এই ঘরে টিক দিন।")]},
+ {id:"plans",v:"plans",k:{en:"plan,price,pay,payment,renew,subscription,upgrade,bkash,nagad,rocket,trial,how much,cost of app,access code,code",bn:"প্ল্যান,দাম কত,পেমেন্ট,রিনিউ,আপগ্রেড,বিকাশ,নগদ,রকেট,ট্রায়াল,অ্যাক্সেস কোড,কোড"},
+  t:{en:"Plans, payment and access code",bn:"প্ল্যান, পেমেন্ট ও অ্যাক্সেস কোড"},
+  a:{en:"Open Plans. You are on Free until you pick Bepsha (৳499) or Pro (৳999) a month, or Yearly to get 2 months free. Each plan can be tried free for 7 days once.|Send money by bKash, Nagad or Rocket and enter the Transaction ID.|You get an access code. Your plan starts when it is approved.",bn:"প্ল্যান পাতা খুলুন। ব্যবসা (মাসে ৳৪৯৯) বা প্রো (৳৯৯৯) না নেওয়া পর্যন্ত আপনি ফ্রি প্ল্যানে থাকবেন। বাৎসরিক নিলে ২ মাস ফ্রি। প্রতিটি প্ল্যান একবার ৭ দিন ফ্রি ব্যবহার করা যায়।|বিকাশ, নগদ বা রকেটে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন।|অ্যাক্সেস কোড পাবেন। অনুমোদন হলেই প্ল্যান চালু হবে।"},
+  tour:[nav("plans"),st('[data-act="buy"]',"Tap the plan you want.","যে প্ল্যান চান সেটিতে চাপুন।")]},
+ {id:"sample",v:"home",k:{en:"sample,example,demo data,try,test data,clear sample",bn:"উদাহরণ,নমুনা,ডেমো,চেষ্টা করে দেখব"},
+  t:{en:"See example sales",bn:"উদাহরণ বিক্রি দেখা"},
+  a:{en:"On Home tap Show example sales (only when your shop is empty).|They stay on this device. Tap Clear example to remove them.",bn:"হোমে উদাহরণ বিক্রি দেখুন চাপুন (দোকান খালি থাকলে)।|এগুলো শুধু এই ডিভাইসে থাকে। মুছতে উদাহরণ মুছুন চাপুন।"},
+  tour:[nav("home"),st('[data-act="loadSample"],[data-act="clearSample"]',"Tap here.","এখানে চাপুন।")]},
+ {id:"tour",v:"guide",k:{en:"tour,guide,help,tutorial,how to use,learn,start,first time,new user",bn:"গাইড,সাহায্য,শিখব,কীভাবে চালাব,প্রথমবার,নতুন,টিউটোরিয়াল"},
+  t:{en:"Take the full tour",bn:"পুরো ট্যুর দেখা"},
+  a:{en:"Open Guide for step-by-step help on every part of the app.|In Setup, Show the tour again replays the welcome tour.|Or just ask me here any time.",bn:"অ্যাপের প্রতিটি অংশের ধাপে ধাপে সাহায্য পেতে গাইড খুলুন।|সেটআপে আবার ট্যুর দেখুন চাপলে শুরুর ট্যুর আবার চলবে।|অথবা যেকোনো সময় এখানে আমাকে জিজ্ঞেস করুন।"},
+  tour:[nav("guide"),st(".guide","Every part of the app, step by step.","অ্যাপের প্রতিটি অংশ, ধাপে ধাপে।")]},
+ {id:"logout",v:"setup",k:{en:"logout,log out,sign out,login,another phone,other device,password,forgot password",bn:"লগ আউট,লগ ইন,অন্য ফোন,পাসওয়ার্ড,পাসওয়ার্ড ভুলে"},
+  t:{en:"Log in on another phone, or log out",bn:"অন্য ফোনে লগ ইন বা লগ আউট"},
+  a:{en:"Open the same Store Flow link on the other phone and log in with the same email or phone. Your shop loads there.|Forgot the password? Tap Forgot password on the login screen and a code comes to your email.|To log out, open Setup and tap Log out.",bn:"অন্য ফোনে একই স্টোর ফ্লো লিংক খুলে একই ইমেইল বা ফোন দিয়ে লগ ইন করুন। দোকানের সব তথ্য সেখানে চলে আসবে।|পাসওয়ার্ড ভুলে গেলে লগ ইন পাতায় পাসওয়ার্ড ভুলে গেছি চাপুন, ইমেইলে কোড আসবে।|লগ আউট করতে সেটআপে লগ আউট চাপুন।"},
+  tour:[nav("setup"),st('[data-act="logout"]',"Log out here.","এখানে লগ আউট।")]},
+ {id:"todayData",k:{en:"today sales,sold today,today's sale,how much today,today profit,aj koto bikri,ajke koto",bn:"আজ কত বিক্রি,আজকের বিক্রি,আজ কত লাভ,আজকে কত"},t:{en:"How much did I sell today?",bn:"আজ কত বিক্রি হলো?"},fn:"today",v:"home"},
+ {id:"dueData",k:{en:"how much due,total due,who owes me,baki koto",bn:"মোট বাকি,বাকি কত,কে কত বাকি"},t:{en:"How much is due to me?",bn:"আমার কত টাকা বাকি আছে?"},fn:"due",v:"money"},
+ {id:"bestData",k:{en:"best seller,best selling,top product,what sells most,most sold",bn:"বেশি বিক্রি,সবচেয়ে বেশি বিক্রি,কোন পণ্য বেশি চলে"},t:{en:"What sells the most?",bn:"কোন পণ্য সবচেয়ে বেশি বিক্রি হয়?"},fn:"best",v:"home"},
+ {id:"stockData",k:{en:"stock value,value of stock,how much stock,inventory value",bn:"স্টকের দাম,মালের দাম,কত টাকার মাল"},t:{en:"How much is my stock worth?",bn:"আমার স্টকের দাম কত?"},fn:"stock",v:"products"}
+];
+if(CONFIG.ai) HELP.push({id:"flowAi",v:"ai",k:{en:"flow ai,ai,assistant,advice,business advice,increase sales",bn:"ফ্লো এআই,এআই,পরামর্শ,বিক্রি বাড়াব"},t:{en:"Ask Flow AI for business advice",bn:"ফ্লো এআই-এর পরামর্শ"},a:{en:"Open Flow AI from the menu and ask anything about your shop.",bn:"মেনু থেকে ফ্লো এআই খুলে দোকান নিয়ে যেকোনো প্রশ্ন করুন।"},tour:[nav("ai")]});
+const HB_HERE={home:["reports","todayData","expense","sample"],sell:["sell","camera","voice","dueSale"],orders:["orders","preorder","receipt"],products:["addProduct","restock","barcodeProduct","lowStock"],money:["collectDue","expense","deleteSale","monthly"],shop:["shop","facebook"],setup:["shopName","backup","language","dailyEmail"],plans:["plans"],guide:["tour","addProduct","sell"]};
+const HB_STOP=new Set("how do i can to the a an my is it what where which when please tell me show way want need of in on for and with kivabe kibhabe kemne kemon ki ki kore kori korbo korte kora ami amar ache kothay bolo dekhao কিভাবে কীভাবে কি কী আমি আমার করব করবো করতে করে কোথায় কেমনে বলুন দেখান একটু চাই হয় যায় কেমন আছে দিয়ে আর এর এটা কোন".split(" "));
+const hbNorm=s=>String(s||"").toLowerCase().replace(/[?.,!।;:"'()\-_]/g," ").replace(/\s+/g," ").trim();
+let HB_IDX=null;
+function hbIndex(){ if(HB_IDX) return HB_IDX; const df={};
+  const ents=HELP.map(e=>{ const ph=[e.k.en,e.k.bn,e.t.en,e.t.bn].join(",").split(",").map(hbNorm).filter(Boolean); const words=new Set(ph.join(" ").split(" ").filter(w=>w.length>1&&!HB_STOP.has(w))); words.forEach(w=>df[w]=(df[w]||0)+1); return {e,ph,words}; });
+  return HB_IDX={ents,df}; }
+function hbMatch(q){
+  const nq=" "+hbNorm(q)+" ", toks=nq.trim().split(" ").filter(w=>w.length>1&&!HB_STOP.has(w)), {ents,df}=hbIndex();
+  return ents.map(({e,ph,words})=>{ let sc=0;
+    ph.forEach(p=>{ if(p.length>2&&nq.includes(" "+p+" ")) sc+=p.includes(" ")?3+p.split(" ").length:1.5; else if(p.includes(" ")&&p.length>5&&nq.includes(p)) sc+=2.5; });
+    toks.forEach(w=>{ let best=0; words.forEach(k=>{ let m=0; if(k===w) m=2; else if(w.length>=3&&k.length>=3&&(w.startsWith(k)||k.startsWith(w))) m=1.2; if(m) m=m/Math.sqrt(df[k]||1); if(m>best) best=m; }); sc+=best; });
+    return {e,sc}; }).sort((a,b)=>b.sc-a.sc);
+}
+/* live answers from the shop's own numbers */
+function hbData(kind){
+  const bn=S.meta.lang==="bn";
+  if(kind==="today"){ const s=stats(periodStart("today")), w=stats(periodStart("7")); return bn?`আজ ${N(s.count)}টি বিল, বিক্রি ${M(s.sales)}, লাভ ${M(s.profit)}। গত ৭ দিনে বিক্রি ${M(w.sales)}, নিট আয় ${M(w.net)}।`:`Today: ${N(s.count)} bills, sales ${M(s.sales)}, profit ${M(s.profit)}. Last 7 days: sales ${M(w.sales)}, net earnings ${M(w.net)}.`; }
+  if(kind==="low"){ const l=S.products.filter(p=>stockState(p)!=="ok").sort((a,b)=>a.stock-b.stock); if(!l.length) return t("allStockS");
+    return (bn?`${N(l.length)}টি পণ্য কম বা শেষ: `:`${N(l.length)} running low or out: `)+l.slice(0,8).map(p=>pname(p)+" ("+N(Math.max(0,p.stock))+")").join(", ")+(l.length>8?"…":""); }
+  if(kind==="due"){ const d=Object.values(dueByCustomer()).sort((a,b)=>b.amt-a.amt); if(!d.length) return bn?"কারো কাছে বাকি নেই।":"Nobody owes you money right now.";
+    const tot=sum(d,x=>x.amt); return (bn?`মোট বাকি ${M(tot)}, ${N(d.length)} জনের কাছে। বেশি: `:`${M(tot)} due from ${N(d.length)} customer(s). Most: `)+d.slice(0,3).map(x=>x.name+" "+M(x.amt)).join(", ")+"."; }
+  if(kind==="best"){ const top={}; S.sales.filter(s=>s.at>=periodStart("30")).forEach(s=>s.items.forEach(i=>{ const k=i.pid; top[k]=top[k]||{n:(bn&&i.nameBn)||i.name,q:0,a:0}; top[k].q+=i.qty; top[k].a+=i.qty*i.price; }));
+    const l=Object.values(top).sort((a,b)=>b.q-a.q).slice(0,3); if(!l.length) return bn?"গত ৩০ দিনে এখনো বিক্রি নেই।":"No sales in the last 30 days yet.";
+    return (bn?"গত ৩০ দিনে বেশি বিক্রি: ":"Best sellers, last 30 days: ")+l.map(x=>x.n+" × "+N(x.q)+" ("+M(x.a)+")").join(", ")+"."; }
+  if(kind==="stock"){ const v=sum(S.products,p=>Math.max(0,p.stock)*p.cost), sv=sum(S.products,p=>Math.max(0,p.stock)*p.price); return bn?`কেনা দামে আপনার স্টকের দাম ${M(v)}। বিক্রির দামে ${M(sv)}।`:`Your stock is worth ${M(v)} at cost, ${M(sv)} at selling price.`; }
+  return "";
+}
+const hbL=o=>o?(o[S.meta.lang]||o.en):"";
+function hbBot(e){
+  const steps=e.a?hbL(e.a).split("|"):[], live=e.fn?hbData(e.fn):"";
+  const rel=hbMatch(hbL(e.t)+" "+hbL(e.k).split(",").slice(0,3).join(" ")).filter(x=>x.e!==e&&x.sc>0&&x.e.a).slice(0,3).map(x=>x.e);
+  return `<div class="hbm bot"><b>${esc(hbL(e.t))}</b>${live?`<p class="hblive"><span class="small muted">${t("hbNow")}</span><br>${esc(live)}</p>`:""}${steps.length?`<ol>${steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+    <div class="row" style="gap:8px">${e.tour?`<button class="btn primary" data-act="hbShow" data-id="${e.id}">${I.spark}<span>${t("hbShow")}</span></button>`:""}${e.v&&!e.tour?`<a class="btn" href="#${e.v}" data-act="close">${t("hbOpen")}</a>`:""}</div>
+    ${rel.length?`<div class="hbchips"><span class="small muted" style="width:100%">${t("hbRelated")}</span>${rel.map(r=>`<button class="chip" data-act="hbPick" data-id="${r.id}">${esc(hbL(r.t))}</button>`).join("")}</div>`:""}</div>`;
+}
+function hbChips(ids){ return `<div class="hbchips">${ids.map(id=>HELP.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="chip" data-act="hbPick" data-id="${e.id}">${esc(hbL(e.t))}</button>`).join("")}</div>`; }
+function hbWelcome(){
+  const here=HB_HERE[S.view]||HB_HERE.home;
+  return `<div class="hbm bot"><p style="margin:0 0 6px">${t("hbHello")}</p>${T.en["v_"+S.view]?`<span class="small muted">${t("hbHere")} <b>${esc(t("v_"+S.view))}</b></span>`:""}${hbChips(here)}</div>`;
+}
+function hbPaint(){ const log=$("#hbLog"); if(!log) return; log.innerHTML=hbWelcome()+(S.hbLog||[]).join(""); log.scrollTop=log.scrollHeight; }
+function hbSheet(){
+  S.hbLog=S.hbLog||[]; lsSet("dk-hb","1"); document.querySelector(".hbfab")?.classList.remove("new");
+  openSheet("helper",`<div class="sheet-head"><h2 class="row" style="gap:8px;flex-wrap:nowrap"><span class="hbico">${I.spark}</span>${t("hbTitle")}</h2><button class="iconbtn" data-act="close" aria-label="${t("cancel")}">${I.x}</button></div>
+  <p class="small muted" style="margin:0 0 10px">${t("hbSub")}</p>
+  <div class="hblog" id="hbLog" aria-live="polite"></div>
+  <form id="hbForm" class="hbform" autocomplete="off"><input class="input" id="hbQ" placeholder="${t("hbPh")}" enterkeyhint="send"><button type="button" class="iconbtn" data-act="hbMic" id="hbMic" aria-label="${t("qbSpeak")}">${I.mic}</button><button class="btn primary" type="submit">${t("aiSend")}</button></form>
+  <p class="small" style="margin:8px 0 0"><a class="linkbtn" href="#guide" data-act="close">${t("hbGuide")} →</a></p>`);
+  hbPaint(); if(wide()) setTimeout(()=>$("#hbQ")?.focus(),60);
+}
+function hbAsk(q){
+  q=String(q||"").trim(); if(!q) return; S.hbLog=S.hbLog||[];
+  S.hbLog.push(`<div class="hbm me">${esc(q)}</div>`);
+  const m=hbMatch(q), top=m[0];
+  if(top&&top.sc>=1.4){ S.hbLog.push(hbBot(top.e)); }
+  else if(CONFIG.ai&&GAS&&S.auth){ S.hbLog.push(`<div class="hbm bot">${t("hbMissAi")}</div>`); hbPaint(); setTimeout(()=>hbToAi(q),500); }
+  else { const alt=m.filter(x=>x.sc>0).slice(0,4).map(x=>x.e.id); S.hbLog.push(`<div class="hbm bot">${t("hbMiss")}${hbChips(alt.length?alt:(HB_HERE[S.view]||HB_HERE.home))}</div>`); }
+  if(S.hbLog.length>40) S.hbLog=S.hbLog.slice(-40);
+  const i=$("#hbQ"); if(i) i.value=""; hbPaint();
+}
+/* hand-off: once Flow AI is switched on, unmatched questions go there */
+function hbToAi(q){ closeSheet(); location.hash="#ai"; let n=0; const go=()=>{ if(S.view==="ai"&&S.ai&&S.ai.turns&&!S.ai.busy) askAi(q); else if(n++<40) setTimeout(go,250); }; setTimeout(go,300); }
+
+/* ---------- walk-through: dims the screen and points at each button in turn ---------- */
+const CO={on:false,steps:[],i:0,el:null,timer:null,tok:0};
+const coWait=ms=>new Promise(r=>setTimeout(r,ms));
+function coVis(sel){ try{ return [...document.querySelectorAll(sel)].find(x=>{ const r=x.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=="hidden"; })||null; }catch(e){ return null; } }
+function coFind(sel,ms){ return new Promise(res=>{ const t0=Date.now(); const f=()=>{ const el=coVis(sel); if(el||Date.now()-t0>ms) res(el); else setTimeout(f,120); }; f(); }); }
+function coachStart(id){ const e=HELP.find(x=>x.id===id); if(!e||!e.tour) return; closeSheet(); CO.steps=e.tour; CO.i=0; CO.on=true; coachStep(); }
+async function coachStep(){
+  if(!CO.on) return; const tok=++CO.tok, s=CO.steps[CO.i]; if(!s){ coachEnd(true); return; }
+  if(s.nav){ if(S.view===s.nav){ CO.i++; return coachStep(); } if(!coVis(s.s)){ location.hash="#"+s.nav; await coWait(380); if(tok!==CO.tok) return; CO.i++; return coachStep(); } }
+  const el=await coFind(s.s,s.nav?200:1800); if(tok!==CO.tok||!CO.on) return;
+  CO.el=el; if(el){ try{ el.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){ el.scrollIntoView(); } await coWait(340); if(tok!==CO.tok) return; }
+  coachDraw();
+}
+function coachDraw(){
+  let root=$("#coachRoot"); if(!root){ root=document.createElement("div"); root.id="coachRoot"; document.body.appendChild(root); }
+  const s=CO.steps[CO.i], n=CO.steps.length, last=CO.i===n-1;
+  root.innerHTML=`<div class="co-spot" id="coSpot"></div><div class="co-tip" id="coTip" role="dialog" aria-label="${t("hbTitle")}"><div class="row between" style="flex-wrap:nowrap"><span class="small muted" style="font-weight:600">${t("tourOf",{n:N(CO.i+1),total:N(n)})}</span><button class="iconbtn" data-act="coEnd" aria-label="${t("cancel")}">${I.x}</button></div><p>${esc(hbL(s))}</p>${CO.el?"":`<p class="small muted">${t("hbNoEl")}</p>`}<div class="row between"><button class="btn" data-act="coBack" ${CO.i?"":"disabled"}>${t("back")}</button><button class="btn primary" data-act="coNext">${last?t("camDone"):t("next")}</button></div></div>`;
+  coachPlace(); clearInterval(CO.timer); CO.timer=setInterval(coachPlace,200);
+}
+function coachPlace(){
+  const spot=$("#coSpot"), tip=$("#coTip"); if(!spot||!tip||!CO.on) return;
+  const s=CO.steps[CO.i]; if(CO.el&&!CO.el.isConnected) CO.el=coVis(s.s);
+  const el=CO.el, vw=innerWidth, vh=innerHeight, tw=Math.min(360,vw-24), th=tip.offsetHeight||160;
+  if(!el){ spot.style.cssText="left:50%;top:40%;width:0;height:0;opacity:0"; tip.style.cssText=`left:${(vw-tw)/2}px;top:${Math.max(12,vh/2-th/2)}px;width:${tw}px`; return; }
+  const r=el.getBoundingClientRect(), p=6;
+  spot.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
+  const left=Math.min(Math.max(12,r.left+r.width/2-tw/2),vw-tw-12); let top=r.bottom+p+12;
+  if(top+th>vh-12) top=r.top-p-12-th; if(top<12) top=Math.min(vh-th-12,Math.max(12,r.bottom+p+12));
+  tip.style.cssText=`left:${left}px;top:${top}px;width:${tw}px`;
+}
+function coachNext(){ const s=CO.steps[CO.i]; if(s&&s.nav&&S.view!==s.nav){ location.hash="#"+s.nav; } CO.i++; setTimeout(coachStep,s&&s.nav?380:0); }
+function coachBack(){ let i=CO.i-1; while(i>0&&CO.steps[i].nav&&S.view===CO.steps[i].nav) i--; if(CO.steps[i]&&CO.steps[i].nav&&S.view===CO.steps[i].nav) i++; CO.i=Math.max(0,Math.min(i,CO.steps.length-1)); coachStep(); }
+function coachEnd(done){ CO.on=false; CO.tok++; clearInterval(CO.timer); CO.el=null; $("#coachRoot")?.remove(); if(done) toast(t("hbDoneT")); }
+/* tapping the highlighted button also moves the walk-through on (not for boxes you type in) */
+document.addEventListener("click",ev=>{ if(!CO.on||!CO.el) return; if(ev.target.closest&&ev.target.closest("#coachRoot")) return;
+  if(CO.el.contains(ev.target)&&!/^(INPUT|TEXTAREA|SELECT)$/.test(CO.el.tagName)){ const i=CO.i, s=CO.steps[i]; setTimeout(()=>{ if(CO.on&&CO.i===i){ CO.i++; coachStep(); } },s&&s.nav?420:480); } },true);
+document.addEventListener("keydown",ev=>{ if(ev.key==="Escape"&&CO.on) coachEnd(false); });
+document.addEventListener("submit",ev=>{ if(ev.target.id==="hbForm"){ ev.preventDefault(); hbAsk($("#hbQ").value); } });
+addEventListener("resize",()=>{ if(CO.on) coachPlace(); });
+Object.assign(A,{
+  helper(){ hbSheet(); },
+  hbPick(el){ const e=HELP.find(x=>x.id===el.dataset.id); if(!e) return; S.hbLog=S.hbLog||[]; S.hbLog.push(`<div class="hbm me">${esc(hbL(e.t))}</div>`,hbBot(e)); hbPaint(); },
+  hbShow(el){ coachStart(el.dataset.id); },
+  hbMic(){ listen(said=>{ if(S.sheet==="helper"){ const i=$("#hbQ"); if(i) i.value=said; hbAsk(said); } else { hbSheet(); hbAsk(said); } },
+    on=>{ const b=$("#hbMic"); if(b) b.classList.toggle("on",on); }); },
+  coNext(){ coachNext(); }, coBack(){ coachBack(); }, coEnd(){ coachEnd(false); }
+});
 
 /* ---------- start ---------- */
 (async function start(){
